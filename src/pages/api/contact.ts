@@ -6,6 +6,8 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { serverEnv, checkFile, MAX, hasAngle, isEmail } from '../../lib/form-guards';
+import { spamReason } from '../../lib/anti-spam';
+import { isFreeEmail } from '../../lib/free-email';
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10 Mo
 const BRIEF_TYPES = [
@@ -60,12 +62,31 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!isEmail(email)) {
     return json(400, { ok: false, error: msg('Adresse email invalide.', 'Invalid email address.') });
   }
+  // Formulaire client : email professionnel exigé (Gmail, Hotmail, Orange… refusés).
+  if (isFreeEmail(email)) {
+    return json(400, { ok: false, error: msg("Merci d'indiquer votre email professionnel (les adresses Gmail, Hotmail, Orange… ne sont pas acceptées).", 'Please use your work email (Gmail, Hotmail, Yahoo… addresses are not accepted).') });
+  }
   // Bornes côté serveur : longueurs maximales, pas de chevrons dans le nom.
   if (hasAngle(nom)) {
     return json(400, { ok: false, error: msg('Les caractères < et > ne sont pas acceptés dans le nom.', 'The characters < and > are not accepted in the name.') });
   }
   if (nom.length > MAX.nom || societe.length > MAX.societe || expertise.length > MAX.choix || message.length > MAX.texte) {
     return json(400, { ok: false, error: msg('Un des champs est trop long — merci de le raccourcir (message : 5 000 caractères max).', 'One of the fields is too long — please shorten it (message: 5,000 characters max).') });
+  }
+
+  // Filtre anti faux leads (src/lib/anti-spam.ts) : une soumission suspecte est
+  // enregistrée mais marquée, déjà traitée et sans email de notification.
+  let filtre = spamReason({ email, societe, message, elapsed: get('_t'), interacted: get('_i') });
+  if (!filtre) {
+    // Doublon : même email déjà reçu dans les 7 derniers jours.
+    try {
+      const since = new Date(Date.now() - 7 * 864e5).toISOString();
+      const prev = await fetch(
+        `${url}/rest/v1/contact_submissions?select=id&email=eq.${encodeURIComponent(email)}&created_at=gte.${since}&limit=1`,
+        { headers: H },
+      );
+      if (prev.ok && (await prev.json()).length) filtre = 'doublon (même email dans les 7 derniers jours)';
+    } catch { /* en cas d'erreur, la soumission passe normalement */ }
   }
 
   // Brief joint (optionnel) → bucket privé + lien signé 7 jours.
@@ -107,13 +128,14 @@ export const POST: APIRoute = async ({ request, locals }) => {
       email,
       societe: societe || null,
       expertise: expertise || null,
-      message: message + briefNote,
+      message: (filtre ? `[Filtré : ${filtre}] ` : '') + message + briefNote,
+      handled: filtre ? true : undefined,
     }),
   });
   if (!ins.ok) return json(500, { ok: false, error: msg("L'envoi a échoué — réessayez, ou écrivez-nous à hello@digitags.work.", 'Sending failed — please try again, or email us at hello@digitags.work.') });
 
   // Notification email (best effort : la soumission est déjà en base).
-  if (notifySecret) {
+  if (notifySecret && !filtre) {
     try {
       await fetch(NOTIFY_URL, {
         method: 'POST',
