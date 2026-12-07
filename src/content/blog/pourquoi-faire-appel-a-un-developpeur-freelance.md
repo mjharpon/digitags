@@ -10,7 +10,7 @@ Vous avez un projet web en tête, mais l'idée de recruter un développeur à te
 
 ‍
 
-## Pourquoi recruter un développeur freelance ?
+## Pourquoi faire appel à un développeur freelance ?
 
 ### Une expertise pointue à portée de main
 
@@ -22,7 +22,7 @@ Besoin d'un coup de main pour un projet urgent ou d'une compétence spécifique 
 
 ### Un choix économique judicieux
 
-Embaucher un salarié implique des coûts fixes : salaires, charges sociales, avantages divers... Avec un freelance, vous payez uniquement pour le travail réalisé. Pas de frais cachés, pas de surprises. Cela permet de maîtriser votre budget tout en bénéficiant d'une expertise de haut niveau. D2couvrez notre article sur [**pourquoi recruter un freelance plutôt qu’un CDI**](https://www.digitags.work/blog/pourquoi-recruter-un-freelance-plutot-quun-cdi).
+Embaucher un salarié implique des coûts fixes : salaires, charges sociales, avantages divers... Avec un freelance, vous payez uniquement pour le travail réalisé. Pas de frais cachés, pas de surprises. Cela permet de maîtriser votre budget tout en bénéficiant d'une expertise de haut niveau. Découvrez notre article sur [**pourquoi choisir un freelance plutôt qu’un CDI**](https://www.digitags.work/blog/pourquoi-faire-appel-a-un-freelance-plutot-quun-cdi).
 
 ### Une ouverture sur un vivier de talents mondial
 
@@ -32,7 +32,7 @@ Grâce aux plateformes en ligne et aux outils de communication modernes, il est 
 
 Travailler avec un freelance, c'est aussi l'occasion de découvrir de nouvelles méthodes de travail, d'apprendre et de s'enrichir mutuellement. Les freelances apportent souvent un regard neuf et des idées fraîches, ce qui peut être très bénéfique pour votre entreprise.
 
-> **À lire aussi :** [Pourquoi embaucher un CMO part-time ?](/blog/pourquoi-embaucher-un-cmo-part-time)
+> **À lire aussi :** [Freelance tech : compétences clés](/blog/freelance-tech-competences)
 
 ## Et si on s’occupait de tout ça pour vous ?
 

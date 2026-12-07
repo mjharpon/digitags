@@ -2,7 +2,7 @@
 title: "The best tools for collaborating with freelancers"
 description: "The best tools for collaborating with freelancers: resources, tips and recommendations for effective collaboration and solid relationships."
 date: 2023-08-29
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/les-meilleurs-outils-pour-collaborer-avec-des-freelances-cover.webp"
 ---
 

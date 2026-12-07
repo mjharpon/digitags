@@ -2,7 +2,7 @@
 title: "How to prepare for a freelance interview"
 description: "Preparing for a freelance interview: advice for new digital freelancers getting ready to interview for a specific engagement."
 date: 2022-11-01
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/comment-preparer-un-entretien-freelance-cover.avif"
 ---
 

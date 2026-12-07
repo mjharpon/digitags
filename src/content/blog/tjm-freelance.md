@@ -1,12 +1,12 @@
 ---
 title: "Tarif journalier moyen : décryptage par métier et par secteur"
-description: "Découvrez comment calculer votre TJM, les tarifs freelances 2025 par métier (dev, marketing, design) et recrutez les meilleurs experts sur Digitags.work."
+description: "Découvrez comment calculer votre TJM, les tarifs freelances 2025 par métier (dev, marketing, design) et trouvez les meilleurs experts sur Digitags.work."
 date: 2025-12-19
 image: "/uploads/blog/tjm-freelance-cover.webp"
 tags: [freelancer]
 ---
 
-En 2025, le TJM (taux journalier moyen) reste la métrique de référence, bien le comprendre aide autant les indépendants à fixer le bon prix que les entreprises à recruter correctement. Dans ce guide, on décortique les TJM marketing, dev et designer, pour que vous puissiez recruter (ou être recruté) en toute sérénité.
+En 2025, le TJM (taux journalier moyen) reste la métrique de référence, bien le comprendre aide autant les indépendants à fixer le bon prix que les entreprises à choisir correctement. Dans ce guide, on décortique les TJM marketing, dev et designer, pour que vous puissiez choisir un expert (ou être choisi) en toute sérénité.
 
 ## Qu’est-ce que le TJM et pourquoi il compte ?
 
@@ -62,11 +62,11 @@ Les UX/UI designers oscillent entre **450 € et 650 €** de TJM, avec des pics
 -   Double casquette ([UX research](/projets/mener-une-phase-dux-research) + UI).
 -   Secteur high-stakes (fintech, santé).
 
-Astuce recruteur : sur Digitags.work, envoyez votre user-flow ou wireframe dès la prise de brief, et [**laissez nous trouver le designer parfait**](https://www.digitags.work/blog/freelance-designer-trouvez-le-bon-professionnel-pour-votre-projet) pour vos besoins.
+Astuce client : sur Digitags.work, envoyez votre user-flow ou wireframe dès la prise de brief, et [**laissez nous trouver le designer parfait**](https://www.digitags.work/blog/comment-trouver-le-bon-designer-en-freelance) pour vos besoins.
 
 ‍
 
-## Recruter un freelance au bon TJM sur Digitags.work
+## Trouver un freelance au bon TJM sur Digitags.work
 
 Digitags.work, c’est l’agence qui vérifie compétences et soft skills avant de valider un profil. En pratique :
 

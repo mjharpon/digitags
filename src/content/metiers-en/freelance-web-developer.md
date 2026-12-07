@@ -1,71 +1,106 @@
 ---
 title: "Freelance Web Developer"
-metaTitle: "Hire a freelance web developer"
-description: "Freelance web developer: flexibility, technical expertise and controlled costs. Get access to 1,600+ experts for your tailor-made web projects."
+metaTitle: "Freelance web developer: hire a vetted expert"
+description: "Hire a freelance web developer vetted by their peers to build, redesign or maintain your website: WordPress, Webflow or custom code. Profiles within days."
 image: "/uploads/metiers/developeur-web-freelance-cover.webp"
 blogCategory: "tech-et-data"
 ---
 
-Bringing in a freelance web developer could be the ideal solution for your company. With their technical skills and flexibility, a freelance web developer offers undeniable advantages to your business.
+Looking for a freelance web developer to build, redesign or evolve your website? digitags.work introduces you to independent web developers, vetted and recommended by their peers, from a network of 1,600+ digital freelancers. Brochure site, online store, CMS or custom development: find the profile that fits your technology and your timeline.
 
-## **What is a freelance web developer?**
+A freelance web developer works on a clearly scoped mission, from a few days to several months, on their own or with your designers, your marketing team and your developers. Here's when to bring one in, what to check and how the mission runs.
 
-A freelance web developer is an independent expert specialised in building and maintaining websites and applications. Unlike salaried developers working for one company, the freelance web developer works for their own account.
+## When should you work with a freelance web developer?
 
-The craft spans many skills: from designing a website's architecture to writing code, through content integration, search engine optimisation (SEO) and application security.
+A freelance web developer is the right person whenever your need is about a website: building it, redesigning it, speeding it up or adding to it.
 
-At digitags, we've built a hub of 1,600+ freelance digital experts ready to support your web development projects. Let's discuss your project and find the freelancer — or freelance collective — that fits!
+-   **Building a website**: a brochure site, a brand site, landing pages for your campaigns. You have mock-ups, or you're working with a designer, and you need a developer to bring the project to life.
+-   **Website redesign**: ageing technology, a slow site or one that's hard to update. The developer supports your [website redesign](/en/projects/website-redesign), from content migration to go-live.
+-   **E-commerce site**: building or evolving an online store, adding payment methods, connecting it to your management tools.
+-   **Maintenance and improvements**: updates, fixes, security, new pages or features, without tying up your in-house team.
+-   **Short-term backup**: a workload peak, a launch date to hit, a skill your team is missing for a few weeks.
 
-## **The advantages of a freelance web developer for your company**
+## Typical missions for a freelance web developer
 
-### **Flexibility and availability of an independent web developer**
+Depending on your project, they take on some or all of these workstreams:
 
-One of the key advantages of working with an independent web developer is their flexibility and availability. A freelancer can work closely with you to build or [**redesign a website**](/en/projects/website-redesign) tailored to your specific needs. As independents, they are often more affordable and more flexible on rates and availability — particularly valuable for smaller companies. A freelancer's availability is a major asset too: they can adapt to your schedule and work on urgent projects when needed.
+-   **Building from mock-ups**: turning your [UI designer](/en/roles/freelance-ui-designer)'s mock-ups into faithful, fast pages that work on every screen.
+-   **CMS development**: WordPress, Webflow, Shopify or other tools, with a back office your teams can use day to day.
+-   **Custom development**: specific features, member areas, advanced forms, when a standard CMS isn't enough.
+-   **Performance, technical SEO and accessibility**: page speed, markup, structured data and accessibility best practices, in tandem with your [freelance SEO consultant](/en/roles/freelance-seo-consultant).
+-   **Integrations and automation**: forms connected to your CRM, online payment, analytics tools, data exchange with your other software.
+-   **Maintenance and security**: updates, backups, monitoring, fixing vulnerabilities and bugs.
 
-With a freelancer, you can easily adjust your project and make changes when necessary, keeping you agile and responsive to change.
+## Web developer, front-end or full-stack?
 
-Since most freelance web developers work remotely, you can find them anywhere in the world — widening your talent pool and giving you access to highly qualified, specialised web developers.
+"Web developer" is a broad term. At digitags.work, we use it for the profiles who build and run websites: CMS, front-end build, e-commerce, performance. It's often the right choice for a brochure site, a content site or an online store.
 
-### **Cutting costs with a freelance web developer**
+If your project is a web application, a SaaS product or a platform with business logic, a database and APIs, look instead at a [freelance full-stack developer](/en/roles/freelance-full-stack-developer), who can ship a feature end to end. For work focused on an application's interface and user experience, the [front-end developer](/en/roles/freelance-front-end-developer) is the specialist. For servers, data and security, that's the [back-end developer](/en/roles/freelance-back-end-developer)'s area.
 
-One of the main advantages of a freelance web developer is the opportunity to cut costs and save money. Compared with hiring a web development agency, working with a freelancer is often far more cost-effective, especially for smaller companies with limited budgets. Freelancers generally have more flexible rates and can adapt to your specific budget. They can also offer more flexible payment options, such as hourly rates, packages or even fixed-price projects.
+Not sure? Tell us about your project: we'll point you to the right profile in the first conversation.
 
-## **The skills of a freelance web developer**
+## Skills and tools to check
 
-First of all, note that there are different types of web developers, the main ones being [front-end](/en/roles/freelance-front-end-developer), back-end, mobile and [full-stack](/en/roles/freelance-full-stack-developer) developers. Skills vary by type, so here are the main ones gathered in one place.
+**The languages of the web.** HTML, CSS and JavaScript are the baseline. Depending on the project, add PHP (WordPress, Laravel, Symfony), JavaScript frameworks such as React or Vue.js, and some database knowledge.
 
-### **Mastery of the languages**
+**Command of your platform.** WordPress, Webflow and Shopify don't call for the same skills. Check that the freelancer has already shipped sites on the technology you're targeting, and ask to see their live work.
 
-A web developer must master several programming languages. The most common include:
+**Code and build quality.** A fast, accessible, well-structured site ranks better and converts better. Ask the freelancer about their practices: performance, cross-browser compatibility, testing before go-live, version control with Git.
 
--   **HTML/CSS**: for the structure and base design of websites.
--   **JavaScript**: to add interactive, dynamic features.
--   **PHP, Python, Ruby, Java**: for back-end development.
--   **SQL**: for database management.
+**Autonomy and communication.** A good web developer asks questions before coding, proposes simple solutions, documents what they deliver and can explain a technical choice to a non-technical person.
 
-Each project may call for a different skill set — we find the talent whose skills match your needs.
+## Which level of seniority, and what budget?
 
-### **Knowledge of the tools and frameworks**
+A mid-level developer is often enough for a brochure site on a well-known CMS or for routine maintenance. For a complex redesign, a high-traffic e-commerce site, integrations with several tools or custom development, go for a senior profile.
 
-Knowing frameworks such as React, Angular and Vue.js for the front end, or Django, Laravel and Node.js for the back end, is a must. Likewise, familiarity with content management systems (CMS) such as WordPress or Webflow is an asset.
+As a guide, [our article on freelance day rates](/en/blog/freelance-day-rates) gives an average day rate of €576 for freelance developers, with ranges of €400 to €550 for low-code and no-code, and €500 to €600 for a mid-level Python / Django profile. To estimate the overall budget of a project, see also [how much a website costs](/en/blog/how-much-does-a-website-cost).
 
-### **Project management skills**
+## How the mission works with digitags
 
-Developers are not [**project managers**](/en/roles/freelance-project-manager), but they still need those skills, especially when working as part of a team — with a [**UX designer**](/en/roles/freelance-ux-designer) or [**UI designer**](/en/roles/freelance-ui-designer), for instance. That includes setting deadlines, prioritising tasks and using the right project management tools.
+We don't post public listings: we find the right profile within the network, and we stay alongside you throughout the mission.
 
-## Working with a freelance web developer via digitags.work
+### Scoping your needs
 
-If you're facing any of the following challenges, bringing in a freelance web developer is the answer:
+A first conversation, free and with no commitment, to understand your website, your technology, your deadlines and your budget, and to pick the right type of profile.
 
--   **Flexibility**: they can step in for a few weeks or a few months, depending on your web projects' progress or your specific development needs.
--   **Immediately operational**: a freelance web developer quickly joins your technical team to build, optimise or maintain your websites, applications or platforms.
--   **Advisory**: with experience built across many clients, they bring state-of-the-art technical expertise and innovative solutions suited to your industry.
--   **Training**: they can train your in-house teams on new technologies, or mentor a junior developer to speed up their progression.
+### Peer-based selection
 
-digitags.work helps you take on these challenges by connecting you with qualified, experienced freelance web developers.
+We reach out across the network. Our web developers are vetted and recommended by their peers: you don't sift through dozens of applications, we do that upstream.
 
-## The web developer for your project!
+### Shortlist of profiles
 
-![The web developer for your project!](/uploads/metiers/developeur-web-freelance-0.webp)
+We present a short selection of available developers, with work comparable to your project. You meet them and make the call.
 
-Our experts are here to understand your needs and propose the best profiles for your project. With expertise spanning technology to marketing, they offer tailor-made support. We turn your needs into concrete solutions. [**Let's talk about your project**](/en/contact) and identify the best human solution for you!
+### Kick-off and follow-up
+
+We contract directly with you. The developer gets to grips with the existing setup, agrees the work plan with you, then delivers in stages. We follow the mission through to the end.
+
+## Frequently asked questions about freelance web developers
+
+### How much does a freelance web developer cost?
+
+The average day rate of freelance developers is €576, and it varies with technology and seniority. The overall budget depends mainly on scope: number of pages, features, integrations with other tools. We help you size it during scoping.
+
+### Freelancer or web agency for my website?
+
+A freelancer works well for a clear scope: you talk directly with the person writing the code. If your project needs design, development, content and SEO all at once, we can put together a [team of freelancers](/en/studios-and-collectives) who work on your site together.
+
+### WordPress, Webflow or custom development?
+
+It depends on who will run the site and what it needs to do. A CMS such as WordPress or Webflow lets your teams publish without a developer. Custom development makes sense when your needs go beyond standard use cases. The developer helps you decide at the start of the mission.
+
+### Can the web developer handle SEO?
+
+They take care of the technical side: page structure, markup, speed, redirects. Keyword and content strategy is more the remit of an SEO consultant. The two often work together, especially during a redesign.
+
+### Who owns the code and the access at the end of the mission?
+
+That belongs in the service contract: transfer of rights to the code, handover of access (hosting, domain name, CMS) and documentation. We help you with these points when the contract is drawn up.
+
+## Find your freelance web developer with digitags.work
+
+![A laptop displaying code on a desk](/uploads/metiers/developeur-web-freelance-0.webp)
+
+Building, redesigning or maintaining your website: tell us about your project and your technology. We'll introduce you to web developers from the network, vetted and recommended by their peers, and available for your mission.
+
+You keep the final say; we handle the rest: scoping, contracting and follow-up. [**Let's talk about your website**](/en/contact).

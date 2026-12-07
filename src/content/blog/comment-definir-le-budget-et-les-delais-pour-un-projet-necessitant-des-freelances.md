@@ -44,11 +44,11 @@ Pour réussir l’exécution d’un projet impliquant des freelances, il est imp
 
 ### **Évaluer les coûts et les délais du projet**
 
-Avant même de commencer le recrutement de freelances, vous devrez évaluer précisément le coût total du projet ainsi que le temps nécessaire pour le compléter. Cela inclut non seulement les honoraires des freelances, mais aussi tous les autres coûts associés au projet, tels que ceux liés à l'hébergement, aux services externes ou encore aux outils technologiques requis.
+Avant même de commencer à chercher des freelances, vous devrez évaluer précisément le coût total du projet ainsi que le temps nécessaire pour le compléter. Cela inclut non seulement les honoraires des freelances, mais aussi tous les autres coûts associés au projet, tels que ceux liés à l'hébergement, aux services externes ou encore aux outils technologiques requis.
 
 ### **Évaluer les risques liés au projet**
 
-Tout projet présente un certain niveau de risque. Il est donc nécessaire d'identifier ces risques avant de recruter des freelances.
+Tout projet présente un certain niveau de risque. Il est donc nécessaire d'identifier ces risques avant de faire appel à des freelances.
 
 Les risques peuvent comprendre un retard dans la livraison, une qualité insuffisante, une incompatibilité entre différents outils ou encore une augmentation des coûts imprévue.
 
@@ -68,11 +68,11 @@ Les outils de communication tels que Skype, Slack ou encore des réunions en dir
 
 ## **Collaborer avec des freelances**
 
-Une fois que vous avez préparé votre projet et mis en place un plan de gestion des délais et du budget, vous devrez recruter des freelances pour compléter chaque phase du projet. Vous devrez prendre en compte une variété de facteurs avant de choisir vos collaborateurs.
+Une fois que vous avez préparé votre projet et mis en place un plan de gestion des délais et du budget, vous devrez trouver des freelances pour compléter chaque phase du projet. Vous devrez prendre en compte une variété de facteurs avant de choisir vos collaborateurs.
 
 ### **Identifier les freelances qui correspondent aux besoins du projet**
 
-Vous devrez trouver des freelances dont les compétences correspondront exactement aux besoins spécifiques de votre projet. La meilleure façon de procéder est de passer par des plateformes de recrutement comme digitags.work qui pourront vous apporter une bonne expertise pour définir le candidat idéal et également vous donner une sélection de profils disponibles et qualifiés rapidement ; ou de consulter un grand nombre de candidats puis d'effectuer une courte sélection finale sur la base des qualifications, expériences et spécialités requises.
+Vous devrez trouver des freelances dont les compétences correspondront exactement aux besoins spécifiques de votre projet. La meilleure façon de procéder est de passer par des plateformes spécialisées comme digitags.work qui pourront vous apporter une bonne expertise pour définir le candidat idéal et également vous donner une sélection de profils disponibles et qualifiés rapidement ; ou de consulter un grand nombre de candidats puis d'effectuer une courte sélection finale sur la base des qualifications, expériences et spécialités requises.
 
 ### **Définir les termes et conditions de travail des freelances**
 

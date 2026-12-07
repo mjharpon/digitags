@@ -2,7 +2,7 @@
 title: "How to attract the best freelance talent and keep them"
 description: "How do you attract and retain the best freelancers? Talent brand, flexible working conditions and transparent communication: our advice."
 date: 2022-09-28
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/comment-attirer-les-meilleurs-talents-freelances-et-les-fideliser-cover.webp"
 ---
 
@@ -20,7 +20,7 @@ By engaging freelancers, companies can tap into a global talent pool, which allo
 
 Freelancers can be a cost-effective way of handling certain tasks and projects. Instead of taking on full-time staff, companies can engage freelancers according to specific needs, which reduces the costs of benefits and the overheads associated with taking on permanent staff. Read our article on the reasons to [**hire a freelancer rather than sign a permanent contract (CDI)**](/en/blog/freelancer-vs-permanent-hire).
 
-> **Read also:** [Freelance hiring trends](/en/blog/freelance-hiring-trends)
+> **Read also:** [How to find the best freelancer for your project](/en/blog/how-to-find-the-best-freelancer-for-your-project)
 
 ## **Build a talent brand that appeals to freelancers**
 
@@ -52,7 +52,7 @@ In addition, it's important to respect freelancers' working hours and give them 
 
 As is so often the case, money remains the sinews of war, so it's important to offer freelancers good pay.
 
-Interested in the digital nomad life? [**Click here**.](/en/blog/digital-nomad-life)
+Interested in the digital nomad life? **Click here**.
 
 ## **Set up transparent and open communication**
 

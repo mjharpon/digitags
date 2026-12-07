@@ -30,7 +30,7 @@ Enfin, le regard extérieur compte énormément. Quand on est immergé dans une 
 
 ‍
 
-> **À lire aussi :** [Matching humain et recrutement freelance : clé du succès](/blog/matching-humain-et-recrutement-freelance)
+> **À lire aussi :** [Product Owner Freelance | Trouvez la personne idéale pour mon projet](/blog/product-owner-freelance-trouvez-la-personne-ideale-pour-mon-projet)
 
 ## Les missions concrètes d'un Scrum Master freelance
 
@@ -130,7 +130,7 @@ Testez-le en situation. Proposez-lui d'animer une rétrospective à blanc avec v
 
 ## Intégrer un Scrum Master freelance dans votre organisation
 
-Recruter le bon profil, c'est une chose. Bien l'intégrer, c'en est une autre. Voici comment maximiser l'impact de votre scrum master dès son arrivée.
+Trouver le bon profil, c'est une chose. Bien l'intégrer, c'en est une autre. Voici comment maximiser l'impact de votre scrum master dès son arrivée.
 
 ‍
 
@@ -160,7 +160,7 @@ Un bon scrum master prépare son départ dès son arrivée. Il forme un référe
 
 ## Scrum Master freelance vs agence : quelle option choisir ?
 
-Certaines entreprises hésitent entre embaucher un freelance indépendant ou passer par une agence spécialisée en transformation agile. Les deux ont leurs avantages.
+Certaines entreprises hésitent entre faire appel à un freelance indépendant ou passer par une agence spécialisée en transformation agile. Les deux ont leurs avantages.
 
 L'agence apporte une équipe complète (scrum master, **coach agile**, formateurs) et un cadre méthodologique structuré. C'est rassurant quand on part de zéro. Mais c'est aussi plus cher, plus rigide, et parfois moins personnalisé.
 
@@ -248,7 +248,7 @@ Vous l'aurez compris, un **scrum master freelance** n'est pas un simple prestata
 
 Si vos projets patinent, si vos équipes peinent à livrer, si votre transformation agile ressemble plus à un buzzword qu'à une réalité opérationnelle, il est peut-être temps de faire appel à un expert externe. Quelqu'un qui a déjà navigué ces eaux troubles, qui sait où sont les récifs, et qui peut vous éviter de perdre un temps précieux.
 
-Chez [Digitags.work](https://www.digitags.work/), on accompagne régulièrement des dirigeants dans le sourcing et le recrutement de scrum masters freelances pointus. On sait ce qui fonctionne, on connaît les profils qui font la différence, et on vous aide à poser le bon cadre dès le départ.
+Chez [Digitags.work](https://www.digitags.work/), on accompagne régulièrement des dirigeants dans le sourcing et la sélection de scrum masters freelances pointus. On sait ce qui fonctionne, on connaît les profils qui font la différence, et on vous aide à poser le bon cadre dès le départ.
 
 Besoin d'un coup de main pour dynamiser vos sprints ? Contactez-nous. On en discute et on vous aide à trouver la perle rare.
 

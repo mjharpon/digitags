@@ -10,7 +10,7 @@ Tous les jours, nous utilisons des objets qui sont devenus vite indispensables 
 
 Le UX est un univers toujours en mouvement, dans lequel beaucoup choisissent d’y faire carrière, tant l’évolution est fascinante et stimulante. Si vous voulez percer dans ce domaine, il y a de quoi apprendre et cela nécessite un ensemble de compétences très diversifiées.
 
-Non seulement c’est une position professionnelle continuellement en évolution, mais c’est aussi un rôle qui n’est jamais le même d’une entreprise à l’autre. Dans le but de gérer la totalité du processus de conception d’un produit/service, une petite structure peut embaucher un unique UX designer, tandis qu’une grande entreprise peut nécessiter une équipe entière.
+Non seulement c’est une position professionnelle continuellement en évolution, mais c’est aussi un rôle qui n’est jamais le même d’une entreprise à l’autre. Dans le but de gérer la totalité du processus de conception d’un produit/service, une petite structure peut s’appuyer sur un unique UX designer, tandis qu’une grande entreprise peut nécessiter une équipe entière.
 
 En sachant cela, comment vous y retrouvez ? Avez-vous besoin d’une équipe complète ou d’un seul UX designer ? Pour y répondre, nous vous avons décomposé l’UX en cinq rôles principaux : UX researcher, [UX writer](/metiers/ux-writer-freelance), UX designer, [UI designer](/metiers/ui-designer-freelance), UX architect.
 
@@ -34,7 +34,7 @@ L’humain occupe une place cruciale dans le domaine de l’UX design, car tout 
 
 En combinant les différents aspects cités précédemment, l’UX designer permet de créer un pont entre une entreprise et les besoins de leurs clients. Quand on y pense, l’UX Designer ferait un super viaduc.
 
-> **À lire aussi :** [Webflow vs WordPress :  Quelle est la meilleure plateforme de création de site Web en 2021 ?](/blog/webflow-vs-wordpress-quelle-est-la-meilleure-plateforme-de-creation-de-site-web-en-2021)
+> **À lire aussi :** [Découvrez le métier d'UX Writer avec Mélanie !](/blog/linterview-de-melanie-michou-ux-writer-freelance)
 
 ## **UI designer : _user interface_**
 

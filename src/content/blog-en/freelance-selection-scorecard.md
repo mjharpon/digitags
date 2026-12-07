@@ -1,16 +1,17 @@
 ---
-title: "HR scorecard: fast freelance hiring"
-description: "Discover our HR scorecard for lightning-fast freelance hiring: identify, assess and welcome the ideal talent through digitags.work."
+title: "Scorecard: selecting a freelancer quickly and well"
+description: "Our scorecard for selecting a freelancer in record time: set your criteria, assess profiles and choose the right expert, quickly and well."
 date: 2025-09-26
+updated: 2026-12-07
 image: "/uploads/blog/recrutement-freelance-scorecard-cover.webp"
-tags: [recrutement]
+tags: [collaboration]
 ---
 
-**Hiring a freelancer** can sometimes happen in a rush: finding the right person, validating cultural fit, securing the budget, framing the deliverables… and doing it fast. Between LinkedIn profiles, specialist platforms and friends' recommendations, it's easy to scatter your efforts and lose sight of what matters: your short-term business objective.
+**Selecting a freelancer** sometimes has to happen in a rush: finding the right person, validating cultural fit, securing the budget, framing the deliverables… and doing it fast. Between LinkedIn profiles, specialist platforms and friends' recommendations, it's easy to scatter your efforts and lose sight of what matters: your short-term business objective.
 
-The most pragmatic solution is to formalise a clear, short, actionable HR scorecard that aligns your criteria before you even make first contact. This guide shows you how to build and use that scorecard in under 30 minutes, whether you're assessing a solo freelancer or even ready-formed [**freelance studios**](/en/studios-and-collectives) through [**digitags.work**](/en).
+The most pragmatic solution is to formalise a clear, short, actionable scorecard that aligns your criteria before you even make first contact. This guide shows you how to build and use that scorecard in under 30 minutes, whether you're assessing a solo freelancer or even ready-formed [**freelance studios**](/en/studios-and-collectives) through [**digitags.work**](/en).
 
-## Why a scorecard speeds up hiring
+## Why a scorecard speeds up selection
 
 The first virtue of a scorecard is clarity. Defining the criteria before opening a single profile avoids methodological wandering and endless debates at the end of interviews. You set a scope, expectations and minimum thresholds; everything that follows is just verification. This clarity reassures your team, but it also reassures the freelancer, who understands exactly what they're getting into and what is expected of them.
 
@@ -18,7 +19,7 @@ The second virtue is objectivity. Interviews often leave contradictory impressio
 
 Finally, the scorecard brings traceability. It goes with you from the brief to onboarding and remains the reference for your reviews. It serves to validate the engagement, to objectify performance, and even to document a clean exit if priorities change. In short, it's your safeguard in a process that speed sometimes makes fragile.
 
-> **Read also:** [Flash audit: score your “freelance ready” maturity in 10 questions](/en/blog/freelance-ready-flash-audit)
+> **Read also:** [Mistakes to avoid when working with freelancers](/en/blog/mistakes-to-avoid-when-working-with-freelancers)
 
 ## The six criteria that make the difference
 
@@ -40,17 +41,17 @@ You don't need a complex mathematical model. In most cases, a balance such as 30
 
 Score out of ten, back up your scores with facts and calculate the weighted average.
 
-If you get, for example, 8 for expertise, 7 for experience, 9 for **soft skills**, 8 for availability, 7 for budget and 9 for added value, you arrive at an overall score of around 8.1/10.
+If you get, for example, 8 for expertise, 7 for experience, 9 for **soft skills**, 8 for availability, 7 for budget and 9 for added value, you arrive at an overall score of 8/10.
 
 Below 7, you investigate; above 8, you can move forward with confidence. This framework avoids corridor debates and forces you to decide.
 
 ## digitags.work, the smart shortcut for shortlisting
 
-At digitags.work, we help companies **hire freelancers** every day, and our great strength is human expertise. In practice, you submit your requirement, we cross-reference the context with our pool of profiles and come back within forty-eight hours with two or three genuinely calibrated options. The proposal isn't a pile of CVs but a clear framework: skills, availability, day rates, milestones, risks, examples of deliverables. Engagement follow-up is built in, from contracting through to invoicing, which limits friction and keeps you focused on results.
+At digitags.work, we help companies **find the right freelancer** every day, and our great strength is human expertise. In practice, you submit your requirement, we cross-reference the context with our pool of profiles and come back within forty-eight hours with two or three genuinely calibrated options. The proposal isn't a pile of CVs but a clear framework: skills, availability, day rates, milestones, risks, examples of deliverables. Engagement follow-up is built in, from contracting through to invoicing, which limits friction and keeps you focused on results.
 
 This approach also works for ready-formed **freelance studios**. We validate the team mechanics, rituals, back-up capacity and cultural alignment. You save time on the most costly phase of the process: verification.
 
-## FAQ – Scorecard & freelance hiring
+## FAQ: scorecard and freelancer selection
 
 ### Isn't a scorecard too rigid to assess creative profiles?
 
@@ -58,7 +59,7 @@ On the contrary, it sets a framework that frees originality. By setting criteria
 
 ### What if a candidate ticks almost every box except one critical one?
 
-Set an overall threshold (for example 7/10) and identify the non-negotiable criteria. If the weakness concerns a vital element — security, compliance, a core skill — you're better off looking for another option. If it's peripheral, frame an upskilling plan and a quick review clause.
+Set an overall threshold (for example 7/10) and identify the non-negotiable criteria. If the weakness concerns a vital element — security, compliance, a core skill — you're better off looking for another option. If it's peripheral, plan an early validation deliverable and a quick review clause.
 
 ### Can you use the scorecard after onboarding?
 
@@ -66,4 +67,4 @@ Yes, and it's even recommended. It becomes the common thread of your reviews: wh
 
 ## Conclusion: a small tool, a big effect
 
-Whether you're engaging a solo freelancer or a **freelance collective,** the approach stays the same: define, measure, decide. If you want to get straight to the point, go through [**digitags.work**](/en): we shortlist, we frame, and you start with the right person, or the right team, within a few days. Ready to give it a try? [**Contact us**](/en/contact) and get your next engagement off on the right track.
+Whether you're working with a solo freelancer or a **freelance collective,** the approach stays the same: define, measure, decide. If you want to get straight to the point, go through [**digitags.work**](/en): we shortlist, we frame, and you start with the right person, or the right team, within a few days. Ready to give it a try? [**Contact us**](/en/contact) and get your next engagement off on the right track.

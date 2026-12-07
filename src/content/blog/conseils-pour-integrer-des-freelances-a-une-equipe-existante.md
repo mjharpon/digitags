@@ -2,7 +2,7 @@
 title: "Conseils pour intégrer des freelances à une équipe existante"
 description: "Intégrer des freelances à une équipe existante : définir les besoins, sélectionner les bons profils et instaurer une communication efficace."
 date: 2023-08-10
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/conseils-pour-integrer-des-freelances-a-une-equipe-existante-cover.webp"
 ---
 
@@ -12,11 +12,11 @@ Vous cherchez à intégrer des freelances dans votre équipe existante ? L'inté
 
 ## ‍**Définir les besoins de votre équipe**
 
-Avant de recruter un freelance, vous devez prendre le temps de définir clairement quels sont les besoins de votre équipe, comment le freelance pourrait répondre à ces besoins et comment ce membre supplémentaire peut aider à atteindre vos objectifs. Une fois que vous aurez identifié ces informations, vous serez apte à définir correctement la fiche de poste et préparer l'arrivée du freelance.
+Avant de faire appel à un freelance, vous devez prendre le temps de définir clairement quels sont les besoins de votre équipe, comment le freelance pourrait répondre à ces besoins et comment ce membre supplémentaire peut aider à atteindre vos objectifs. Une fois que vous aurez identifié ces informations, vous serez apte à définir correctement le périmètre de la mission et préparer l'arrivée du freelance.
 
 Les freelances peuvent avoir une variété de compétences. Identifiez les compétences techniques, les connaissances spécifiques du secteur et les compétences interpersonnelles nécessaires pour assurer une intégration harmonieuse dans votre équipe.
 
-> **À lire aussi :** [Pourquoi embaucher un CMO part-time ?](/blog/pourquoi-embaucher-un-cmo-part-time)
+> **À lire aussi :** [Pourquoi faire appel à un CMO part-time ?](/blog/pourquoi-embaucher-un-cmo-part-time)
 
 ## **Comment trouver les meilleurs freelances ?**
 

@@ -30,7 +30,12 @@ type Sec =
   | { kind: 'cards'; title: string; intro: string; items: Item[]; numbered: boolean }
   | { kind: 'timeline'; title: string; intro: string; steps: { title: string; html: string }[] }
   | { kind: 'accomp'; title: string; html: string; image?: string }
-  | { kind: 'text'; title: string; html: string };
+  | { kind: 'text'; title: string; html: string }
+  | { kind: 'faq'; title: string; items: { q: string; html: string }[] };
+
+// Section « Questions fréquentes » (### question + réponse) : rendue en accordéon,
+// avec données structurées FAQPage, et non comme une suite d'étapes numérotées.
+const FAQ_RE = /questions? fréquentes|frequently asked|\bfaq\b/i;
 
 // Liste <ol>/<ul> → cartes si les éléments sont courts et homogènes.
 const listToItems = (listHtml: string): Item[] =>
@@ -46,7 +51,7 @@ const listToItems = (listHtml: string): Item[] =>
   });
 
 // Dernière section « accompagnement » : mêmes déclencheurs FR + équivalents EN.
-const ACCOMP_RE = /digitags|confiez|faites appel|recruter (?:un|les bons)|pourquoi (?:travailler|choisir)|trouver (?:un|votre)|work with|hire|find (?:the|your)|why (?:work|choose)/i;
+const ACCOMP_RE = /digitags|confiez|faites appel|pourquoi (?:travailler|choisir)|trouver (?:un|votre)|work with|hire|find (?:the|your)|why (?:work|choose)/i;
 
 const sections: Sec[] = [];
 const heroImage = fiche.data.image;
@@ -71,6 +76,10 @@ for (let i = 1; i < parts.length; i += 2) {
   if (isLast && ACCOMP_RE.test(title)) {
     sections.push({ kind: 'accomp', title, html: dropImgs(body), image: img ?? pendingImage });
     pendingImage = undefined;
+  } else if (FAQ_RE.test(title) && h3s.length >= 3) {
+    const items = [];
+    for (let j = 1; j < h3s.length; j += 2) items.push({ q: strip(h3s[j]), html: dropImgs(h3s[j + 1] ?? '') });
+    sections.push({ kind: 'faq', title, items });
   } else if (h3s.length >= 7) {
     const steps = [];
     for (let j = 1; j < h3s.length; j += 2) {
@@ -111,7 +120,7 @@ const SERVICE_BY_CATEGORY: Record<string, { href: string; label: string }> = en
       product: { href: '/en/product-and-project', label: 'Product & Project' },
       'tech-et-data': { href: '/en/tech-and-data', label: 'Tech & Data' },
       freelancer: { href: '/en/hire-a-freelancer', label: 'Freelance collaboration' },
-      recrutement: { href: '/en/hire-a-freelancer', label: 'Freelance collaboration' },
+      collaboration: { href: '/en/hire-a-freelancer', label: 'Freelance collaboration' },
     }
   : {
       design: { href: '/design', label: 'Design & UX' },
@@ -119,7 +128,7 @@ const SERVICE_BY_CATEGORY: Record<string, { href: string; label: string }> = en
       product: { href: '/product-et-project', label: 'Product & Projet' },
       'tech-et-data': { href: '/tech-data', label: 'Tech & Data' },
       freelancer: { href: '/recrutement-freelance', label: 'Collaboration freelance' },
-      recrutement: { href: '/recrutement-freelance', label: 'Collaboration freelance' },
+      collaboration: { href: '/recrutement-freelance', label: 'Collaboration freelance' },
     };
 const parent = fiche.data.blogCategory ? SERVICE_BY_CATEGORY[fiche.data.blogCategory] : undefined;
 // Lien contextuel vers la page de service de l'agence du groupe (fiches marketing).
@@ -143,6 +152,16 @@ const relatedPosts = (await postsForMetier(blogCollection, metierHref(fiche.id),
   .filter(Boolean);
 const postHref = (id: string) => (en ? `/en/blog/${id}` : `/blog/${id}`);
 
+// Minuscules en milieu de phrase (« votre UX designer », « votre consultant SEO »),
+// sans toucher aux sigles.
+const lowerFirst = (s: string) => s.replace(/\b([A-Z])([a-zà-ÿ]+)/g, (_m, a, b) => a.toLowerCase() + b);
+const faqSec = sections.find((x) => x.kind === 'faq') as Extract<Sec, { kind: 'faq' }> | undefined;
+const faqJsonLd = faqSec ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqSec.items.map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: strip(it.html) } })),
+}).replace(/</g, '\\u003c') : null;
+
 const t = en
   ? {
       crumbs: [{ label: 'Roles', href: '/en/roles' }, { label: fiche.data.title }],
@@ -155,7 +174,7 @@ const t = en
       relAll: 'All roles →',
       relAllHref: '/en/roles',
       navyEyebrow: 'Need this profile?',
-      navyTitle: `Let's find your freelance ${fiche.data.title.replace(/^freelance\s+/i, '')}`,
+      navyTitle: `Let's find your freelance ${lowerFirst(fiche.data.title.replace(/^freelance\s+/i, ''))}`,
       navyText: "Tell us what you need: we'll propose the right profiles from the network, vetted and recommended by their peers.",
       navyCta: 'Tell us what you need',
     }
@@ -170,12 +189,13 @@ const t = en
       relAll: 'Tous les métiers →',
       relAllHref: '/metiers',
       navyEyebrow: 'Besoin de ce profil ?',
-      navyTitle: `Trouvons votre ${fiche.data.title.replace(/ freelance.*/i, '')} freelance`,
+      navyTitle: `Trouvons votre ${lowerFirst(fiche.data.title.replace(/ freelance.*/i, ''))} freelance`,
       navyText: 'Décrivez votre besoin : nous vous proposons les bons profils du réseau, vérifiés et recommandés par leurs pairs.',
       navyCta: 'Décrire mon besoin',
     };
 ---
 <Base title={`${fiche.data.metaTitle ?? fiche.data.title} | digitags.work`} description={fiche.data.description}>
+  {faqJsonLd && <script type="application/ld+json" set:html={faqJsonLd} />}
   <article>
     <section class="fiche-hero">
       <div class="container">
@@ -212,6 +232,19 @@ const t = en
                 {it.title && <h3>{it.title}</h3>}
                 <p>{it.text}</p>
               </div>
+            ))}
+          </div>
+        </div></section>
+      );
+      if (s.kind === 'faq') return (
+        <section><div class="container fiche-text fiche-text-left">
+          <h2>{s.title}</h2>
+          <div class="fiche-faq">
+            {s.items.map((it) => (
+              <details class="faq-item">
+                <summary>{it.q}</summary>
+                <div class="faq-body" set:html={it.html} />
+              </details>
             ))}
           </div>
         </div></section>

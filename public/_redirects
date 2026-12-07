@@ -7,13 +7,57 @@
 /admin /cms/ 301
 /freesbiz / 301
 
+# Nettoyage du blog (déc. 2026) : articles fusionnés, renommés ou supprimés
+/tag/recrutement /tag/collaboration 301
+/blog/freelance-designer-trouvez-le-bon-professionnel-pour-votre-projet /blog/comment-trouver-le-bon-designer-en-freelance 301
+/blog/dgitags-io-trouve-en-24h-votre-designer-freelance /blog/comment-trouver-le-bon-designer-en-freelance 301
+/blog/pourquoi-recruter-un-freelance-plutot-quun-cdi /blog/pourquoi-faire-appel-a-un-freelance-plutot-quun-cdi 301
+/blog/les-avantages-de-faire-appel-a-des-freelances /blog/pourquoi-faire-appel-a-un-freelance-plutot-quun-cdi 301
+/blog/pourquoi-recruter-des-freelances-en-2026 /blog/pourquoi-faire-appel-a-un-freelance-plutot-quun-cdi 301
+/blog/comment-tourner-les-tendances-du-recrutement-a-son-avantage /blog/freelancing-2026-chiffres-cles 301
+/blog/les-tendances-sur-le-recrutement-de-freelance /blog/freelancing-2026-chiffres-cles 301
+/blog/le-growth-recruiting-cest-quoi /blog/freelancing-2026-chiffres-cles 301
+/blog/roadmap-produit-product-manager-freelance /blog/product-manager-freelance-roadmap 301
+/blog/onboarding-freelance-full-remote /blog/onboarding-freelance 301
+/blog/matching-humain-et-recrutement-freelance /blog/notre-processus-de-matching-freelance-entreprise 301
+/blog/securiser-une-mission-freelance-guide-juridique-complet /blog/contrat-freelance 301
+/blog/securiser-vos-donnees-avec-un-freelance-it /blog/proteger-la-confidentialite-des-donnees-de-votre-entreprise-lorsque-vous-travaillez-avec-des-freelances 301
+/blog/les-meilleures-plateformes-pour-recruter-des-freelances-en-2025 /blog/plateforme-freelance 301
+/blog/les-criteres-pour-choisir-une-agence-de-developpement-web /blog/comment-choisir-la-meilleure-agence-de-creation-de-sites-web 301
+/blog/recrutement-freelance-adapter-sa-strategie-selon-la-taille-dentrreprise /blog/freelances-adapter-sa-strategie-selon-la-taille-de-l-entreprise 301
+/blog/recrutement-freelance-faq /blog/faq-faire-appel-a-un-freelance 301
+/blog/recrutement-freelance-remote-hybride-ou-on-site /blog/freelance-remote-hybride-ou-sur-site 301
+/blog/recrutement-freelance-scorecard /blog/scorecard-selection-freelance 301
+/blog/recruter-les-meilleurs-talents-europeens-pour-vos-projets-digitaux /blog/talents-europeens-pour-vos-projets-digitaux 301
+/blog/time-to-market-accelerer-grace-au-recrutement-freelance /blog/time-to-market-accelerer-grace-aux-freelances 301
+/en/blog/freelance-designer-find-the-right-professional /en/blog/how-to-find-the-right-freelance-designer 301
+/en/blog/find-your-freelance-designer-in-24-hours /en/blog/how-to-find-the-right-freelance-designer 301
+/en/blog/benefits-of-working-with-freelancers /en/blog/freelancer-vs-permanent-hire 301
+/en/blog/why-hire-freelancers-in-2026 /en/blog/freelancer-vs-permanent-hire 301
+/en/blog/turning-talent-trends-to-your-advantage /en/blog/freelancing-2026-key-figures 301
+/en/blog/freelance-hiring-trends /en/blog/freelancing-2026-key-figures 301
+/en/blog/what-is-growth-recruiting /en/blog/freelancing-2026-key-figures 301
+/en/blog/product-roadmap-with-a-freelance-product-manager /en/blog/freelance-product-manager-roadmap 301
+/en/blog/fully-remote-freelance-onboarding /en/blog/freelance-onboarding 301
+/en/blog/human-matching-freelance-hiring /en/blog/our-freelance-matching-process 301
+/en/blog/securing-a-freelance-engagement-legal-guide /en/blog/freelance-contract 301
+/en/blog/securing-your-data-with-an-it-freelancer /en/blog/protecting-data-confidentiality-with-freelancers 301
+/en/blog/best-freelance-platforms-2025 /en/blog/freelance-platform 301
+/en/blog/how-to-choose-a-web-development-agency /en/blog/how-to-choose-a-web-design-agency 301
+/blog/quest-ce-que-le-bitcoin /blog 301
+/en/blog/what-is-bitcoin /en/blog 301
+/blog/le-bitcoin-est-il-vraiment-decentralise /blog 301
+/en/blog/is-bitcoin-really-decentralised /en/blog 301
+/blog/le-design-ethique-quest-ce-que-cest /design 301
+/en/blog/what-is-ethical-design /en/design 301
+
 # Anciennes URLs du site Webflow (dgitags.io redirige vers ce domaine en conservant le chemin)
 /studios /studios-et-collectifs 301
 /agence-seo /sea-social-ads-seo 301
 /agence-sea /sea-social-ads-seo 301
 /marketing /sea-social-ads-seo 301
 /produits /product-et-project 301
-/blog-post/pourquoi-vous-devez-creer-unblog /blog/pourquoi-integrer-un-blog-a-votre-site-web 301
+/blog-post/pourquoi-vous-devez-creer-unblog /blog 301
 
 # Police : un seul fichier variable remplace les 5 copies par graisse
 /assets/fonts/pjs-400.woff2 /assets/fonts/pjs-variable.woff2 301

@@ -1,95 +1,112 @@
 ---
 title: "UX Designer freelance"
-metaTitle: "UX Designer freelance avec digitags.work"
-description: "UX designer freelance : interfaces intuitives et expérience utilisateur fluide pour la création ou la refonte de votre site. Trouvez le talent idéal."
+metaTitle: "UX designer freelance : recherche, parcours et tests"
+description: "Trouvez un UX designer freelance vérifié pour vos parcours, vos tests utilisateurs ou votre refonte. Profils recommandés par leurs pairs, mission cadrée."
 image: "/uploads/metiers/ux-designer-freelance-cover.webp"
 blogCategory: "design"
 ---
 
-L'UX design, ou design d'expérience utilisateur, est un métier qui joue un rôle essentiel dans la création de produits et de services digitaux. L’UX designer freelance est chargé de concevoir des interfaces qui répondent aux besoins et aux attentes des utilisateurs, tout en garantissant une expérience fluide et agréable. Vous prévoyez une [**refonte de site internet**](/projets/refonte-de-site-internet) ? C’est peut-être l’occasion de faire appel à nous pour vous faire matcher avec le bon UX designer freelance.
+Vous cherchez un UX designer freelance pour comprendre vos utilisateurs, simplifier un parcours ou préparer une refonte ? digitags.work vous présente des UX designers indépendants issus d'un réseau fermé de plus de 1 600 freelances du digital, vérifiés et recommandés par leurs pairs. Vous rencontrez les profils retenus pour votre contexte, puis la mission démarre avec un cadre clair.
 
-## **Rôles et responsabilités d'un UX designer freelance**
+L'UX designer, ou designer d'expérience utilisateur, rend un [produit digital](/projets/concevoir-un-produit-digital) utile et simple à utiliser. Il observe les usages, structure l'information, conçoit les parcours et les teste avant que vos équipes ne développent. On ne le juge pas à la beauté des écrans, mais à la facilité avec laquelle vos utilisateurs atteignent leur objectif.
 
-Un UX designer freelance a de nombreuses responsabilités dans le processus de conception d'un produit ou d'un service. Il doit d'abord mener des recherches approfondies pour comprendre les besoins des utilisateurs et les tendances du marché. Ensuite, il doit analyser les données recueillies et les transformer en informations exploitables pour la conception.
+## Quand faire appel à un UX designer freelance ?
 
-Une fois les informations collectées et analysées, l'UX designer doit concevoir des interfaces et des interactions qui répondent aux besoins des utilisateurs. Cela implique de créer des maquettes et des prototypes, de les tester avec des utilisateurs réels et d'apporter des améliorations en fonction de leurs retours.
+Un regard UX extérieur est particulièrement utile dans ces situations :
 
-Enfin, l'UX designer doit collaborer avec d'autres membres de l'équipe de développement, tels que les développeurs et les [**UI designer**](/metiers/ui-designer-freelance), pour assurer la mise en œuvre réussie de la conception.
+- **Parcours qui décroche** : un tunnel de commande, un formulaire ou un onboarding perd des utilisateurs, sans que vous sachiez exactement où ni pourquoi.
+- **Nouveau produit ou nouvelle fonctionnalité** : vous voulez valider les besoins et tester un prototype avant d'engager le budget de développement.
+- **[Refonte de site](/projets/refonte-de-site-internet) ou d'application** : vous devez repartir des usages réels plutôt que des préférences internes.
+- **Équipe produit sans designer** : vos développeurs et votre product manager avancent sans personne pour porter l'expérience utilisateur.
+- **Pic de charge ou absence** : votre équipe design a besoin d'un renfort opérationnel pour quelques semaines ou quelques mois.
 
-## **Pourquoi l’UX design est important pour votre entreprise ?**
+## Les missions typiques d'un UX designer freelance
 
-La conception UX est extrêmement importante car elle garantit que les produits et services digitaux répondent aux besoins et aux attentes des utilisateurs. Une bonne conception UX permet de créer des interfaces conviviales, intuitives et agréables à utiliser, ce qui améliore l'expérience globale de l'utilisateur.
+Selon votre maturité et votre calendrier, la mission peut prendre plusieurs formes :
 
-Une expérience utilisateur positive peut avoir un impact significatif sur les résultats d'une entreprise. Les utilisateurs satisfaits sont plus susceptibles de recommander un produit ou un service, de rester fidèles à une marque et d'effectuer des achats. En revanche, une mauvaise expérience utilisateur peut entraîner une frustration, une diminution de l'utilisation du produit et une perte potentielle de clients.
+- **Audit UX** : analyse heuristique, revue des données d'usage et liste priorisée des irritants à corriger.
+- **[Recherche utilisateur](/projets/mener-une-phase-dux-research)** : entretiens, questionnaires, tests d'utilisabilité, puis synthèse sous forme de personas ou de parcours.
+- **Architecture de l'information** : arborescence, navigation, tri de cartes et organisation des contenus.
+- **Wireframes et prototypes** : parcours clés maquettés en basse puis moyenne fidélité, prototypes cliquables testés avec de vrais utilisateurs.
+- **Tests et itérations** : tests modérés ou à distance, mesure de la réussite des tâches et recommandations argumentées.
+- **Accompagnement des équipes** : ateliers de co-conception, transmission des méthodes et suivi pendant le développement.
 
-Le travail réalisé par l’UX designer permet de vous différencier de vos concurrents en offrant des expériences utilisateur propre à votre entreprise et en fidélisant votre clientèle.
+## UX designer, UI designer, product designer : qui fait quoi ?
 
-## **Les compétences essentielles d'un UX designer**
+L'UX designer travaille sur la logique de l'expérience : qui sont les utilisateurs, ce qu'ils cherchent à faire, dans quel ordre et avec quels obstacles. Ses livrables sont des synthèses de recherche, des parcours, des wireframes et des prototypes testés.
 
-Un UX designer doit posséder un ensemble de compétences techniques et créatives pour réussir dans son domaine. Voici quelques compétences essentielles que nos talents UX designer freelances détiennent :
+L'[UI designer](/metiers/ui-designer-freelance) prend le relais sur l'interface visuelle : grille, typographie, couleurs, composants, états et design system. Le [product designer](/metiers/product-designer-freelance) couvre ces deux dimensions et s'engage en plus sur des résultats produit, comme l'activation ou la rétention.
 
-1.  Connaissance approfondie des principes de conception et des meilleures pratiques UX.
-2.  Capacité à mener des recherches utilisateurs et à analyser les données.
-3.  Compétences en conception d'interfaces utilisateur et en création de maquettes.
-4.  Capacité à collaborer efficacement avec d'autres membres de l'équipe de développement.
-5.  Excellentes compétences en communication et en présentation.
-6.  Capacité à rester à jour avec les dernières tendances et innovations en matière de conception UX.
+Beaucoup de freelances ont une double compétence UX/UI. C'est un choix pertinent pour un site ou un produit de taille modeste. Sur un produit complexe ou une refonte d'envergure, séparer les rôles permet d'aller plus loin, dans la recherche comme dans la qualité visuelle.
 
-## **Les différentes étapes du processus de conception UX**
+## Compétences et outils à vérifier
 
-Le processus d’UX design comprend plusieurs étapes clés qui permettent de créer des produits et des services qui répondent aux besoins des utilisateurs. Voici un aperçu des étapes couramment suivies par nos UX designers freelances :
+Avant de choisir, regardez moins la liste des logiciels que la façon dont le designer raisonne. Les points à vérifier en entretien :
 
-1.  Recherche et analyse : Cette étape consiste à collecter des informations sur les utilisateurs, à comprendre leurs besoins et à analyser les données pour obtenir des informations exploitables.
-2.  Conception conceptuelle : Sur la base des informations collectées, l'UX designer crée des concepts et des maquettes pour représenter la vision du produit ou du service.
-3.  Prototypage : À cette étape, l'UX designer crée des prototypes interactifs pour tester les concepts avec les utilisateurs réels et recueillir des commentaires.
-4.  Test et itération : Les prototypes sont testés avec les utilisateurs, et les résultats sont utilisés pour affiner et améliorer la conception.
-5.  Développement et mise en œuvre : Une fois la conception finalisée, l'UX designer collabore avec les développeurs pour mettre en œuvre la conception et s'assurer que le produit final correspond aux attentes des utilisateurs.
-6.  Évaluation de l'expérience utilisateur : Après le lancement du produit, l'UX designer évalue l'expérience utilisateur pour identifier les points forts et les points faibles de la conception et apporter les améliorations nécessaires.
+- **Portfolio argumenté** : des études de cas qui montrent le problème de départ, les hypothèses, les tests et le résultat, pas seulement des écrans finis.
+- **Méthode de recherche** : sa façon de choisir les participants aux tests, de mener un entretien sans orienter les réponses et de trier les enseignements.
+- **Maîtrise des outils** : Figma et FigJam pour les maquettes, prototypes et ateliers, Miro pour la cartographie des parcours, des outils de test à distance et d'analyse comme Google Analytics ou Hotjar.
+- **Accessibilité** : connaissance des principes WCAG et du RGAA, contrastes, navigation au clavier et structure des contenus.
+- **Collaboration avec les développeurs** : annotations claires, passage de relais documenté et disponibilité pendant le développement pour trancher les cas limites.
+- **Communication** : capacité à présenter ses choix à une direction et à défendre l'utilisateur face aux contraintes business.
 
-En suivant ces étapes, un UX designer peut créer des produits et des services qui offrent une expérience utilisateur exceptionnelle.
+## Quelle séniorité choisir pour votre projet ?
 
-## **Outils utilisés par nos UX designers freelances**
+Un UX designer confirmé suffit souvent pour produire des maquettes et mener des tests sur un périmètre bien défini. Un profil senior devient nécessaire quand le problème est encore flou, que plusieurs équipes sont concernées ou qu'il faut convaincre une direction. Il sait cadrer, prioriser et animer des ateliers avec des parties prenantes exigeantes.
 
-Les UX designers utilisent une variété d'outils pour faciliter leur travail. Voici quelques-uns des outils les plus couramment utilisés :
+Côté budget, notre [guide des TJM freelances](/blog/tjm-freelance) donne une fourchette indicative de 450 à 650 € par jour pour les UX/UI designers, avec des pics autour de 800 € pour les spécialistes des design systems. La double compétence recherche et UI, ainsi que l'expérience de secteurs exigeants comme la fintech ou la santé, tirent les tarifs vers le haut.
 
-1.  Logiciels de conception d'interfaces utilisateur, tels que Sketch, Adobe XD et Figma, qui permettent de créer des maquettes et des prototypes interactifs.
-2.  Outils de [recherche utilisateur](/projets/mener-une-phase-dux-research), tels que des questionnaires en ligne, des entretiens et des tests utilisateurs, pour collecter des informations sur les besoins des utilisateurs.
-3.  Outils d'analyse de données, tels que Google Analytics, pour analyser les comportements des utilisateurs et obtenir des informations exploitables.
-4.  Outils de collaboration, tels que Trello et Slack, pour faciliter la communication et la collaboration au sein de l'équipe de développement. Découvrez [**les meilleurs outils pour collaborer avec des freelances**](/blog/les-meilleurs-outils-pour-collaborer-avec-des-freelances).
-5.  Outils de test utilisateur, tels que UserTesting, qui permettent de recueillir des commentaires et des insights des utilisateurs réels.
+## Comment se passe la mission avec digitags
 
-Ces outils aident les UX designers à créer, tester et améliorer leurs conceptions pour offrir une expérience utilisateur exceptionnelle.
+Notre rôle est de vous faire gagner du temps sans rien sacrifier sur la qualité du profil.
 
-## **Tendances actuelles en matière de conception de site web**
+### Cadrage de votre besoin
 
-L’UX design est un domaine en constante évolution, et il est important pour les UX designers freelances de rester à jour avec les dernières tendances et innovations. Voici quelques-unes des tendances actuelles en matière de conception UX :
+Nous échangeons avec vous sur le contexte, les utilisateurs visés, les livrables attendus, le calendrier et le budget. Ce brief sert de base à toute la suite.
 
-1.  Conception mobile-first : Avec l'explosion de l'utilisation des smartphones, la conception mobile-first est devenue essentielle pour offrir une expérience utilisateur optimale sur les appareils mobiles.
-2.  Micro-interactions : Les micro-interactions sont de petites animations ou réactions qui se produisent lorsque les utilisateurs interagissent avec une interface. Elles ajoutent de l'interactivité et du dynamisme à l'expérience utilisateur.
-3.  Design minimaliste : Le design minimaliste met l'accent sur la simplicité et la clarté, en éliminant tout élément superflu. Cela permet aux utilisateurs de se concentrer sur l'essentiel et facilite la navigation et l'utilisation des interfaces.
-4.  Intelligence artificielle et chatbots : L'utilisation de l'intelligence artificielle et des chatbots permet d'offrir des expériences utilisateur personnalisées et d'améliorer l'efficacité des interactions entre les utilisateurs et les interfaces.
+### Sélection par les pairs
 
-‍
+Nous cherchons dans notre réseau fermé des UX designers vérifiés et recommandés par d'autres freelances qui ont travaillé avec eux. Nous confirmons ensuite leur disponibilité réelle et leur intérêt pour votre projet.
 
-## Trouver un UX Designer freelance avec digitags.work
+### Présentation des profils
 
-Si vous faites face à l’un des défis suivants, faire appel à un UX Designer en freelance est une solution :
+Vous recevez une courte sélection de profils, avec des études de cas proches de votre problématique. Vous les rencontrez et faites votre choix. Si aucun ne vous convient, nous relançons la recherche.
 
--   **Flexibilité** : Il peut intervenir pour quelques semaines ou quelques mois, selon les besoins de vos projets de conception et d'amélioration d'expérience utilisateur.
--   **Opérationnel** : L’UX Designer freelance peut intégrer rapidement vos équipes produit ou design pour concevoir des interfaces intuitives et fluides, tout en tenant compte des besoins utilisateurs et des objectifs business.
--   **Conseil** : Grâce à sa diversité d’expériences auprès de divers clients et industries, il propose des approches innovantes pour optimiser l’expérience utilisateur de vos produits ou services digitaux.
--   **Formation** : Il peut former vos équipes internes ou accompagner un UX designer junior pour développer ses compétences en matière de recherche utilisateur, prototypage et tests d’usabilité.
+### Démarrage et suivi
 
-Digitags.work vous aide à relever vos défis via le recrutement freelance d’UX Designers expérimentés.
+Nous contractualisons directement la mission avec vous, organisons le démarrage (accès, rituels, interlocuteurs) et restons présents jusqu'au terme de la mission pour veiller aux délais et à la qualité.
 
-‍
+## Questions fréquentes sur l'UX designer freelance
 
-## Trouvez l'UX Designer fait pour vous !
+### Combien de temps dure une mission d'UX design ?
 
-![Trouvez l'UX Designer fait pour vous !](/uploads/metiers/ux-designer-freelance-0.webp)
+Tout dépend du périmètre. Un [audit UX](/projets/audit-ux) ou une série de tests peut tenir en quelques semaines. Une refonte de parcours ou l'accompagnement d'une équipe produit s'étale plutôt sur plusieurs mois. Le cadrage permet de fixer une durée réaliste dès le départ.
 
-Chez Digitags, nous vous accompagnons dans vos besoins en UX design grâce à notre hub de 1500 talents freelances. Nous discutons de votre projet afin de cerner vos attentes et vous mettons en relation avec l’UX designer qui convient à vos besoins.
+### Un UX designer freelance peut-il aussi réaliser l'interface ?
 
-Nous garder un oeil sur le projet durant toute sa réalisation et le contractualisons directement avec vous. Nous nous assurons du suivi et de la bonne tenue des délais. Vous souhaitez trouver un UX designer freelance pour votre projet de [**création ou refonte de site web**](/projets/refonte-de-site-internet) ? [**Discutons-en**](/contact) !
+Oui, de nombreux profils sont UX/UI. Précisez-le dans votre besoin : nous vous présenterons des designers qui maîtrisent les deux, ou un binôme UX et UI si l'ampleur du projet le justifie.
 
-‍
+### La mission peut-elle se faire à distance ?
+
+Oui. La plupart des missions se déroulent à distance ou en hybride, avec des ateliers sur place quand c'est utile. Les entretiens et les tests utilisateurs se mènent aussi très bien en visio.
+
+### Quels livrables attendre en fin de mission ?
+
+Selon le périmètre : synthèse de recherche, personas ou parcours, arborescence, wireframes, prototype testé, recommandations priorisées et documentation pour les développeurs. Fixez-les noir sur blanc au moment du cadrage.
+
+### Peut-on constituer une équipe design complète ?
+
+Oui. Nous pouvons réunir autour de votre projet un UX designer, un UI designer, un [UX writer](/metiers/ux-writer-freelance) ou un product designer, ou vous orienter vers un [studio de freelances](/studios-et-collectifs) déjà constitué.
+
+## Trouver votre UX designer freelance avec digitags.work
+
+![UX designer freelance qui présente des maquettes de parcours à une équipe](/uploads/metiers/ux-designer-freelance-0.webp)
+
+Travailler avec un UX designer freelance vous apporte :
+
+- **Flexibilité** : une intervention de quelques semaines ou de plusieurs mois, calée sur votre roadmap.
+- **Opérationnel rapidement** : un profil expérimenté qui s'intègre à vos équipes produit ou design dès les premiers jours.
+- **Regard extérieur** : une expérience acquise auprès de nombreux clients et secteurs pour challenger vos hypothèses.
+- **Transmission** : des méthodes de recherche, de prototypage et de test que vos équipes gardent après la mission.
+
+Décrivez-nous votre projet : nous vous présentons des UX designers freelances vérifiés, disponibles et adaptés à votre contexte. [**Discutons-en**](/contact).

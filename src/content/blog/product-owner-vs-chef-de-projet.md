@@ -227,7 +227,7 @@ En définitive, un PPO est souvent utile lorsque le PO est **débordé** et qu�
 
  Les chefs de projet et les Product Owner sont donc **deux métiers distincts** même s’ils exercent parfois des compétences similaires. C’est la raison pour laquelle ils ne doivent pas être utilisés de manière interchangeable au sein d’une entreprise. 
 
-Il est donc important de **comprendre les rôles et les responsabilités de chacun** au sein d’une entreprise afin de recruter les bonnes personnes et les bons métiers là où c’est nécessaire.
+Il est donc important de **comprendre les rôles et les responsabilités de chacun** au sein d’une entreprise afin de mobiliser les bonnes personnes et les bons métiers là où c’est nécessaire.
 
 ‍
 

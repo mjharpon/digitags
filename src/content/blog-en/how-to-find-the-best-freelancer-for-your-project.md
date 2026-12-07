@@ -2,7 +2,7 @@
 title: "How to find the best freelancer for your project"
 description: "How do you find the best freelancer for your project? Where to look, how to assess skills, set the budget and negotiate rates: our tips."
 date: 2023-08-31
-tags: [freelancer, recrutement, design, tech-et-data, webmarketing, product]
+tags: [freelancer, collaboration, design, tech-et-data, webmarketing, product]
 image: "/uploads/blog/comment-trouver-le-meilleur-freelance-adapte-au-projet-cover.avif"
 ---
 

@@ -18,7 +18,7 @@ The **AI freelancer** brings several decisive advantages. First, they have a pan
 
 Finally, a freelancer lets you experiment without committing long term. You can run a three-month **AI freelance mission** to launch a POC, validate the business relevance and then decide whether or not to bring the skills in-house.
 
-> **Read also:** [Product roadmap: what a freelance Product Manager brings](/en/blog/product-roadmap-with-a-freelance-product-manager)
+> **Read also:** [Freelance product manager: structure and speed up your product roadmap](/en/blog/freelance-product-manager-roadmap)
 
 ## The most requested AI freelance missions
 

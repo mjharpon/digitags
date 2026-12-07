@@ -32,7 +32,7 @@ People hold a crucial place in UX design, because everything depends on their in
 
 By combining the different aspects mentioned above, the UX designer builds a bridge between a company and its customers' needs. When you think about it, the UX designer would make a great viaduct.
 
-> **Read also:** [Discovering Figma](/en/blog/discovering-figma)
+> **Read also:** [Freelance designer: how to find the right profile for your project](/en/blog/how-to-find-the-right-freelance-designer)
 
 ## **UI designer: _user interface_**
 

@@ -18,7 +18,7 @@ A redesign lets you fix any problems with your current site, such as technical i
 
 A redesign is also a good opportunity to reassess your brand and make sure your website properly reflects your [**visual identity**](/en/projects/visual-identity). Trends evolve, so you need to make sure your online presence is in step with the image you want to convey.
 
-> **Read also:** [The benefits of Webflow for building your website](/en/blog/benefits-of-webflow)
+> **Read also:** [How to find the best freelancer for your project](/en/blog/how-to-find-the-best-freelancer-for-your-project)
 
 ## **Step 1: audit the current state of your website**
 

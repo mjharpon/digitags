@@ -16,7 +16,7 @@ Hiring a permanent employee is expensive. Training someone takes time. And somet
 
 ### The concrete advantages of a lasting partnership
 
-A freelancer on a long mission means, first of all, stability without the constraints of a classic recruitment. They level up on your tools, your culture, your processes. After a few months, they no longer just deliver work: they propose solutions tuned to your specific context.
+A freelancer on a long mission means, first of all, stability without the constraints of a permanent hire. They level up on your tools, your culture, your processes. After a few months, they no longer just deliver work: they propose solutions tuned to your specific context.
 
 Budget-wise, it's also smarter. Rates negotiate better over substantial volume, and you save all the time (and money) that repeated briefs with different providers would have cost. Not to mention quality: the learning curve is behind you, the freelancer knows your requirements and your preferences.
 

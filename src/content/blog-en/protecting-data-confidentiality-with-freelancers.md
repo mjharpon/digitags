@@ -1,81 +1,117 @@
 ---
-title: "Protecting your company's data confidentiality when working with freelancers"
-description: "Protect your data confidentiality when working with freelancers: contracts and non-compete clauses to secure your sensitive information."
+title: "Freelancers and data confidentiality: contracts, access and GDPR"
+description: "Data confidentiality with freelancers: NDAs, GDPR data processing agreements, access management and offboarding. The guide to protecting your company."
 date: 2023-04-21
-tags: [recrutement, freelancer]
+updated: 2026-12-07
+tags: [tech-et-data, freelancer]
 image: "/uploads/blog/proteger-la-confidentialite-des-donnees-de-votre-entreprise-lorsque-vous-travaillez-avec-des-freelances-cover.webp"
+faq:
+  - q: "Should a freelancer sign an NDA, even for a short engagement?"
+    a: "Yes. Even on an engagement of a few days, a freelancer may see your technical architecture, your roadmap or customer data. A non-disclosure agreement is quick to sign and protects you: have it signed before you send the detailed brief."
+  - q: "Is a freelancer who handles our customer data subject to the GDPR?"
+    a: "Yes. As soon as they process personal data on your behalf, they are a processor under the GDPR and you remain the controller. You therefore need to sign a data processing agreement with them, setting out their obligations on security, confidentiality and incident notification."
+  - q: "What should you do if a freelancer refuses to sign a confidentiality clause?"
+    a: "Treat it as a red flag. A confidentiality clause is a standard safeguard in any digital engagement. A refusal shows either a lack of awareness of the stakes or a wish to keep a free hand. Either way, it's better to turn to another profile."
+  - q: "How do you work with a freelancer who also works for competitors?"
+    a: "It's common in specialist fields. Use a reinforced confidentiality clause that forbids any reuse of your information, code or data for other clients, limit their access strictly to the scope of the engagement, and only share your overall strategy if their work requires it."
 ---
 
-# **Protecting your company's data confidentiality when working with freelancers**
+Bringing in a freelancer lets you move fast on a tech, data or marketing project without growing your teams. But as soon as an external contractor accesses your systems, your code or your customer data, confidentiality becomes a central issue. A leak, an oversight or a forgotten access can be costly, both for your reputation and for compliance.
 
-Freelancers have quickly established themselves as key players in the professional world. As companies face a shortage of qualified talent, they can count on freelancers to provide specialist work and deliver viable strategic services. However, when it comes to protecting your company's data confidentiality, it's essential to take certain measures. In this article, we'll explain how to set up a freelance contract with a non-compete clause to guarantee the protection of the crucial, sensitive information freelancers need access to.
+The good news: security and agility aren't at odds. With a clear contract, a few technical reflexes and a rigorous organisation, you can open your projects to external experts while keeping control of your information. Here's how.
 
-## **Legal obligations**
+## Why the issue is different with a freelancer
 
-When a client company and a freelancer agree on the provision of a service, they must conclude a contract. This contract can take the form of a simple work contract or a more complex contract including additional clauses.
+A freelancer works for a limited period, often remotely, with their own tools. They work for several clients and don't necessarily follow your internal processes. The most common risks:
 
-Whatever type of contract is chosen, the rights and obligations of the parties are clearly defined.
+- **Accidental exposure**: a poorly protected laptop, public Wi-Fi, a badly configured personal cloud storage account.
+- **Access that outlives the engagement**, simply forgotten on the client side.
+- **Reuse of information** for other clients, sometimes competitors, for lack of a clear clause.
+- **An attack targeting the freelancer**, using their access as a way into your systems.
 
-### **What legal contracts exist between a client company and a freelancer?**
+> **Read also:** [Why work with a freelance developer?](/en/blog/why-work-with-a-freelance-developer)
 
-A contract is the legal basis on which any contractual relationship between a client company and a freelancer rests. It is a written document that defines and specifies the rights and obligations of each party.
+## What the GDPR says: you remain responsible
 
-A work contract is often needed to provide a legal framework for this relationship. In France, there are different forms of work contract: fixed-term contract (*CDD*, *Contrat à Durée Déterminée*), permanent contract (*CDI*, *Contrat à Durée Indéterminée*), etc. 
+The GDPR makes no distinction between an employee and a freelancer. As soon as a contractor processes personal data on your behalf (customer emails, HR data, prospects), they are a **processor** under the regulation, and your company remains the controller.
 
-### **What are the rights and obligations of both parties?**
+In practice, you must be able to show that you governed access to the data: contract, confidentiality, access management, traceability. In case of breach, fines can reach 4% of annual worldwide turnover. And beyond fines, a leak undermines the trust of your customers and partners.
 
-The rights and obligations of the freelancer and the client generally appear in the contract, but some are also imposed by the French Labour Code (*code du travail*) or any other regulations applicable in the country concerned. The freelancer has the right to demand reasonable pay for their work, compensation if certain contractual conditions are not met, and protection against potential abuse by the client regarding the content of the contract.
+## The clauses to include in the contract
 
-On the other hand, the client has the right to obtain the product or service requested through the contract and requires that these be delivered in the best possible conditions according to the agreed terms.
+Before granting any access, the contract sets the rules. No need for a legal tome, but some clauses are essential. For the rest of the framework (scope, price, termination), see our guide to the [freelance contract](/en/blog/freelance-contract).
 
-### **Which confidentiality clauses should you include in a freelance contract?**
+### The non-disclosure agreement (NDA) and confidentiality clause
 
-A confidentiality clause is very important to protect privileged or confidential information exchanged between the client company and the freelancer during the engagement. This clause can prohibit the freelancer from disclosing any information about the company that could harm its reputation or compromise its competitiveness.
+All information exchanged during the engagement stays confidential, during and after the collaboration. A good agreement specifies what is covered (documents, data, code, business information), the exceptions (information already public), how long the obligation lasts after the engagement and the consequences of a breach. Have it signed before you send the detailed brief.
 
-It can also cover any document, commercial or personal information whose disclosure could damage the company or the freelancer. It is essential that this clause is clearly defined and that both parties accept it. It must absolutely provide for a penalty in the event of a breach, set out in writing in the contract. You can also include clauses relating to unfair competition, non-solicitation and a ban on using professional contacts for personal purposes.
+### The GDPR data processing agreement
 
-> **Read also:** [How to attract the best freelance talent and keep them](/en/blog/attract-and-retain-top-freelance-talent)
+If the freelancer processes personal data, a data processing agreement (DPA) is mandatory. It describes the data concerned, the security measures, the obligation to notify you of any incident without delay, and what happens to the data at the end of the engagement: return or deletion.
 
-## **Information protection measures**
+### Security obligations
 
-Any company that engages a freelancer must take measures to protect its confidential information, whether personal or commercial data. These measures mainly consist of putting systems and procedures in place so that the freelancer cannot access sensitive information.
+Write down your requirements in black and white: data encryption, approved tools, two-factor authentication, a ban on storing your files in personal spaces, the procedure in case of an incident.
 
-### **How do you protect confidential information?**
+### Intellectual property
 
-Companies can put various means in place to secure their data in the context of a contractual relationship with a freelancer. For example, they can:
+Without a written assignment of rights, the freelancer remains, as a rule, the owner of the rights to what they produce, including code. Make sure the deliverables, developments and documentation produced during the engagement are assigned to you. This is essential if you want to evolve the project with another team, raise funds or sell your product.
 
--   Restrict physical access to premises and servers;
--   Protect IT networks against intrusion;
--   Restrict access through usernames and passwords;
--   Encrypt data;
--   Organise regular operating system updates.
+### Non-solicitation rather than non-compete
 
-### **What are the means of securing data?**
+An overly broad non-compete clause is hard to justify with an independent contractor and may be challenged. To protect your information, solid confidentiality, a non-solicitation clause (covering your clients or your staff) and a ban on using your contacts for other purposes are often more effective.
 
-Once the technical systems have been put in place, you need to make sure that all members of an organisation respect data protection principles. This starts with training every staff member and freelancer on confidentiality and the handling of the company's sensitive data.
+## Good technical practices
 
-An internal charter is often essential as a reminder of the good practices to follow. There are also solutions such as electronic signatures that make it possible to legally seal a transaction.
+The contract isn't enough: you also need to limit, technically, what an incident could expose. Without making your freelancer's life harder.
 
-### **How do you ensure confidentiality is respected?**
+### The principle of least privilege
 
-To guarantee that confidentiality is properly respected, it's important to include this clause in the initial contract signed between the client company and the freelancer. In addition, internal checks (IT audits) should be carried out regularly to verify that the clause is being applied.
+Grant only the access the engagement requires. A developer working on an API doesn't need the full customer database or the production servers. Create dedicated, named accounts with limited rights: access only to the relevant repositories on GitHub or GitLab, segmented roles on your cloud environments (AWS, Azure, GCP).
 
-## **Legal consequences**
+### Strong authentication and password management
 
-Breaching confidentiality clauses or the GDPR is punishable by law. Indeed, the penalties applicable to those responsible are very severe and can range from a fine to a prison sentence in the most serious cases. 
+Turn on two-factor authentication for every critical tool: code, cloud, project management, VPN. Share credentials through a team password manager, never in plain text by email or chat.
 
-### **What are the legal consequences of a confidentiality breach?**
+### Isolated environments
 
-In the event of a breach of the contractual clauses relating to confidentiality, the freelancer is liable to a criminal penalty such as a fine and/or prison. It is therefore important to be well informed about the legal obligations and to take the necessary measures to respect these clauses.
+Have your freelancers work on development or staging environments separate from production, with anonymised or dummy data where possible. Production access should remain the exception, justified and logged. For remote connections, a VPN lets you log access and cut it off instantly.
 
-Moreover, if the freelancer uses or discloses confidential information for commercial or other purposes, they can be prosecuted for unfair competition or anti-competitive practices.
+### Encrypted exchanges
 
-### **What remedies are available to the client and the freelancer?**
+Sensitive files go through an encrypted, password-protected sharing service, not as email attachments. Database connections use encrypted links. And if data must be stored temporarily on the freelancer's side, require full-disk encryption.
 
-The client and the freelancer each have various means of asserting their rights if the confidentiality clause is not respected. In particular, the client can turn to a competent court to seek compensation if their company has suffered direct harm as a result of the breach.
+## Organising the collaboration in four steps
 
-### **How do you avoid conflicts and disputes related to confidentiality?**
+### 1. Contractual framing
 
-To avoid any misunderstanding between the freelancer and the company, the first thing to do is to clearly define the legal framework guaranteeing strict compliance with contractual obligations. Once this framework is in place, it is advisable to hold regular meetings between the client company and the freelancer to remind each party of the commitments they have made.
+Sign the NDA and confidentiality clauses before any sensitive exchange, and define the GDPR obligations and security requirements.
 
-In conclusion, protecting your company's data confidentiality is essential when working with freelancers. The risks of data breaches and theft of confidential information can be significant if appropriate security measures are not taken. It is therefore crucial to make sure that the freelancers you work with understand the importance of data confidentiality and that they respect your company's security policies. It is also recommended to put security controls in place, such as restricting access to data, using encryption software and implementing password management policies. By protecting the confidentiality of your data, you can minimise the risks to your company and secure the trust of your clients and business partners.
+### 2. Secure onboarding
+
+Open only the access needed, turn on two-factor authentication and give a short briefing on your rules: approved tools, forbidden practices, who to contact in case of doubt. A good-practice document shared on day one avoids unpleasant surprises. Our guide to [freelance onboarding](/en/blog/freelance-onboarding) covers this step in detail.
+
+### 3. Traceable collaboration
+
+Turn on activity logs on critical systems so you know who did what, and when. Regularly review the external accounts that are still active and deactivate those no longer needed. Progress meetings are also a chance to remind everyone of their commitments.
+
+### 4. Complete offboarding
+
+At the end of the engagement, apply a strict checklist: revoke all access (VPN, cloud, tools, code repositories), change shared passwords, have the data stored on the freelancer's side returned or deleted with written confirmation, and archive the logs. Don't rely on goodwill alone: even the best freelancer can forget a file on their hard drive.
+
+## Choosing a freelancer who takes security seriously
+
+Some signals are reassuring:
+
+- **Certifications or training** in security or data protection (ISO 27001, CISSP, GDPR training). Not an absolute guarantee, but a good sign.
+- **Verifiable references**, ideally in demanding sectors (healthcare, finance, HR), where compliance rules are already familiar.
+- **Transparency about their methods**: they can explain how they protect their workstation (updates, firewall, encryption, backups).
+- **Ready acceptance of your requirements**: they suggest an NDA themselves and accept two-factor authentication and isolated environments. If they find it "too complicated", move on.
+
+To check the rest of their skills, see our [method for evaluating a tech freelancer](/en/blog/how-to-evaluate-a-tech-freelancer).
+
+## A secure framework from day one with digitags
+
+At digitags, we help executives and tech teams structure their freelance engagements, from contracting to day-to-day good practice. Freelancers in our network are interviewed before joining the hub, which lets us put forward profiles used to demanding environments.
+
+Looking for a freelance [DevOps engineer](/en/roles/freelance-devops-engineer), [tech lead](/en/roles/freelance-tech-lead) or [data engineer](/en/roles/freelance-data-engineer)? Explore our [Tech & Data](/en/tech-and-data) expertise or [tell us about your project](/en/contact).

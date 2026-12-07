@@ -3,7 +3,7 @@ title: "Senior vs junior: how to choose"
 description: "Junior or senior? Learn how to choose the right profile for your needs and missions. digitags.work helps you find the right talent."
 date: 2025-11-03
 image: "/uploads/blog/freelance-senior-vs-junior-comment-choisir-cover.webp"
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 ---
 
 Choosing between a **junior freelancer** and a **senior freelancer**: both will get you to your destination, but not in the same way.

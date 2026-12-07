@@ -2,7 +2,7 @@
 title: "Les erreurs à éviter lors d’une collaboration avec des freelances"
 description: "Collaboration avec un freelance : les erreurs à éviter. Découvrez les pièges courants et comment les contourner pour une collaboration réussie."
 date: 2023-04-19
-tags: [recrutement, freelancer]
+tags: [collaboration, freelancer]
 image: "/uploads/blog/les-erreurs-a-eviter-lors-dune-collaboration-avec-des-freelances-cover.webp"
 ---
 
@@ -16,7 +16,7 @@ Ce guide pratique vous guidera pas à pas, à travers les meilleures pratiques p
 
 ## **Les pièges courants à éviter lors de la sélection de freelances**
 
-L'un des pièges les plus courants lors de la sélection de freelances est de se précipiter dans le processus de recrutement. Il est essentiel de prendre le temps de rechercher et d'évaluer les freelances potentiels avant de prendre une décision. Consultez leurs portfolios pour évaluer leur expérience et leurs compétences dans votre domaine spécifique. Lisez également les commentaires ou avis laissés par leurs précédents clients pour avoir une idée de leur professionnalisme et de leur fiabilité.
+L'un des pièges les plus courants lors de la sélection de freelances est de se précipiter dans le processus de sélection. Il est essentiel de prendre le temps de rechercher et d'évaluer les freelances potentiels avant de prendre une décision. Consultez leurs portfolios pour évaluer leur expérience et leurs compétences dans votre domaine spécifique. Lisez également les commentaires ou avis laissés par leurs précédents clients pour avoir une idée de leur professionnalisme et de leur fiabilité.
 
 Un autre piège à éviter est de se concentrer uniquement sur le coût lors de la sélection d'un freelance. Bien sûr, il est important d'avoir un budget défini, mais la qualité du travail et l'expérience du freelance doivent également être pris en compte. Opter pour le freelance le moins cher pourrait se traduire par un travail de moindre qualité ou des retards dans la réalisation du projet. Il est donc préférable de trouver un équilibre entre le coût et la qualité.
 
@@ -48,7 +48,7 @@ Les références et les recommandations sont essentielles pour les freelances qu
 
 ‍
 
-> **À lire aussi :** [Recrutement freelance : la FAQ pour les C-level](/blog/recrutement-freelance-faq)
+> **À lire aussi :** [Faire appel à un freelance : la FAQ pour les C-level](/blog/faq-faire-appel-a-un-freelance)
 
 ## **Gérer les conflits avec les freelances**
 

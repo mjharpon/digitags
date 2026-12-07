@@ -2,7 +2,7 @@
 title: "Mistakes to avoid when working with freelancers"
 description: "Working with a freelancer: the mistakes to avoid. Discover the common pitfalls and how to get around them for a successful collaboration."
 date: 2023-04-19
-tags: [recrutement, freelancer]
+tags: [collaboration, freelancer]
 image: "/uploads/blog/les-erreurs-a-eviter-lors-dune-collaboration-avec-des-freelances-cover.webp"
 ---
 

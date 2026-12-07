@@ -68,7 +68,7 @@ Heureusement, chaque choix est justifié, vu que l’on s’appuie sur de la dat
 
 ### \> Ton expérience avec digitags.work ? 
 
-J’ai été recrutée par Digitags pour une mission freelance de deux mois. **J’ai été la première UX Writer à rejoindre la manufacture digitale du Crédit Agricole**, pour créer une nouvelle app et un nouveau service innovant !
+J’ai été sélectionnée par Digitags pour une mission freelance de deux mois. **J’ai été la première UX Writer à rejoindre la manufacture digitale du Crédit Agricole**, pour créer une nouvelle app et un nouveau service innovant !
 
 Très rapidement, et après un accompagnement sur mesure par digitags.work, j’ai été intégrée à une équipe, composée d’un PO, une [UX Designer](/metiers/ux-designer-freelance), une UI et un développeur. En 3 semaines, nous avons mené nos premières recherches et les contours de l’app prenaient forme ! 
 

@@ -20,7 +20,7 @@ Une refonte est aussi une bonne occasion de réévaluer votre marque et de vous 
 
 ‍
 
-> **À lire aussi :** [Guide complet pour la création d'un site e-commerce](/blog/guide-complet-pour-la-creation-dun-site-e-commerce)
+> **À lire aussi :** [Découvrez le métier d'UX Writer avec Mélanie !](/blog/linterview-de-melanie-michou-ux-writer-freelance)
 
 ## **Étape 1 : audit de l'état actuel de votre site web**
 

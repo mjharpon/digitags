@@ -1,84 +1,112 @@
 ---
 title: "UI Designer freelance"
-metaTitle: "UI designer freelance avec digitags.work"
-description: "UI designer freelance : expert de la création d'interfaces intuitives pour vos plateformes digitales. Faites appel à l'un des 1 500 talents du réseau."
+metaTitle: "UI designer freelance : interfaces et design system"
+description: "Trouvez un UI designer freelance vérifié pour vos maquettes, composants et design system. Interfaces cohérentes, prêtes à développer, profils recommandés."
 image: "/uploads/metiers/ui-designer-freelance-cover.webp"
 blogCategory: "design"
 ---
 
-Un UI designer freelance est responsable de la création d’interfaces utilisateur intuitives pour diverses plateformes digitales. Il est chargé de comprendre vos besoins spécifiques et traduire vos idées en expériences utilisateur exceptionnelles.
+Vous cherchez un UI designer freelance pour donner à votre site ou à votre application une interface claire, cohérente et prête à être développée ? digitags.work vous présente des UI designers indépendants, aussi appelés concepteurs d'interface, issus d'un réseau fermé de plus de 1 600 freelances du digital, vérifiés et recommandés par leurs pairs.
 
-On associe généralement les métiers d’UI designer et d’[**UX designer**](/metiers/ux-designer-freelance), car certains experts réalisent les deux, mais il s’agit bien de deux métiers à part entière. Découvrons celui d’UI designer.
+L'UI designer, ou designer d'interface utilisateur, transforme des parcours en écrans : grille, typographie, couleurs, composants, icônes, états et animations. Son travail se voit, mais il ne relève pas de la décoration. Une bonne interface guide le regard, rend chaque action évidente et reste cohérente d'un écran à l'autre.
 
-Vous recherchez un freelance pour vous prêter main forte ? Staffez votre projet digital avec l’un de nos 1500 talents freelances. Chez [**Digitags**](/), nous sélectionnons le ou les meilleurs experts pour répondre à vos besoins et mener à bien votre projet.
+## Quand faire appel à un UI designer freelance ?
 
-‍
+Les situations les plus courantes :
 
-## **Qu'est-ce qu'un UI designer freelance ?**
+- **Interface vieillissante** : votre site ou votre application fonctionne, mais paraît daté et manque de cohérence d'un écran à l'autre.
+- **Nouvelle [identité visuelle](/projets/identite-visuelle-creation-ou-refonte)** : la marque évolue et l'interface doit suivre, composant par composant.
+- **Design system à créer ou à remettre à plat** : composants dupliqués, styles incohérents, développeurs qui réinventent chaque bouton.
+- **Lancement d'un produit** : les parcours sont validés et il faut des maquettes haute fidélité prêtes pour le développement.
+- **Renfort ponctuel** : votre équipe design doit absorber un pic de charge ou couvrir une absence.
 
-Un UI designer freelance est un expert indépendant qui design des interfaces comme des sites internet, des applications web ou mobiles. Il travaille main dans la main avec l’UX designer, qui vient créer la structure et le prototype en amont et avec le [**développeur web**](/metiers/developeur-web-freelance) qui vient implémenter son design en suivant.
+## Les missions typiques d'un UI designer freelance
 
-## Principales responsabilités d'un UI designer
+Une mission d'UI design se traduit par des livrables concrets, directement exploitables par vos équipes :
 
-### **Création d'interfaces visuelles**
+- **Maquettes haute fidélité** : écrans desktop et mobile, avec tous les états utiles (vide, chargement, erreur, succès).
+- **Design system** : bibliothèque de composants Figma, variables de couleurs et de typographie, modes clair et sombre, documentation d'usage.
+- **Déclinaison d'une charte** : traduction d'une identité visuelle en règles d'interface applicables à tout le produit.
+- **Prototypes interactifs** : micro-interactions et transitions pour faire valider un comportement avant le développement.
+- **Passage de relais aux développeurs** : spécifications en Dev Mode, export des ressources et suivi de l'intégration avec les développeurs front-end.
+- **Accessibilité visuelle** : contrastes, tailles de texte, zones cliquables et focus visibles, conformes aux principes WCAG et RGAA.
 
-L’UI designer conçoit les éléments graphiques de l'interface (boutons, icônes, menus, typographie, couleurs, etc.) tout en respectant la charte graphique de l'entreprise.
+## UI designer ou UX designer : quelle différence ?
 
-### **Design centré sur l'utilisateur**
+L'UX designer répond à la question « que doit faire l'utilisateur, et dans quel ordre ? ». Il mène la recherche, structure l'information et teste des wireframes. L'UI designer répond à « à quoi ressemble chaque écran, et comment se comporte chaque élément ? ». Il part des parcours validés et produit les maquettes haute fidélité, les composants et les règles visuelles.
 
-Il s'assure que l'interface est facile à utiliser, en prenant en compte les besoins et les comportements des utilisateurs.
+Si votre problème est un parcours que les utilisateurs ne comprennent pas, commencez par un [UX designer freelance](/metiers/ux-designer-freelance). Si vos parcours fonctionnent mais que l'interface manque de cohérence, de lisibilité ou de caractère, c'est un UI designer qu'il vous faut. Les profils UI/UX couvrent les deux : c'est pertinent sur un périmètre restreint, moins sur un produit complexe.
 
-### **Collaboration avec d'autres équipes**
+L'UI designer se distingue aussi du [directeur artistique](/metiers/directeur-artistique-freelance), qui définit l'univers de la marque sur tous les supports, et du graphiste, plutôt tourné vers le print et les visuels de communication.
 
-Il travaille en étroite collaboration avec les UX Designers (User Experience Designers), les développeurs, et les [**product manager**](/metiers/product-manager-freelance) pour s'assurer que la conception de l'interface est alignée avec la fonctionnalité et les objectifs du produit.
+## Compétences et outils à vérifier
 
-### **Prototypage et tests**
+Le portfolio est votre premier outil d'évaluation, à condition de le lire avec les bons critères :
 
-Il crée des prototypes interactifs pour tester les designs et les optimiser en fonction des retours des utilisateurs et des tests.
+- **Cohérence** : les écrans d'un même projet partagent-ils une grille, une échelle typographique et des composants communs ?
+- **Rigueur des états** : le designer montre-t-il les cas d'erreur, les écrans vides et les versions mobiles, ou seulement les écrans idéaux ?
+- **Maîtrise de Figma** : composants, variantes, auto layout, variables et Dev Mode sont aujourd'hui la base du métier.
+- **Culture du développement** : comprendre les contraintes du web et du mobile évite des maquettes difficiles à intégrer proprement.
+- **Accessibilité** : contrastes, hiérarchie et lisibilité pensés dès la conception, et non corrigés après coup.
+- **Outils complémentaires** : Illustrator ou Photoshop pour les visuels et les icônes, Protopie ou Framer pour les prototypes avancés.
 
-### **Adaptation aux différents supports**
+## Quelle séniorité choisir pour votre projet ?
 
-Il conçoit des interfaces qui s'adaptent à différents appareils (ordinateurs, tablettes, smartphones) en tenant compte des particularités de chaque support.
+Un UI designer confirmé produit des maquettes solides à partir d'un design system existant. Un profil senior apporte davantage : il crée ou restructure le système, arbitre entre cohérence globale et besoins spécifiques, et travaille avec les développeurs pour que le code reflète fidèlement les maquettes.
 
-‍
+Côté budget, notre [guide des TJM freelances](/blog/tjm-freelance) indique une fourchette de 450 à 650 € par jour pour les UX/UI designers, avec des pics autour de 800 € pour les spécialistes des design systems. Ces repères restent indicatifs : le périmètre, la durée et le secteur font varier le tarif.
 
-## **Les compétences d’un UI designer freelance**
+## Comment se passe la mission avec digitags
 
-L’UI designer doit maîtriser un certain nombre de compétences clés. Il doit évidemment avoir une excellente compréhension des principes du design, y compris la typographie, la couleur, la mise en page et la hiérarchie visuelle. Il doit également être à l'aise avec les outils de conception tels que Figma ou Adobe XD.
+Vous gardez la main sur le choix final, nous nous occupons du reste.
 
-En plus des compétences techniques, il doit également posséder de bonnes compétences en communication afin de pouvoir comprendre les besoins des clients et collaborer efficacement avec les membres de l'équipe. La capacité à résoudre des problèmes, à innover et à rester créatif est également essentielle pour réussir en tant que designer UI freelance.
+### Cadrage de votre besoin
 
-‍
+Nous échangeons avec vous sur le produit, l'existant (charte, design system, maquettes), les livrables attendus, le calendrier et le budget.
 
-## **Outils et logiciels essentiels pour les UI designers**
+### Sélection par les pairs
 
-En tant qu'UI designer, il est important de disposer des outils et des logiciels appropriés. Voici quelques-uns des outils utilisés :
+Nous cherchons dans notre réseau fermé des UI designers vérifiés et recommandés par d'autres freelances qui ont travaillé avec eux. Nous confirmons leur disponibilité réelle et leur intérêt pour votre projet.
 
-1.  Figma : il s'agit de l’outil de conception d'interface utilisateur le plus utilisé aujourd’hui car il rassemble l’intégralité des fonctionnalités utiles au métier. Il permet une collaboration en temps réel avec les clients et les membres de l'équipe. Il est particulièrement utile pour les projets de conception à distance.
-2.  InVision : c'est une plateforme de prototypage et de collaboration qui permet aux UI designers de créer des prototypes interactifs et de recueillir des commentaires des clients.
-3.  Adobe XD : un outil complet pour la conception d'interfaces et le prototypage interactif, avec une intégration fluide dans l'écosystème Adobe.
-4.  Adobe Photoshop : pour la retouche photo et la conception graphique, ce logiciel est utilisé par les UI designers. Il permet de créer et de modifier des éléments visuels pour les interfaces utilisateur.
-5.  Adobe Illustrator : il s'agit d'un logiciel de conception vectorielle qui permet de créer des illustrations et visuels.
+### Présentation des profils
 
-‍
+Vous recevez une courte sélection de profils, avec des réalisations proches de votre univers. Vous les rencontrez et faites votre choix. Si aucun ne vous convient, nous relançons la recherche.
 
-## Trouver un UI Designer freelance avec digitags.work
+### Démarrage et suivi
 
-Si vous faites face à l’un des défis suivants, faire appel à un UI Designer en freelance est une solution :
+Nous contractualisons directement la mission avec vous, organisons le démarrage (accès aux fichiers, rituels, interlocuteurs) et suivons la mission jusqu'à son terme.
 
--   **Flexibilité** : Il peut intervenir pour quelques semaines ou quelques mois, selon les besoins de vos projets de conception visuelle et d'interface utilisateur.
--   **Opérationnel** : Le UI Designer freelance peut s'intégrer rapidement à vos équipes pour créer des interfaces attrayantes, cohérentes et optimisées, en accord avec l'[identité visuelle](/projets/identite-visuelle-creation-ou-refonte) de votre marque.
--   **Conseil** : Grâce à son expérience diversifiée auprès de différents clients, il apporte des solutions créatives et efficaces pour améliorer la qualité visuelle et l'ergonomie de vos interfaces digitales.
--   **Formation** : Il peut former vos équipes internes ou accompagner un UI designer junior pour développer leurs compétences en design d’interface, gestion de design system et prototypage.
+## Questions fréquentes sur l'UI designer freelance
 
-Digitags.work vous aide à relever vos défis grâce au recrutement freelance de UI Designers talentueux et expérimentés.
+### Faut-il un UX designer avant un UI designer ?
 
-‍
+Pas toujours. Si vos parcours sont validés et vos utilisateurs bien connus, un UI designer peut travailler directement. S'ils posent problème, une phase UX préalable évite de soigner des écrans qui ne résolvent pas le bon problème.
 
-‍
+### Un UI designer freelance peut-il reprendre notre design system existant ?
 
-## Trouvez l'UI Designer fait pour vous !
+Oui, c'est une mission fréquente : inventaire des composants, suppression des doublons, documentation et alignement avec les composants du code.
 
-![Trouvez l'UI Designer fait pour vous !](/uploads/metiers/ui-designer-freelance-0.webp)
+### À qui appartiennent les fichiers de conception ?
 
-Vous souhaitez recruter un UI designer sur une mission spécifique ou à plus long terme ? [**Faites appel à nous**](/contact) pour vous trouver le profil le plus adapté et suivre votre projet. Avec une approche personnalisée, nous transformons votre besoin de renfort en Freelance en réalité. Contactez-nous dès aujourd'hui pour concrétiser vos projets !
+Le plus simple est de faire travailler le designer directement dans votre espace Figma. Précisez au cadrage et dans le contrat la remise des fichiers sources en fin de mission.
+
+### Un UI designer peut-il aussi intégrer les écrans ?
+
+Certains profils savent intégrer en HTML et CSS ou dans un outil no-code comme Webflow ou Framer. Pour une application ou un site complexe, le binôme avec un [développeur front-end](/metiers/developpeur-front-end-freelance) reste plus sûr.
+
+### Combien de temps dure une mission d'UI design ?
+
+Une refonte d'écrans ciblée peut tenir en quelques semaines. La création d'un design system ou l'accompagnement d'une équipe produit demande plutôt plusieurs mois. Le cadrage permet de fixer une durée réaliste.
+
+## Trouver votre UI designer freelance avec digitags.work
+
+![UI designer freelance travaillant sur une bibliothèque de composants d'interface](/uploads/metiers/ui-designer-freelance-0.webp)
+
+Travailler avec un UI designer freelance vous apporte :
+
+- **Flexibilité** : une intervention de quelques semaines ou de plusieurs mois, selon vos besoins de conception.
+- **Opérationnel rapidement** : un profil qui s'approprie votre charte et votre design system dès les premiers jours.
+- **Regard extérieur** : une expérience acquise sur des produits et des secteurs variés pour élever la qualité de vos interfaces.
+- **Transmission** : des bonnes pratiques de design system et de prototypage que vos équipes conservent.
+
+Décrivez-nous votre projet : nous vous présentons des UI designers freelances vérifiés, disponibles et adaptés à votre univers. [**Discutons-en**](/contact).

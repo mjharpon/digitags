@@ -2618,3 +2618,6 @@ html { scroll-padding-top: 92px; scroll-behavior: smooth; }
 .agence-groupe .agence-texte { max-width: 720px; color: var(--ink-soft); line-height: 1.65; }
 .agence-groupe .agence-texte a { color: var(--blue); font-weight: 600; }
 .agence-groupe-lien { margin-top: 14px; font-size: 14px; }
+/* Questions fréquentes des fiches métiers (cartes .faq-item réutilisées). */
+.fiche-faq { margin-top: 18px; }
+.fiche-faq .faq-body p:last-child { margin-bottom: 0; }

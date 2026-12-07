@@ -24,7 +24,7 @@ Et puis la création d'un site web s'étend également à la phase de développe
 
 ‍
 
-> **À lire aussi :** [Guide complet pour la création d'un site e-commerce](/blog/guide-complet-pour-la-creation-dun-site-e-commerce)
+> **À lire aussi :** [Agence web, studio ou freelances : comment choisir pour créer votre site ?](/blog/comment-choisir-la-meilleure-agence-de-creation-de-sites-web)
 
 ## **Les coûts associés à la conception d'un site web**
 

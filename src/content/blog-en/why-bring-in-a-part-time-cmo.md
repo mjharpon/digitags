@@ -26,7 +26,7 @@ Engaging a part-time CMO lets a company benefit from the skills and experience o
 
 ### **2\. Flexibility and adaptability**
 
-A part-time CMO offers more flexibility. They can work on specific projects, allowing the company to benefit from specialised expertise for particular campaigns or initiatives. Working hours can be adapted to needs, allowing greater flexibility in planning and execution. You can also read our full article on [**the benefits of working with freelancers**](/en/blog/benefits-of-working-with-freelancers), whatever your needs.
+A part-time CMO offers more flexibility. They can work on specific projects, allowing the company to benefit from specialised expertise for particular campaigns or initiatives. Working hours can be adapted to needs, allowing greater flexibility in planning and execution. You can also read our full article on [**the benefits of working with freelancers**](/en/blog/freelancer-vs-permanent-hire), whatever your needs.
 
 ### **3\. Collaboration with the in-house team**
 

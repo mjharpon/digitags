@@ -1,125 +1,144 @@
 ---
-title: "digitags vs Malt vs Upwork: which freelance platform?"
-description: "Our full comparison to help you choose the best freelance platform between digitags, Malt and Upwork and find the right talent faster."
+title: "Freelance platforms: Malt, Upwork, Fiverr or a curated network, which to choose?"
+description: "Freelance platform or curated network? Malt, Upwork, Fiverr, Freelancer and digitags compared to help you pick the right model for your project."
 date: 2025-08-18
+updated: 2026-12-07
 image: "/uploads/blog/plateforme-freelance-cover.webp"
 tags: [freelancer]
+faq:
+  - q: "What is the difference between a freelance platform and a network like digitags?"
+    a: "On a platform, you post your need or browse profiles, then you shortlist and choose yourself. In a curated network like digitags, a team qualifies your need, selects freelancers it knows and puts forward a shortlist, then supports you through the contract and the follow-up of the engagement."
+  - q: "Which platform should you use to find a freelancer abroad?"
+    a: "Upwork and Freelancer bring together talent from all over the world and work well if you're comfortable working in English, across time zones and sorting through a large number of proposals. For an engagement in France or Europe, a marketplace like Malt or a curated network is often easier to manage."
+  - q: "How long does it take to find a freelancer?"
+    a: "On a marketplace, it depends mostly on the time you spend sorting profiles and running interviews. At digitags, we put forward at least two qualified profiles, usually within 48 hours of discussing your need. [See our matching process](/en/blog/our-freelance-matching-process)."
+  - q: "Is digitags suitable for small companies?"
+    a: "Yes. Start-up, SME or large group: the format adapts to your need, from one freelancer for a targeted engagement to a full team or a studio. For a one-off micro-task on a small budget, however, a fixed-price services marketplace is often a better fit."
 ---
 
-Bringing in digital talent has never been so easy! Beyond embellished CVs and glossy portfolios, the **freelance platform** you choose will have a direct impact on your timelines, your budget and your peace of mind. In this guide, we put digitags.work, Malt and Upwork head to head, so that small-business owners, e-merchants, CMOs and B2B/B2C marketers can find that rare gem without going prematurely bald.
+Your choice of **freelance platform** has a direct impact on your timelines, your budget and the quality of the result. Should you go through a large marketplace like Malt or Upwork, buy a packaged service on Fiverr, or hand the search over to a network that selects talent for you?
 
-## Why use a freelance platform?
+A useful clarification before we start: digitags is neither a platform nor an IT services firm. It's a network of digital freelancers with human matching. We include it in this comparison with its strengths and its limits, just like the other options.
 
-Companies are increasingly turning to **freelance platforms**. Here are the four main reasons:
+## The main models for finding a digital freelancer
 
-### 1\. A pool of skills
+Before comparing names, compare models. There are four main ones:
 
-No more headaches finding freelancers. In a few clicks, you get access to tons of profiles: [**developers**](/en/roles/freelance-web-developer), [**UX designers**](/en/roles/freelance-ux-designer), [**freelance SEO consultants**](/en/roles/freelance-seo-consultant)… plenty of talent ready to rescue your roadmap.
-
-### 2\. Simplified processes
-
-Contracts, follow-up, invoices, secure payments: everything is centralised, so you stress less. Win-win.
-
-### 3\. Total flexibility
-
-Need a [Google Ads](/en/roles/freelance-google-ads-expert) expert for two months? An illustrator for three social media visuals? On-demand is the new permanent contract (CDI).
-
-### 4\. Budget control
-
-You pay for a deliverable. Costs are calibrated, measured, optimised… in short, your CFO is smiling.
+- **The open marketplace** (Malt, Upwork, Freelancer): you post a need or search for profiles, freelancers respond, you sort and choose.
+- **The fixed-price services catalogue** (Fiverr): you buy a packaged service, described in advance.
+- **The curated network** (digitags): a team qualifies your need, selects freelancers it knows and follows the engagement with you.
+- **The IT services firm or agency**: it supplies consultants or delivers a turnkey project with its own teams.
 
 > **Read also:** [Working with freelancers: the FAQ for C-level leaders](/en/blog/working-with-freelancers-faq)
 
-## digitags.work: the human, expert ally
+## What freelance platforms bring you
 
-digitags.work isn't just a **freelance platform**, it's a human ecosystem. Translation: you entrust your project to pros who speak the same jargon as you.
+Whatever the model, platforms have made working with freelancers easier:
 
-### Strengths
+- **A large talent pool** of developers, designers, SEO or marketing experts, a few clicks away.
+- **Centralised admin**: proposals, contracts, invoices and payments in one place.
+- **Flexibility**: a [Google Ads expert](/en/roles/freelance-google-ads-expert) for two months or an illustrator for three visuals, with no long-term commitment.
+- **A controlled budget**: you pay for an engagement or a deliverable, not a position.
 
-1.  **100% human matching**
-2.  An expert qualifies your needs, refines the shortlist and puts forward the best talent for you.
-3.  **Ultra-selective community**
-4.  Only a handful of candidates make it through: to join the talent pool, every person is interviewed. We know our talent and their strengths.
-5.  **Dedicated Success Manager**
-6.  They follow your project and your deadlines. Your project becomes their project.
+The trade-off: on an open marketplace, sorting, evaluating and scoping rest largely on you.
 
-### Limitation
+## Malt: the generalist marketplace
 
--   A smaller community than Malt or Upwork (quality > quantity).
+Malt is one of the leading marketplaces in France and Europe. You'll find a wide range of profiles, from [full-stack developers](/en/roles/freelance-full-stack-developer) to [motion designers](/en/roles/freelance-motion-designer).
 
-## Malt: XXL volume
+**Strengths**
 
-With more than 600,000 freelancers, Malt is the hypermarket of **freelance platforms**. You'll find everything there: from [full-stack](/en/roles/freelance-full-stack-developer) devs to 3D [motion designers](/en/roles/freelance-motion-designer), complete with a snack aisle and self-checkouts.
+- A very large pool of tech, creative and marketing profiles.
+- Detailed profiles with portfolios, recommendations and client reviews.
+- A simple journey: post your need and receive proposals, or contact freelancers directly.
 
-### Advantages
+**What to plan for**
 
--   **Large pool** of tech, creative and marketing profiles.
--   **Quick**, transparent **quotes**.
--   TripAdvisor-style **ratings & reviews**: handy for filtering.
+- Sorting profiles and running interviews are up to you.
+- Scoping and following up the engagement are, for the most part, your responsibility.
 
-### Drawbacks
+## Upwork and Freelancer: the international talent pool
 
--   Less rigorous selection: the CV sorting is down to you.
--   Responsive but generic support: no dedicated [project manager](/en/roles/freelance-project-manager).
+Upwork and Freelancer bring together talent from all over the world, across almost every digital role.
 
-## Upwork: the international option
+**Strengths**
 
-Present in 180 countries, Upwork brings together talent from all over the world.
+- Access to rare skills or to profiles available in other time zones.
+- A wide range of experience levels and rates.
+- Built-in time tracking and payment tools.
 
-### Advantages
+**What to plan for**
 
--   **Varied rates**: from beginners to senior gurus.
--   **Hourly tracking**: the log-time tool that counts every minute (and every coffee).
+- Time differences and working language, to factor into your team rituals.
+- A large number of proposals to sort for each need you post.
+- A legal framework to check when the freelancer is based outside France.
 
-### Drawbacks
+## Fiverr: fixed-price packaged services
 
--   **Time zones**: your 9 am daily stand-up might land at 3 am for them.
--   **Fierce competition**: 50 applications in 24 hours. Your brief turns into a Battle Royale.
+Fiverr works like a catalogue: each freelancer offers services described in advance, with a price and a lead time.
 
-## digitags vs Malt vs Upwork: the detailed comparison
+**Strengths**
 
-Criteriondigitags.workMaltUpworkFreelancer selection**Knowledge of the talent + interview**Portfolios & reviewsSelf-declaredProject support**Dedicated Talent Manager**Email supportForum + chatAverage time to a match**48 h**3-5 days1-2 days (manual sorting)
+- A budget known from the start.
+- Ideal for short, well-defined tasks: a logo, an animation, a translation, a few visuals.
+- Client reviews on each service.
 
-### Key takeaways
+**What to plan for**
 
--   **digitags.work**: premium, human follow-up. Perfect for sensitive projects.
--   **Malt**: volume, speed, diversity. Good if you enjoy comparison shopping.
--   **Upwork**: international, tiered rates. Worth trying for tight budgets and translated NDAs.
+- Less suited to long engagements, work embedded in your teams or projects that need a lot of scoping.
+- Quality varies widely from one provider to another.
 
-## How to successfully bring in a freelancer on digitags.work
+## digitags.work: a curated network, not a platform
 
-### 1\. Write a brief
+digitags works the opposite way to a marketplace: you don't search, we search for you. Every freelancer in the network was interviewed before joining. We know their strengths and the engagements that suit them.
 
-Objective, deliverables, KPIs, deadline. The more precise it is, the faster we'll find the perfect match.
+**Strengths**
 
-### 2\. Schedule the scoping call
+- **Human matching**: a conversation to qualify your need, then a shortlist of at least two profiles, usually within 48 hours.
+- **The right format**: one expert freelancer, a tailor-made team or an [established studio](/en/studios-and-collectives).
+- **End-to-end support**: contracting, invoicing and follow-up of the engagement with a dedicated contact.
 
-We talk it through together: you set the rules, we assemble the dream team.
+**Limits**
 
-### 3\. Receive 2-3 pre-vetted profiles
+- A smaller network than a large marketplace: we favour quality over volume.
+- A scope focused on digital roles (design, tech and data, product, marketing).
+- No fixed-price packaged services for micro-tasks.
 
-Choose, chat, test: no more back-to-back interviews.
+## The comparison at a glance
 
-### 4\. Launch the engagement in one click
+| Criterion | digitags.work | Malt | Upwork / Freelancer | Fiverr |
+|---|---|---|---|---|
+| Model | Curated network | Marketplace | International marketplace | Services catalogue |
+| Who selects? | The digitags team, then you | You | You | You |
+| Freelancer vetting | Interview before joining the network | Profiles, portfolios and reviews | Profiles and reviews | Reviews per service |
+| Support | Dedicated contact, from brief to follow-up | Self-service | Self-service | Self-service |
+| Best for | High-stakes engagements, teams, sensitive projects | Varied engagements in France and Europe | Rare skills, remote work | Short, well-defined tasks |
 
-Contract and invoicing, we take care of everything.
+## How to choose for your situation
 
-## FAQ
+- **You have time to sort profiles and know how to assess the role**: a marketplace like Malt gives you the widest choice.
+- **You need a rare skill or already work in English and remotely**: Upwork or Freelancer widen the pool.
+- **You have a small, well-defined task**: Fiverr is fast and the budget is known upfront.
+- **The engagement is strategic, the deadline tight, or you need a team**: a curated network saves you the sorting time and secures the framework.
 
-### Is digitags.work suitable for small businesses?
+Whatever you choose, check the [freelance contract](/en/blog/freelance-contract) and your [data confidentiality](/en/blog/protecting-data-confidentiality-with-freelancers) before you start, and benchmark your budget with our [guide to day rates](/en/blog/freelance-day-rates).
 
-Yes! Start-up, SME or even solopreneur: the **freelance platform** adapts to your volume and budget. No hidden fees, a Success Manager who talks business and a network of senior experts. In other words: the muscle without the HR heaviness.
+## Launching an engagement with digitags in four steps
 
-### Can I try the platform with no commitment?
+### 1. Write a brief
 
-Of course. Send your first brief, talk with a member of the team, receive 2-3 profiles. If the chemistry isn't there, no fees—we look for other talent.
+Objective, deliverables, success indicators, deadline. The more precise it is, the faster the matching.
 
-### What kinds of engagements are most common on digitags.work?
+### 2. Discuss your need
 
-Digital marketing (SEA, SEO, CRM), content creation, [growth hacking](/en/roles/freelance-growth-marketer), data & analytics, development… Discover [**our most in-demand roles**](/en/roles).
+A scoping call to understand your context, your constraints and the ideal set-up: one freelancer, a team or a studio.
 
-## Conclusion
+### 3. Receive two or three qualified profiles
 
-Choosing THE right **freelance platform** is like choosing a dance partner: badly matched, you end up treading on each other's toes. At digitags.work, we offer rigorous selection, human support and simple invoicing—strengths that Malt and Upwork don't always provide. Want to turn your deadlines into successes? [**Contact us today**](/en).
+You meet them, talk, and choose. No back-to-back interview marathons.
 
-Fun fact: according to [**Forbes**](https://www.forbes.com/), 78% of business leaders believe independent work will be the norm by 2030. In other words, bringing in freelancers is less an option than an investment in the future.
+### 4. Start the engagement
+
+The contract, invoicing and follow-up are taken care of: you focus on the project.
+
+Explore [the roles in our network](/en/roles) or [tell us about your project](/en/contact).

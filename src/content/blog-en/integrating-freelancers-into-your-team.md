@@ -2,7 +2,7 @@
 title: "Advice for integrating freelancers into an existing team"
 description: "Integrating freelancers into an existing team: defining the needs, selecting the right profiles and setting up effective communication."
 date: 2023-08-10
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/conseils-pour-integrer-des-freelances-a-une-equipe-existante-cover.webp"
 ---
 

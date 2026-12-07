@@ -2,7 +2,7 @@
 title: "Les meilleurs outils pour collaborer avec des freelances"
 description: "Les meilleurs outils pour collaborer avec des freelances : ressources, astuces et recommandations pour une collaboration efficace et des relations solides."
 date: 2023-08-29
-tags: [freelancer, recrutement]
+tags: [freelancer, collaboration]
 image: "/uploads/blog/les-meilleurs-outils-pour-collaborer-avec-des-freelances-cover.webp"
 ---
 
@@ -26,7 +26,7 @@ Les freelances ont des besoins spécifiques et doivent trouver des outils qui le
 -   Tableau de bord
 -   Calendrier, planification et notifications.
 
-> **À lire aussi :** [Rédiger un CV percutant et faire la différence auprès des recruteurs](/blog/rediger-un-cv-percutant-et-faire-la-difference-aupres-des-recruteurs)
+> **À lire aussi :** [Faire appel à un freelance : la FAQ pour les C-level](/blog/faq-faire-appel-a-un-freelance)
 
 ## **Outils de collaboration essentiels pour travailler avec des freelances**
 

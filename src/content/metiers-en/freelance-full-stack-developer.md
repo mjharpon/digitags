@@ -1,57 +1,108 @@
 ---
 title: "Freelance Full-Stack Developer"
-metaTitle: "Hire a freelance full-stack developer"
-description: "Freelance full-stack developer: front end, back end and databases. The skills, languages and frameworks of a versatile profile."
+metaTitle: "Freelance full-stack developer: hire a vetted expert"
+description: "Hire a freelance full-stack developer to ship your application end to end: front end, back end, APIs and database. Profiles vetted by their peers."
 image: "/uploads/metiers/full-stack-developpeur-freelance-cover.webp"
 blogCategory: "tech-et-data"
 ---
 
-A freelance full-stack developer is something of a web development maestro, able to work on every side of a project — [**front-end**](/en/roles/freelance-front-end-developer) or [**back-end**](/en/roles/freelance-back-end-developer) development alike. In other words, they're comfortable with the programming languages used to build the user interface (HTML, CSS, JavaScript) and those used to develop the server side (PHP, Python, Ruby and more).
+Looking for a freelance full-stack developer to build or evolve your application? digitags.work introduces you to independent full-stack developers, vetted and recommended by their peers, from a network of 1,600+ digital freelancers. Interface, back end, APIs, database: one profile able to ship a feature end to end.
 
-In this guide, we explore the skills needed to become a full-stack developer, the languages used, and the advantages of bringing in a freelance full-stack developer.
+A freelance full-stack developer works on a clearly scoped mission, on their own to launch an MVP or as reinforcement for an existing product team. Here's when to bring one in, which skills to check and how the mission runs.
 
-## **What is a full-stack developer?**
+## When should you work with a freelance full-stack developer?
 
-A freelance full-stack developer is a web development professional able to work on both the front end and the back end of an application or website. The term "full-stack" covers every technological layer involved in development, from the user interface — what you see and interact with — to the server logic that handles data processing. This versatility lets the developer take charge of the entire process of building a website, from design to production.
+Full-stack is the right choice when your project is an application, not just a website: users who log in, data to store, business logic.
 
-The ability to bridge those two worlds makes the full-stack developer a major asset within a technical team. It gives them an understanding of the interactions between client and server, which eases communication with the rest of the team — other developers, as well as [**UX designers**](/en/roles/freelance-ux-designer) and [**UI designers**](/en/roles/freelance-ui-designer).
+-   **Launching an MVP**: you want to test a product idea quickly without building a full team straight away. An experienced full-stack developer covers the whole first version.
+-   **A small product team**: a startup or a small tech team that needs versatile profiles, able to move from the interface to the database in the same day.
+-   **End-to-end features**: you want one person to own a feature from the screen to the API, to cut down the back-and-forth between teams.
+-   **Taking over an existing application**: the original developer has left and documentation is thin. A full-stack developer understands every layer and gets the project moving again.
+-   **Team reinforcement**: a workload peak, a product deadline, a skill you're missing for a few weeks or a few months.
 
-The full-stack developer's craft is a combination of creativity and technique. It demands a deep understanding of the various programming languages, tools and best practices of web development.
+## Typical missions for a freelance full-stack developer
 
-## **The skills required to become a full-stack developer**
+Depending on your product, they take on some or all of these workstreams:
 
-Becoming a full-stack developer means mastering a range of skills. Knowledge of the fundamental programming languages obviously comes first. Developers must be comfortable with HTML, CSS and JavaScript on the front end, to build good-looking, responsive interfaces — and in parallel master languages such as PHP, Python, Ruby or Java on the back end, to handle the application logic on the server.
+-   **Building an MVP**: choosing the stack with you, a first working version, going to production and the first iterations based on user feedback.
+-   **APIs and integrations**: API design, connecting third-party services (payment, CRM, authentication), data exchange between your tools.
+-   **Internal tools and back offices**: admin interfaces, dashboards, automation of business tasks.
+-   **Evolving a SaaS product**: new features, reworked screens, performance improvements, paying down technical debt.
+-   **[Generative AI](/en/ai-product-team) features**: integrating language models into your product via APIs, with the necessary safeguards around data.
+-   **Modernisation**: migrating off an ageing framework, moving to the cloud, adding automated tests and continuous integration.
 
-Next comes an understanding of databases. A full-stack developer must know how to store, retrieve and manipulate data, which means knowing database management systems such as MySQL, PostgreSQL or MongoDB. The ability to write SQL queries and optimise database performance keeps applications running properly.
+## Full-stack developer or web developer: what's the difference?
 
-Last but not least, project management and communication skills are useful (if not essential). Since full-stack developers often collaborate with the rest of the team, the ability to explain technical concepts to non-technical people and understand clients' needs is paramount. A good command of versioning tools such as Git also matters, to manage code changes and work efficiently as a team.
+A [freelance web developer](/en/roles/freelance-web-developer) builds and runs websites: brochure sites, online stores, CMSs such as WordPress or Webflow. A full-stack developer builds applications: they design the interface, but also the server, the database and the APIs that connect them.
 
-## **The programming languages full-stack developers use**
+If you need deep expertise on a single layer, a specialist will be a better fit: the [front-end developer](/en/roles/freelance-front-end-developer) for a demanding interface, the [back-end developer](/en/roles/freelance-back-end-developer) for a complex server architecture or large data volumes. And when the team grows and needs a technical point of reference, that's the [tech lead](/en/roles/freelance-tech-lead)'s role.
 
-For front-end development, the three main languages are HTML, CSS and JavaScript. HTML (HyperText Markup Language) structures the content of web pages, while CSS (Cascading Style Sheets) handles presentation and layout. JavaScript adds interactivity and dynamic features to web pages.
+To dig deeper into these distinctions, read our article on [back end, front end and full stack](/en/blog/back-end-front-end-and-full-stack-explained).
 
-On the back end, several programming languages are in common use. PHP is one of the most popular, especially for websites and applications. Python, with frameworks such as Django or Flask, is also widely appreciated for its simplicity. Ruby, often paired with the Ruby on Rails framework, is another favourite for rapid web application development. Finally, Java is widely used in large companies for large-scale applications, thanks to its performance.
+## Stack, skills and tools to check
 
-It's also worth noting that full-stack developers must stay current with new technologies and trends. Languages such as TypeScript, a superset of JavaScript, keep gaining popularity for improving code maintainability. Knowledge of cloud-oriented languages, such as Go or Kotlin, can also be a plus in app development.
+**A stack mastered end to end.** The most common combinations pair a front-end framework (React, Next.js, Vue.js, Angular) with a back end in Node.js, PHP (Laravel, Symfony), Python (Django) or Ruby on Rails, often with TypeScript. The right profile has already shipped to production on your stack, or one close to it.
 
-## **The frameworks and tools full-stack developers use**
+**Databases.** PostgreSQL, MySQL or MongoDB: they should know how to model data, write efficient queries and plan for growing load.
 
-Frameworks structure and speed up the development process. On the front end, frameworks such as React, Angular and Vue.js are very popular. React, built by Meta, is particularly appreciated for its flexibility and its ability to create responsive user interfaces. Angular, maintained by Google, offers a complete structure for web application development, while Vue.js is known for its easy integration and gentle learning curve.
+**Quality and production.** Git, automated tests, continuous integration and deployment, a working knowledge of the cloud and application security. Ask how they make sure a release doesn't break anything.
 
-On the back end, several frameworks are widely used too. Express.js, a minimalist framework for Node.js, is especially popular for web applications and APIs. Django and Flask, for Python, offer flexible ways to build web apps quickly. Ruby on Rails is known for its convention-over-configuration approach, which saves time during development.
+**Product sense.** A good full-stack developer understands why a feature exists. They propose the simplest solution that meets the need, discuss priorities with your [product manager](/en/roles/freelance-product-manager) and explain their technical trade-offs without jargon.
 
-Beyond frameworks, full-stack developers use a range of tools. Version control systems such as Git are essential for managing code changes and collaborating with other developers. Project management tools such as Jira or Trello help organise tasks and track projects' progress. Integrated development environments (IDEs) such as Visual Studio Code or IntelliJ IDEA make writing and debugging code easier.
+To check their level quickly, use our method to [evaluate a tech freelancer](/en/blog/how-to-evaluate-a-tech-freelancer).
 
-## Working with a freelance full-stack developer via digitags.work
+## Which level of seniority do you need?
 
-![Working with a freelance full-stack developer via digitags.work](/uploads/metiers/full-stack-developpeur-freelance-0.webp)
+To launch an MVP alone, take over an undocumented application or make architecture decisions, go for a senior profile: they'll have to make calls without a safety net. A mid-level profile works well to reinforce an already structured team with a technical lead in place.
 
-Bringing in a freelance full-stack developer can be the ideal solution, for these reasons:
+As a guide, [our article on freelance day rates](/en/blog/freelance-day-rates) gives an average day rate of €576 for freelance developers, €650 to €800 for a senior Node.js / React profile and €500 to €600 for a mid-level Python / Django profile.
 
--   Technological versatility : Whether it's designing an attractive user interface, building a high-performing API or optimising the database, the freelance full-stack developer masters every technical layer needed to carry a project end to end.
--   Adaptability to the project's needs : Used to handling varied projects, they can work on specific features or on the whole application, adapting to the constraints and priorities you set.
--   Technical expertise : Through constant technology watch, they can propose the best tools and frameworks (React, Node.js, Angular, Django and more) to guarantee your projects' robustness, scalability and maintainability.
--   Smooth integration and collaboration : Used to working with multidisciplinary teams (designers, [project managers](/en/roles/freelance-project-manager), [DevOps](/en/roles/freelance-devops-engineer)), they slot easily into your existing processes to keep development continuous and high quality.
--   Support and skills transfer : Beyond writing code, they can train your teams on modern tooling, development best practices (CI/CD, automated testing and more) and Agile methodologies to speed up your organisation's progression.
+## How the mission works with digitags
 
-digitags.work makes it easy to connect with qualified freelance full-stack developers, to help you reach your goals. [**Let's discuss your project**](/en/contact)!
+We don't post public listings: we find the right profile within the network, and we stay alongside you throughout the mission.
+
+### Scoping your needs
+
+A first conversation, free and with no commitment, to understand your product, your stack, how your team is organised, your deadlines and your budget.
+
+### Peer-based selection
+
+We reach out across the network. Our full-stack developers are vetted and recommended by their peers: you don't sift through dozens of applications, we do that upstream.
+
+### Shortlist of profiles
+
+We present a short selection of available developers who know your stack and have already shipped comparable projects. You meet them and make the call.
+
+### Kick-off and follow-up
+
+We contract directly with you. The developer gets to grips with the code and the priorities, then delivers in iterations. We follow the mission through to the end.
+
+## Frequently asked questions about freelance full-stack developers
+
+### How much does a freelance full-stack developer cost?
+
+The day rate depends mainly on the stack and seniority: €500 to €600 for a mid-level Python / Django profile, €650 to €800 for a senior Node.js / React developer, according to the benchmarks in our day-rate article. The overall budget depends on the mission's scope.
+
+### Is one full-stack developer enough to launch my product?
+
+For a first version, often yes, provided you keep the scope tight. As the product grows, you'll usually need to add a designer, a product manager or more developers.
+
+### Full-stack developer or a team of freelancers?
+
+A single full-stack developer is ideal to start fast with one point of contact. If your project needs several kinds of expertise in parallel (design, development, data), we can put together a [team of freelancers](/en/studios-and-collectives) who are used to working together.
+
+### Which stack should I choose for my application?
+
+There's no ideal stack in the abstract. The criteria that matter: your current team's skills, how easy it will be to find profiles later, the nature of the product. The developer helps you decide during scoping, and a tech lead can validate the structural choices.
+
+### Can a full-stack developer work remotely?
+
+Yes. Most full-stack missions run remotely, following your team's rituals. On-site days are still possible, for example at the start of the mission.
+
+## Find your freelance full-stack developer with digitags.work
+
+![A developer in front of a screen displaying code](/uploads/metiers/full-stack-developpeur-freelance-0.webp)
+
+An MVP to launch, an application to evolve or a team to reinforce: tell us about your product and your stack. We'll introduce you to full-stack developers from the network, vetted and recommended by their peers, and available for your mission.
+
+You keep the final say; we handle the rest: scoping, contracting and follow-up. [**Let's talk about your product**](/en/contact).

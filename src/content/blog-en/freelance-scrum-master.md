@@ -24,7 +24,7 @@ Finally, an outside perspective matters enormously. When you've been immersed in
 
 <div class="scrum-visual"><div class="visual-block"><h2>📊 Scrum Master vs Traditional [Project Manager](/en/roles/freelance-project-manager)</h2><div class="comparison-grid"><div class="role-card"><h3>Project Manager</h3><ul><li>Plans and controls tasks</li><li>Responsible for deadlines and budget</li><li>Makes strategic decisions</li><li>Reports to stakeholders</li><li>Manages resources and assignments</li><li>Directive, hierarchical approach</li></ul></div><div class="role-card"><h3>Scrum Master</h3><ul><li>Facilitates and supports the team</li><li>Optimises the way of working</li><li>Coaches self-organisation</li><li>Removes obstacles and blockers</li><li>Protects the team from disruptions</li><li>Servant-leader stance</li></ul></div></div></div></div>
 
-> **Read also:** [Why hire freelancers in 2026?](/en/blog/why-hire-freelancers-in-2026)
+> **Read also:** [Scrum vs V-model: which method should you adopt?](/en/blog/scrum-vs-v-model)
 
 ## What a freelance Scrum Master actually does
 

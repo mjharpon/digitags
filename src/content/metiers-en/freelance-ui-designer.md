@@ -1,72 +1,112 @@
 ---
 title: "Freelance UI Designer"
-metaTitle: "Hire a freelance UI designer"
-description: "Freelance UI designer: an expert in crafting intuitive interfaces for your digital platforms. Work with one of the 1,600+ experts in the network."
+metaTitle: "Freelance UI designer: interfaces and design systems"
+description: "Hire a vetted freelance UI designer for screens, components and design systems: consistent, build-ready interfaces from peer-recommended experts."
 image: "/uploads/metiers/ui-designer-freelance-cover.webp"
 blogCategory: "design"
 ---
 
-A freelance UI designer is responsible for creating intuitive user interfaces for all kinds of digital platforms. Their job is to understand your specific needs and turn your ideas into exceptional user experiences.
+Looking for a freelance UI designer to give your website or app an interface that is clear, consistent and ready to build? digitags.work introduces you to independent UI designers, also known as user interface designers, from a closed network of 1,600+ digital freelancers, vetted and recommended by their peers.
 
-UI design is often associated with [**UX design**](/en/roles/freelance-ux-designer), since some experts do both — but they are two distinct crafts. Let's look at the UI designer's.
+A UI designer turns user journeys into screens: grid, typography, colours, components, icons, states and motion. Their work is visible, but it isn't decoration. A good interface guides the eye, makes every action obvious and stays consistent from one screen to the next.
 
-Looking for a freelancer to lend a hand? Staff your digital project with one of our 1,600+ freelance experts. At [**digitags**](/en), we select the best expert — or experts — to answer your needs and carry your project through.
+## When should you bring in a freelance UI designer?
 
-## **What is a freelance UI designer?**
+The most common situations:
 
-A freelance UI designer is an independent expert who designs interfaces such as websites and web or mobile applications. They work hand in hand with the UX designer, who creates the structure and prototype upstream, and with the [**web developer**](/en/roles/freelance-web-developer), who implements the design downstream.
+- **An ageing interface**: your website or app works, but looks dated and lacks consistency from screen to screen.
+- **A new [visual identity](/en/projects/visual-identity)**: the brand is evolving and the interface has to follow, component by component.
+- **A design system to build or clean up**: duplicated components, inconsistent styles, developers reinventing every button.
+- **A product launch**: journeys are validated and you need high-fidelity screens ready for development.
+- **Short-term support**: your design team needs to absorb a workload peak or cover an absence.
 
-## Main responsibilities of a UI designer
+## Typical freelance UI designer engagements
 
-### **Visual interface creation**
+A UI design engagement produces concrete deliverables your teams can use straight away:
 
-The UI designer crafts the graphic elements of the interface (buttons, icons, menus, typography, colours and more) while respecting the company's brand guidelines.
+- **High-fidelity screens**: desktop and mobile, with every useful state (empty, loading, error, success).
+- **Design system**: a Figma component library, colour and typography variables, light and dark modes, usage documentation.
+- **Applying brand guidelines**: translating a visual identity into interface rules that apply across the whole product.
+- **Interactive prototypes**: micro-interactions and transitions to validate a behaviour before development.
+- **Developer handoff**: specs in Dev Mode, asset exports and follow-up of the build with front-end developers.
+- **Visual accessibility**: contrast, text sizes, tap targets and visible focus states, in line with WCAG principles.
 
-### **User-centred design**
+## UI designer or UX designer: what's the difference?
 
-They make sure the interface is easy to use, taking users' needs and behaviours into account.
+The UX designer answers the question "what does the user need to do, and in what order?". They run research, structure information and test wireframes. The UI designer answers "what does each screen look like, and how does each element behave?". They start from validated journeys and deliver high-fidelity screens, components and visual rules.
 
-### **Collaboration with other teams**
+If your problem is a journey users don't understand, start with a [freelance UX designer](/en/roles/freelance-ux-designer). If your journeys work but the interface lacks consistency, readability or personality, a UI designer is what you need. UI/UX profiles cover both: that makes sense on a narrow scope, less so on a complex product.
 
-They work closely with UX designers, developers and [**product managers**](/en/roles/freelance-product-manager) to make sure the interface design is aligned with the product's functionality and goals.
+A UI designer also differs from an [art director](/en/roles/freelance-art-director), who defines the brand's visual world across every channel, and from a graphic designer, who focuses more on print and marketing visuals.
 
-### **Prototyping and testing**
+## Skills and tools to check
 
-They build interactive prototypes to test the designs and optimise them based on user feedback and testing.
+The portfolio is your first evaluation tool, as long as you read it with the right criteria:
 
-### **Adapting to every device**
+- **Consistency**: do the screens of a single project share a grid, a type scale and common components?
+- **Attention to states**: does the designer show error cases, empty screens and mobile versions, or only the ideal screens?
+- **Figma fluency**: components, variants, auto layout, variables and Dev Mode are now the basics of the craft.
+- **Development awareness**: understanding web and mobile constraints avoids screens that are hard to build cleanly.
+- **Accessibility**: contrast, hierarchy and readability designed in from the start, not fixed afterwards.
+- **Complementary tools**: Illustrator or Photoshop for visuals and icons, Protopie or Framer for advanced prototypes.
 
-They design interfaces that adapt to different devices (desktop, tablet, smartphone), taking each one's specifics into account.
+## Which level of seniority does your project need?
 
-## **The skills of a freelance UI designer**
+A mid-level UI designer produces solid screens from an existing design system. A senior profile brings more: they build or restructure the system, balance overall consistency against specific needs, and work with developers so the code faithfully reflects the designs.
 
-A UI designer must master a set of key skills. They obviously need an excellent grasp of design principles, including typography, colour, layout and visual hierarchy, and must be fluent with design tools such as Figma or Adobe XD.
+On budget, our [guide to freelance day rates](/en/blog/freelance-day-rates) gives a range of €450 to €650 a day for UX/UI designers, with peaks around €800 for design-system specialists. These figures are indicative: scope, duration and sector all affect the rate.
 
-Beyond the technical skills, they also need strong communication skills to understand clients' needs and collaborate effectively with the team. The ability to solve problems, innovate and stay creative is just as essential to succeed as a freelance UI designer.
+## How the engagement works with digitags
 
-## **Essential tools and software for UI designers**
+You keep the final say, we handle the rest.
 
-As a UI designer, having the right tools and software matters. Here are some of the tools they use:
+### Scoping your need
 
-1.  Figma : the most widely used UI design tool today, because it gathers every feature the craft needs. It enables real-time collaboration with clients and team members, and is particularly useful for remote design projects.
-2.  InVision : a prototyping and collaboration platform that lets UI designers build interactive prototypes and collect client feedback.
-3.  Adobe XD : a complete tool for interface design and interactive prototyping, with smooth integration into the Adobe ecosystem.
-4.  Adobe Photoshop : for photo editing and graphic design, used by UI designers to create and edit visual elements for user interfaces.
-5.  Adobe Illustrator : a vector design tool for creating illustrations and visuals.
+We discuss the product, what already exists (brand guidelines, design system, screens), the expected deliverables, timeline and budget with you.
 
-## Working with a freelance UI designer via digitags.work
+### Peer-based selection
 
-If you're facing any of the following challenges, bringing in a freelance UI designer is the answer:
+We search our closed network for UI designers who are vetted and recommended by other freelancers who have worked with them. We confirm their actual availability and interest in your project.
 
--   **Flexibility**: they can step in for a few weeks or a few months, depending on the needs of your visual design and user interface projects.
--   **Immediately operational**: a freelance UI designer quickly joins your teams to create attractive, consistent, optimised interfaces, in line with your brand's [visual identity](/en/projects/visual-identity).
--   **Advisory**: thanks to a diverse experience across clients, they bring creative, effective solutions to raise the visual quality and usability of your digital interfaces.
--   **Training**: they can train your in-house teams, or mentor a junior UI designer to grow their skills in interface design, design system management and prototyping.
+### Profile shortlist
 
-digitags.work helps you take on these challenges by connecting you with talented, experienced freelance UI designers.
+You receive a short selection of profiles, with work close to your visual world. You meet them and make your choice. If none of them fits, we restart the search.
 
-## The freelance UI designer made for you!
+### Kick-off and follow-up
 
-![The freelance UI designer made for you!](/uploads/metiers/ui-designer-freelance-0.webp)
+We contract the engagement directly with you, organise the kick-off (file access, rituals, contacts) and follow the engagement through to the end.
 
-Looking for a UI designer for a specific mission or a longer collaboration? [**Call on us**](/en/contact) to find the best-suited profile and follow your project through. With a personalised approach, we turn your need for freelance reinforcement into reality. Get in touch today to make your projects happen!
+## Frequently asked questions about freelance UI designers
+
+### Do you need a UX designer before a UI designer?
+
+Not always. If your journeys are validated and your users well understood, a UI designer can work directly. If the journeys are the problem, a UX phase first avoids polishing screens that don't solve the right problem.
+
+### Can a freelance UI designer take over our existing design system?
+
+Yes, it's a common engagement: component inventory, removing duplicates, documentation and alignment with the coded components.
+
+### Who owns the design files?
+
+The simplest option is to have the designer work directly in your Figma workspace. Specify the handover of source files at the end of the engagement when scoping and in the contract.
+
+### Can a UI designer also build the screens?
+
+Some profiles can build in HTML and CSS or in a no-code tool such as Webflow or Framer. For a complex app or website, pairing them with a [front-end developer](/en/roles/freelance-front-end-developer) remains the safer option.
+
+### How long does a UI design engagement last?
+
+A targeted screen redesign can fit into a few weeks. Building a design system or supporting a product team usually takes several months. Scoping sets a realistic duration.
+
+## Hire your freelance UI designer with digitags.work
+
+![Freelance UI designer working on a library of interface components](/uploads/metiers/ui-designer-freelance-0.webp)
+
+Working with a freelance UI designer gives you:
+
+- **Flexibility**: an engagement of a few weeks or several months, depending on your design needs.
+- **Up to speed fast**: a profile who takes ownership of your brand guidelines and design system from the first days.
+- **An outside view**: experience across varied products and sectors to raise the quality of your interfaces.
+- **Knowledge transfer**: design system and prototyping best practices your teams keep.
+
+Tell us about your project: we'll introduce vetted, available freelance UI designers suited to your visual world. [**Let's talk**](/en/contact).

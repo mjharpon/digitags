@@ -2,7 +2,7 @@
 title: "Why is digitags.work, the digital Hub, different?"
 description: "Bring in your freelancers and studios with digitags.work"
 date: 2023-12-21
-tags: [freelancer, design, webmarketing, tech-et-data, product, recrutement]
+tags: [freelancer, design, webmarketing, tech-et-data, product, collaboration]
 image: "/uploads/blog/pourquoi-dgitags-io-et-comment-ca-marche-cover.webp"
 ---
 
@@ -28,7 +28,7 @@ digitags is a Hub comprising a private platform of 1,500 freelance digital exper
 
 > _"The idea is to be able to support each of our clients with their digital challenges and to bring them turnkey solutions, like an architect would, but for their digital projects. Sometimes our clients just need a freelancer who'll join their teams, sometimes a development studio or an agency. That's what we're here for,"_ explains Chrystal, talent agent.
 
-> **Read also:** [What is growth recruiting?](/en/blog/what-is-growth-recruiting)
+> **Read also:** [Web agency, studio or freelancers: how to choose for your website?](/en/blog/how-to-choose-a-web-design-agency)
 
 ## digitags 3-in-1: Hub, studio and agency
 

@@ -3,7 +3,7 @@ title: "How to evaluate a tech freelancer: a fast, effective method"
 description: "How to quickly evaluate a freelancer's technical level with tailored tests, key signals and a 4-step process to choose without mistakes."
 date: 2026-03-16
 image: "/uploads/blog/evaluer-un-freelance-tech-methode-rapide-et-efficace-cover.webp"
-tags: [tech-et-data, recrutement]
+tags: [tech-et-data, collaboration]
 ---
 
 Bringing in a freelancer for a strategic project is a bit like choosing a driver for a rally: you don't have three months for test runs. You need to know very quickly whether the person in front of you masters their craft or is bluffing with a well-marketed CV. Choosing a freelancer demands a clear, fast, reliable method to qualify technical skills without wasting time or money.
@@ -20,7 +20,7 @@ The problem is that many decision-makers rely solely on the portfolio or LinkedI
 
 ## The classic mistakes that sink your selection process
 
-Before talking method, let's talk about the traps 80% of recruiters fall into:
+Before talking method, let's talk about the most common traps:
 
 **Relying on the CV alone.** Freelancers know how to sell themselves. A polished CV with all the buzzwords of the moment guarantees absolutely nothing about real operational ability. We've seen profiles claiming "10 years of Python experience" who couldn't explain the difference between a list and a tuple.
 

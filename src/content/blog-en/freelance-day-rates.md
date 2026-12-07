@@ -18,7 +18,7 @@ The day rate is what a freelancer bills for one day of work. It generally covers
 
 For a quick calculation: target annual income ÷ billable days (around 180 in France) = floor day rate. Add 20% for negotiation margin, and you have your "list price" day rate.
 
-> **Read also:** [The best platforms to hire freelancers in 2025](/en/blog/best-freelance-platforms-2025)
+> **Read also:** [Working with freelancers: the FAQ for C-level leaders](/en/blog/working-with-freelancers-faq)
 
 ## Marketing & communication day rates: 2025 benchmarks and adjustment factors
 

@@ -1,132 +1,111 @@
 ---
-title: "Comment trouver le bon designer en freelance ?"
-description: "Comment trouver le bon designer freelance ? Définissez vos besoins, identifiez le bon profil et évaluez technique, créativité et communication."
+title: "Designer freelance : comment trouver le bon profil pour votre projet"
+description: "Trouver un designer freelance : quel profil choisir (UX, UI, product, graphiste), comment rédiger le brief, lire un portfolio et évaluer le bon expert."
 date: 2022-08-29
+updated: 2026-12-07
 tags: [design, freelancer]
 image: "/uploads/blog/comment-trouver-le-bon-designer-en-freelance-cover.webp"
+faq:
+  - q: "Quelle est la différence entre un UX designer et un UI designer ?"
+    a: "L'UX designer conçoit les parcours : il part du comportement des utilisateurs pour organiser les écrans et les étapes. L'UI designer travaille l'interface elle-même : composants, typographie, couleurs, cohérence visuelle. Sur un produit digital, les deux rôles se complètent ; un [product designer](/metiers/product-designer-freelance) couvre souvent les deux."
+  - q: "Combien coûte un designer freelance ?"
+    a: "Le tarif dépend du métier, de la séniorité et de la complexité du projet. À titre de repère, les UX/UI designers facturent le plus souvent entre 450 et 650 € par jour, davantage pour les spécialistes des design systems, et les graphistes print restent plus accessibles. Le détail par métier est dans notre [guide des TJM freelances](/blog/tjm-freelance)."
+  - q: "Faut-il demander un test à un designer freelance ?"
+    a: "Un court cas pratique ou une mise en situation aide à juger la méthode, au-delà du portfolio. Choisissez un cas fictif ou anonymisé, sans lien direct avec votre projet, pour que l'exercice ne ressemble pas à du travail gratuit."
+  - q: "En combien de temps peut-on trouver un designer freelance ?"
+    a: "Avec un brief clair, digitags vous propose une sélection de designers du réseau sous 24 h. Le démarrage dépend ensuite de la disponibilité du profil retenu. [Envoyez votre brief](/contact) pour lancer la recherche."
 ---
 
-Vous êtes à la recherche du designer freelance idéal pour votre projet ? Dans cet article, je vous guide à travers les étapes essentielles pour trouver le talent qui répondra le mieux à vos besoins.
+Faire appel à un designer freelance permet d'accéder vite à une expertise pointue, sans créer de poste. Encore faut-il choisir le bon profil : un graphiste ne fera pas le travail d'un UX designer, et un portfolio brillant ne dit pas tout de la méthode.
 
-Il existe de nombreux types de designer, ici, nous parlerons notamment des [**UX Designer**](https://www.digitags.work/metiers/ux-designer-freelance), [**UI Designer**](https://www.digitags.work/metiers/ui-designer-freelance) ou encore Designer Graphique.
+Ce guide vous aide à trouver un designer freelance en trois temps : identifier le métier dont vous avez besoin, rédiger un brief exploitable, puis évaluer les profils sur leur travail et sur leur façon de travailler.
 
-‍
+## Pourquoi faire appel à un designer freelance ?
 
-Le métier de designer est devenu une profession incontournable si vous travaillez dans le secteur du digital. En effet, un designer a pour mission de concevoir la mise en page, l’[identité visuelle](/projets/identite-visuelle-creation-ou-refonte) et la convivialité d'un site web.
+Un designer freelance apporte une compétence ciblée au moment où vous en avez besoin : refonte d'un site, conception d'un produit digital, nouvelle identité visuelle, renfort sur un pic de charge.
 
-Un bon concepteur web doit à la fois être **créatif** et posséder des **compétences graphiques et techniques**. Il doit être capable de visualiser l'apparence d'un site (conception graphique du site) et son fonctionnement (conversion d'une conception en un site web fonctionnel).
+- **Une expertise spécialisée** : interface, parcours utilisateur, identité de marque, animation… Vous choisissez le spécialiste du sujet, pas un généraliste.
+- **Un regard neuf** : un freelance a travaillé pour d'autres équipes et d'autres secteurs. Il arrive avec des pratiques éprouvées ailleurs.
+- **De la souplesse** : la mission dure le temps du projet. Vous ajustez l'effort sans engagement long terme.
+- **Un vivier plus large** : la plupart des designers travaillent très bien à distance, ce qui ouvre la recherche au-delà de votre ville.
 
-Voici nos conseils clés pour trouver le bon designer en freelance !
+Pour comparer en détail avec un poste en CDI, lisez notre article [freelance ou CDI : que choisir ?](/blog/pourquoi-faire-appel-a-un-freelance-plutot-quun-cdi).
 
-## **Pourquoi embaucher un designer freelance ?**
+> **À lire aussi :** [Plateforme freelance : Malt, Upwork, Fiverr ou réseau accompagné, que choisir ?](/blog/plateforme-freelance)
 
-Engager un designer freelance peut offrir de nombreux avantages pour votre projet. Tout d'abord, les designers peuvent apporter une perspective nouvelle et créative à vos projets, ainsi que des compétences spécialisées dans des domaines spécifiques tels que le design graphique, le design d'interface utilisateur ou le design d'expérience utilisateur.
+## Quel designer pour quel besoin ?
 
-Les designers freelances offrent une flexibilité et une adaptabilité accrues par rapport à un employé à temps plein, on en parle notamment dans notre article sur [**les raisons de recruter un freelance plutôt qu’un CDI**](https://www.digitags.work/blog/pourquoi-recruter-un-freelance-plutot-quun-cdi#:~:text=Lorsque%20vous%20recrutez%20un%20salari%C3%A9,que%20celui%20d'un%20CDI.). Ils peuvent par ailleurs travailler à distance, ce qui vous permet de collaborer avec des talents du monde entier.
+Le mot « designer » recouvre des métiers très différents. Bien nommer le besoin, c'est déjà la moitié du travail.
 
-‍
+- **[UX designer](/metiers/ux-designer-freelance)** : il conçoit les parcours utilisateurs à partir de l'observation et de la recherche. C'est le profil à privilégier quand vos utilisateurs décrochent, se perdent ou n'achètent pas.
+- **[UI designer](/metiers/ui-designer-freelance)** : il dessine l'interface des [produits digitaux](/projets/concevoir-un-produit-digital) : composants, typographie, couleurs, cohérence visuelle, design system.
+- **[Product designer](/metiers/product-designer-freelance)** : il couvre l'UX et l'UI, et travaille au plus près des équipes produit et tech pour concevoir et faire évoluer un produit.
+- **Graphiste ou [directeur artistique](/metiers/directeur-artistique-freelance)** : il construit l'image de marque et l'[identité visuelle](/projets/identite-visuelle-creation-ou-refonte), et la décline sur tous vos supports.
+- **Web designer** : il travaille l'esthétique et l'ergonomie d'un site, souvent dans le cadre d'une [refonte](/projets/refonte-de-site-internet).
+- **[Motion designer](/metiers/motion-designer-freelance)** : il anime vos contenus (vidéo, 3D, typographie animée, effets) pour vos campagnes et vos interfaces.
+- **Illustrateur** : un profil plus artistique, qui crée des dessins et des visuels sur mesure pour votre communication.
 
-> **À lire aussi :** [Comment choisir la meilleure agence de création de sites web ?](/blog/comment-choisir-la-meilleure-agence-de-creation-de-sites-web)
+Si votre besoin couvre plusieurs métiers (par exemple identité visuelle et motion design), cherchez un profil qui maîtrise les deux, ou faites appel à une petite équipe. Pour le panorama complet des métiers de l'expérience utilisateur, voyez [les métiers de l'UX](/blog/les-metiers-de-lux).
 
-## **Les compétences à rechercher chez un designer freelance**
+## Étape 1 : rédiger un brief clair
 
-Lorsque vous recherchez un designer freelance, il est important de prendre en compte les compétences spécifiques dont vous avez besoin pour votre projet. Voici quelques compétences clés à rechercher chez un designer freelance :
+Un bon brief fait gagner du temps à tout le monde. Il permet au designer de comprendre vos attentes dès le premier échange, et à vous de comparer les propositions sur une même base. Répondez au moins à ces questions :
 
-1.  Compétences techniques : Assurez-vous que le designer possède les compétences techniques nécessaires pour réaliser votre projet. Notamment des compétences dans des logiciels de conception tels que Adobe Photoshop, Illustrator ou Figma, ainsi que des compétences en code si nécessaire.
-2.  Expérience pertinente : Recherchez un designer qui a idéalement une expérience pertinente dans votre domaine ou industrie. C’est la garantie qu'ils comprennent les défis spécifiques auxquels vous êtes confronté.
-3.  Créativité : La créativité est une compétence essentielle pour tout designer. Recherchez un designer qui a une grande capacité à générer des idées originales et innovantes.
-4.  Compétences en communication : La communication est essentielle pour une collaboration réussie avec un designer freelance, et avec n’importe quel freelance d’ailleurs. Recherchez un designer qui est à l'aise pour communiquer efficacement, poser des questions pertinentes et écouter attentivement vos besoins et vos objectifs.
+- De quoi avez-vous besoin : un site, une refonte, une application, une identité visuelle, des supports de campagne ?
+- Quel objectif visez-vous : générer des contacts, améliorer l'image de marque, faciliter un parcours, augmenter la conversion ?
+- Qui sont vos utilisateurs ou vos clients cibles, et quel message voulez-vous leur faire passer ?
+- Avez-vous déjà une charte graphique, un design system, des exemples qui vous plaisent ?
+- Quels livrables attendez-vous (maquettes, prototype, charte, fichiers sources) ?
+- Quels sont vos délais et votre budget ?
 
-‍
+Si votre vision n'est pas encore arrêtée, ce n'est pas bloquant : orientez-vous vers un designer senior, qui saura vous aider à cadrer le besoin avant de produire.
 
-## **Les différents types de designers**
+## Étape 2 : lire les portfolios et comparer les profils
 
-Comme je le disais dans l'intro, il existe plusieurs branches dans le métier de designer, notamment :
+Une fois le métier identifié, comparez plusieurs profils. Regardez en priorité :
 
--   **Graphiste** : il est celui qui créera l’image de marque de votre entreprise. Il élabore des designs qui se déclinent sur différents supports. Son objectif est d’améliorer le branding de votre marque.
--   **Le web-designer** ou **concepteur web**, travaille plutôt sur l’esthétique et l’aspect visuel de votre site et de vos supports numériques. Son objectif est de rendre votre site attrayant et ergonomique pour faciliter son utilisation et le rendre agréable aux yeux des utilisateurs. Un bon web-designer renforcera l’attractivité de votre entreprise.
+- **La pertinence des projets** : le designer a-t-il traité des problèmes proches du vôtre, dans votre secteur ou pour des produits comparables ?
+- **La démarche, pas seulement le rendu** : un bon portfolio explique le problème de départ, les choix faits et les résultats, pas uniquement de belles images.
+- **Le style** : chaque designer a sa patte. Vérifiez qu'elle correspond à votre marque.
+- **Les outils** : Figma est devenu la norme pour le design d'interface ; la suite Adobe reste courante pour le graphisme et l'illustration. Si le designer doit intervenir dans le code, vérifiez-le aussi.
+- **Le contexte des clients** : grands groupes, start-ups, PME… L'habitude d'un environnement influence la façon de travailler et le rythme.
+- **La disponibilité** : assurez-vous que le designer peut consacrer à votre projet le temps nécessaire, dans vos délais.
 
-Le métier de web-designer se décline en deux spécialisations, l’[UX designer](/metiers/ux-designer-freelance) et l’[UI designer](/metiers/ui-designer-freelance) :
+## Étape 3 : l'échange et la mise en situation
 
--   **Un UI designer** ou concepteur d’interface utilisateur est en charge du design graphique de l’interface des [produits digitaux](/projets/concevoir-un-produit-digital).
--   **Un UX Designer** a pour mission d’imaginer et de concevoir des parcours utilisateurs en s'appuyant sur le comportement des utilisateurs.
+L'entretien sert à vérifier deux choses : la compréhension de votre besoin et la façon de travailler. Exposez concrètement votre projet, puis demandez au designer comment il s'y prendrait. Écoutez ses questions et ses recommandations : un bon freelance challenge le brief au lieu de tout accepter.
 
--   **L’illustrateur** a un profil beaucoup plus artistique que technique. Il crée des dessins, des croquis ou des esquisses, au crayon ou via un logiciel, que vous pourrez mettre en avant dans la communication visuelle de votre entreprise. Les illustrateurs fournissent en quelque sorte des œuvres d'art complexes pour des supports allant des magazines aux sites web.
--   **Le [Motion Designer](/metiers/motion-designer-freelance)** a pour objectif de réaliser des productions graphiques incorporant de la vidéo, de l’animation 3D, des effets spéciaux, des sons ou encore de la typographie.
--   **Le [Product Designer](/metiers/product-designer-freelance)** doit quant à lui concevoir des produits digitaux en respectant un cahier des charges.
+Les compétences non techniques comptent autant que la maîtrise des outils. Déborah Lévy Bencheton, UX service designer freelance du réseau digitags, le résume ainsi : « En entreprise, tu as le temps de t'adapter et d'être formé. En freelance, il faut comprendre directement les enjeux. » Elle insiste aussi sur le relationnel : le freelance rejoint une équipe déjà en place, il doit savoir qui fait quoi et faire valoir son expertise sans l'imposer.
 
-Vous pouvez également avoir des spécialistes en conception d'[applications mobiles](/metiers/developpeur-mobile-freelance), de logos, d’animation, etc.
+Pour aller au-delà du portfolio, deux outils simples :
 
-Il est donc nécessaire que vos besoins soient bien définis pour que le freelance que vous choisirez aient les compétences adaptées à ce que vous recherchez.
+- **Un court cas pratique**, pendant l'entretien ou à préparer. Ce qui compte, c'est le cheminement plus que le résultat. Choisissez un cas fictif ou sans lien direct avec votre projet, pour éviter toute impression de travail gratuit.
+- **Des mises en situation** : « Si tel imprévu arrive sur le projet, que faites-vous ? » Les réponses en disent long sur la capacité d'adaptation.
 
-Le thème du design vous intéresse et vous souhaitez en découvrir plus ? Je vous propose de lire notre article sur le [**design éthique**](/blog/le-design-ethique-quest-ce-que-cest).
+Enfin, visez le bon niveau : un profil très senior pour un simple site vitrine risque d'être surdimensionné, et moins motivé. Le bon designer est celui dont l'expérience correspond à l'enjeu. Notre article sur [le choix entre senior et junior](/blog/freelance-senior-vs-junior-comment-choisir) vous aide à trancher, et [notre guide de l'entretien freelance](/blog/comment-preparer-un-entretien-freelance) liste les questions utiles.
 
-‍
+## Combien coûte un designer freelance ?
 
-## Les étapes pour recruter le bon freelance designer
+Il n'y a pas de tarif unique : le prix dépend du métier, de l'expérience du designer, de la complexité du projet et de sa durée. Certains designers facturent à la journée (TJM), d'autres proposent un forfait pour un livrable défini.
 
-### **Étape 1 : définir les besoins**
+À titre de repère, les UX/UI designers facturent le plus souvent entre 450 et 650 € par jour, avec des pointes à 800 € pour les spécialistes des design systems. Les graphistes print restent plus accessibles. Retrouvez le détail par métier dans notre [guide des TJM freelances](/blog/tjm-freelance).
 
-Commencez par lister tous vos besoins afin d’établir un **cahier des charges** que vous pourrez transmettre à votre futur designer. En effet, il est important de fournir un document complet et détaillé afin qu’il/elle puisse dès le début cerner vos attentes.
+Partagez votre budget dès le brief : cela permet de vous présenter des profils réalistes, plutôt que de découvrir l'écart en fin de processus.
 
-Afin d’établir votre liste, vous pouvez vous poser les questions suivantes :  
+## Trouver votre designer freelance avec digitags
 
--   De quoi ai-je besoin ? Un site web ? Une refonte graphique de mon site ?
--   Quel message ai-je envie de transmettre à mes futurs clients ?
--   Quelle identité visuelle ? Des idées de graphisme ?
--   Quels sont mes délais ?
--   Quel est mon budget ?
--   Qu’est-ce que j’attends concrètement de mon freelance ?
--   Quel est l’objectif que je souhaite atteindre ? (mon but ultime est de récolter des nouveaux prospects ? d’améliorer mon image de marque, d’améliorer ma stratégie de communication ? d’augmenter l’attractivité de mon site web ? …)
+Chez digitags, vous n'avez pas à trier seul des dizaines de profils. Le fonctionnement est simple :
 
-Si vous avez une vision claire en tête de ce que vous voulez, vous gagnerez du temps. Si au contraire, vous ne savez pas réellement ce que vous souhaitez, vous pouvez choisir un designer freelance senior qui saura vous aiguiller grâce à son expertise.
+1. Vous [envoyez votre brief](/contact) : besoin, objectifs, délais, budget.
+2. Votre brief est transmis à nos agents, qui sollicitent les designers du réseau.
+3. Votre [account manager](/metiers/account-manager-freelance) vous propose sous 24 h une sélection de profils adaptés à votre projet.
+4. Vous échangez en visio avec les designers retenus, puis vous choisissez.
+5. Nous gérons la contractualisation et le suivi de la mission.
 
-‍
+Si votre projet demande plusieurs compétences à la fois, nous pouvons aussi vous proposer [un studio ou un collectif](/studios-et-collectifs) déjà constitué.
 
-### ‍**Étape 2 : choisir le bon designer parmi tous les profils**
+> « Sur nos projets, nous avons besoin de designers expérimentés et talentueux. Que ce soit pour de la recherche utilisateurs, de la production design ou de la formation UX, [digitags] nous a permis de trouver à chaque fois le bon designer lorsque nous n'avions pas les ressources en interne. »
+>
+> — **Thibaut Villamur**, Head of Design, La Manufacture Digitale du Crédit Agricole
 
-Une fois que vous avez ciblé, le type de designer que vous souhaitez, vous pourrez commencer à **consulter les profils** sur les plateformes dédiées. Évidemment, s’il vous faut un freelance spécialisé en motion design et en conception graphique, veillez à sélectionner des profils qui auront les deux compétences.
-
-N’hésitez pas à consulter plusieurs profils et à jeter un œil à leur **portfolios** (si il ou elle en a un) pour mieux vous plonger dans son univers et avoir une idée plus précise de comment il/elle travaille. Vous pouvez également vous rendre sur son site web ou sur ses réseaux sociaux.
-
-Il peut également être intéressant de voir avec quels types d’entreprises il/elle a travaillé. Cela vous permettra de savoir si votre designer est plutôt un(e) habitué(e) des grands groupes, des start-ups, etc. Cela influencera forcement sa manière de travailler.
-
-Pour trouver votre designer idéal, vous pouvez vous rendre sur [**notre formulaire de contact**](/contact) et faire un **brief** gratuitement avec l’un de nos agents. Ce dernier s’occupera de vous trouver le meilleur freelance, correspondant à vos besoins ! digitags vous fait **gagner du temps** et vous offre un **service de qualité** en vous pré- sélectionnant les bons, experts dans leur domaine et adapté pour votre projet
-
-Vous recherchez un designer en 24H top chrono ? Lisez notre article « [**digitags.work trouve en 24h votre graphiste**](/blog/dgitags-io-trouve-en-24h-votre-designer-freelance) ».
-
-‍
-
-### Étape 3 **: la prise de contact**
-
-La dernière étape est bien évidemment la prise de contact avec les designers identifié(e)s.
-
-Lors de cet entretien, n’hésitez pas à être direct et à exposer concrètement vos besoins. Il est important de demander au freelance comment il envisage de travailler sur votre projet. Écoutez bien ses recommandations et sa vision de votre projet, cela vous permettra de savoir très rapidement si une collaboration est envisageable.
-
-Vous pouvez également lui redemander dans quelles entreprises il a travaillé auparavant ainsi que des exemples de réalisations. Cela vous permettra de mieux comprendre ses choix artistiques et de voir s’ils sont compatibles avec ceux que vous souhaiteriez pour votre marque.
-
-> **Déborah Lévy Bencheton**, **UX service designer en freelance chez digitags.work** considère « qu’au-delà même de la capacité à être designer d’un point de vue technique, il y a des **softs skills** qui sont essentielles, telles que s’adapter rapidement ou bien être capable d’avoir une vision business en se posant les bonnes questions. En entreprise, tu as le temps de t’adapter et d’être formé. En freelance, il faut comprendre directement les enjeux. C’est ce qui fait un bon freelance. Il faut également avoir une bonne capacité d’analyse. Un bon designer freelance est quelqu’un qui sait gérer plusieurs projets en même temps (la partie administrative, la négociation, le rendu, etc) ».
-
-D’après Déborah le dernier point à ne pas sous-estimer lors du recrutement est «**le** **relationnel**». En effet, « le freelance va rentrer dans une nouvelle équipe déjà en place, donc il doit savoir qui fait quoi et respecter le travail des autres tout en faisant valoir son expertise sans l’imposer. En réalité, être un bon designer freelance c’est être diplomate ».
-
-‍
-
-Pour récapituler, le bon freelance est celui qui saura être **flexible** face à diverses situations et motivé pour votre projet ! Il ne sert à rien d’avoir le meilleur designer de la silicon valley pour réaliser un site vitrine, de plus sa motivation pourrait ne pas être là.
-
-Lors du recrutement de votre designer freelance, vous pouvez évaluer une partie des compétences évoquées ci-dessus en le soumettant à un **cas pratique**.
-
-Cette mise en situation vous permettra **d’évaluer le mindset** du designer au-delà de son portfolio et de ses expériences passées. Ce qui est important c’est « le **process** par lequel la personne passe, comprendre son approche. L’aspect technique est facile à apprendre à quelqu’un (ex : apprendre à maitriser un software) par contre avoir l’état d’esprit c’est différent, penser produit, le relationnel avec l’équipe, etc_._ » témoigne Déborah.
-
-Pour ce faire, vous pouvez donc donner un cas à faire pendant l’entretien ou à préparer chez soi.
-
-Il est conseillé de ne pas donner des cas directement liés à votre entreprise pour ne pas que le freelance le ressente comme du « travail gratuit ».
-
-Vous pouvez également évaluer son attitude face à des **mises en situation**. Par exemple, « si tel évènement se passe dans un projet, qu’est-ce que vous faites ? Comment vous réagissez ? »
-
-‍
-
-C’est déjà la fin de cet article. Néanmoins, la team digitags.work espère qu’il vous aura plu et vous aura donné quelques conseils pour recruter les meilleurs designers freelance. Merci à Déborah pour son témoignage.
-
-Votre site est bien désigné, et désormais vous avez besoin d’un agence SEO, SEA & SMA pour développer votre CA ? Contactez [Donutz Digital](https://www.donutz.fr/) qui vous accompagnera en France mais aussi à l'international !
-
-‍
+Découvrez nos [expertises design](/design) ou [décrivez-nous votre projet](/contact) : nous vous présentons les designers freelances qui correspondent à votre besoin.

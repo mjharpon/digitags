@@ -1,89 +1,112 @@
 ---
 title: "Freelance UX Designer"
-metaTitle: "Hire a freelance UX designer"
-description: "Freelance UX designer: intuitive interfaces and a smooth user experience for your website build or redesign. Find the ideal talent for your project."
+metaTitle: "Freelance UX designer: user research, journeys, testing"
+description: "Hire a vetted freelance UX designer for your user journeys, usability testing or redesign. Peer-recommended profiles and a clearly scoped engagement."
 image: "/uploads/metiers/ux-designer-freelance-cover.webp"
 blogCategory: "design"
 ---
 
-UX design — user experience design — plays an essential role in the creation of [digital products](/en/projects/digital-product-design) and services. The freelance UX designer crafts interfaces that answer users' needs and expectations, while guaranteeing a smooth, enjoyable experience. Planning a [**website redesign**](/en/projects/website-redesign)? It may be the right moment to let us match you with the right freelance UX designer.
+Looking for a freelance UX designer to understand your users, simplify a journey or prepare a redesign? digitags.work introduces you to independent UX designers from a closed network of 1,600+ digital freelancers, vetted and recommended by their peers. You meet the profiles shortlisted for your context, and the engagement starts with a clear scope.
 
-## **Roles and responsibilities of a freelance UX designer**
+A UX designer, or user experience designer, makes a [digital product](/en/projects/digital-product-design) useful and easy to use. They observe how people actually behave, structure information, design user journeys and test them before your teams start building. Their work isn't judged on how good the screens look, but on how easily your users reach their goal.
 
-A freelance UX designer carries many responsibilities across the design process of a product or service. They start with in-depth research to understand users' needs and market trends, then analyse the data collected and turn it into actionable insights for the design.
+## When should you bring in a freelance UX designer?
 
-Once the information is gathered and analysed, the UX designer designs the interfaces and interactions that answer users' needs. That means creating wireframes and prototypes, testing them with real users and improving them based on their feedback.
+An outside UX perspective is especially valuable in these situations:
 
-Finally, the UX designer collaborates with the other members of the development team, such as the developers and the [**UI designer**](/en/roles/freelance-ui-designer), to make sure the design is implemented successfully.
+- **A journey that leaks users**: a checkout, a form or an onboarding flow loses people, and you don't know exactly where or why.
+- **A new product or feature**: you want to validate needs and test a prototype before committing the development budget.
+- **A website or app redesign**: you need to start from real usage rather than internal preferences.
+- **A product team without a designer**: your developers and [product manager](/en/roles/freelance-product-manager) are moving forward with nobody owning the user experience.
+- **A workload peak or an absence**: your design team needs hands-on support for a few weeks or a few months.
 
-## **Why UX design matters for your business**
+## Typical freelance UX designer engagements
 
-UX design is extremely important because it ensures digital products and services answer users' needs and expectations. Good UX design produces interfaces that are friendly, intuitive and pleasant to use, which improves the user's overall experience.
+Depending on your maturity and timeline, the engagement can take several forms:
 
-A positive user experience can have a significant impact on a company's results. Satisfied users are more likely to recommend a product or service, stay loyal to a brand and make purchases. A poor user experience, on the other hand, leads to frustration, lower product usage and potentially lost customers.
+- **UX audit**: heuristic review, analysis of usage data and a prioritised list of friction points to fix.
+- **[User research](/en/projects/ux-research)**: interviews, surveys and usability tests, then a synthesis in the form of personas or journey maps.
+- **Information architecture**: site structure, navigation, card sorting and content organisation.
+- **Wireframes and prototypes**: key journeys in low then mid fidelity, and clickable prototypes tested with real users.
+- **Testing and iteration**: moderated or remote tests, task success measurement and evidence-based recommendations.
+- **Team support**: co-design workshops, method transfer and follow-up during development.
 
-The UX designer's work helps you stand out from your competitors by offering user experiences that are truly yours — and by building customer loyalty.
+## UX designer, UI designer, product designer: who does what?
 
-## **The essential skills of a UX designer**
+The UX designer works on the logic of the experience: who the users are, what they are trying to do, in what order and with which obstacles. Their deliverables are research syntheses, user journeys, wireframes and tested prototypes.
 
-A UX designer needs a mix of technical and creative skills to succeed. Here are some of the essential skills our freelance UX design talent brings:
+The [UI designer](/en/roles/freelance-ui-designer) takes over on the visual interface: grid, typography, colours, components, states and design system. The [product designer](/en/roles/freelance-product-designer) covers both dimensions and also commits to product outcomes, such as activation or retention.
 
-1.  Deep knowledge of design principles and UX best practices.
-2.  Ability to run [user research](/en/projects/ux-research) and analyse the data.
-3.  Skills in user interface design and wireframing.
-4.  Ability to collaborate effectively with the other members of the development team.
-5.  Excellent communication and presentation skills.
-6.  Ability to stay current with the latest UX design trends and innovations.
+Many freelancers combine UX and UI skills. That works well for a website or a product of modest size. On a complex product or a large redesign, splitting the roles lets you go further, both in research and in visual quality.
 
-## **The stages of the UX design process**
+## Skills and tools to check
 
-The UX design process includes several key stages that lead to products and services that answer users' needs. Here is an overview of the stages our freelance UX designers typically follow:
+Before you choose, look less at the list of software and more at how the designer thinks. What to check in the interview:
 
-1.  Research and analysis : This stage consists of collecting information about users, understanding their needs and analysing the data to extract actionable insights.
-2.  Concept design : Based on the information collected, the UX designer creates concepts and wireframes to represent the vision of the product or service.
-3.  Prototyping : At this stage, the UX designer builds interactive prototypes to test the concepts with real users and gather feedback.
-4.  Testing and iteration : The prototypes are tested with users, and the results are used to refine and improve the design.
-5.  Development and implementation : Once the design is finalised, the UX designer collaborates with the developers to implement it and make sure the final product matches users' expectations.
-6.  User experience evaluation : After launch, the UX designer evaluates the user experience to identify the design's strengths and weaknesses and make the necessary improvements.
+- **A reasoned portfolio**: case studies that show the starting problem, the hypotheses, the tests and the outcome, not just polished screens.
+- **Research method**: how they select test participants, run an interview without leading the answers and sort out what matters.
+- **Tool fluency**: Figma and FigJam for wireframes, prototypes and workshops, Miro for journey mapping, plus remote testing and analytics tools such as Google Analytics or Hotjar.
+- **Accessibility**: working knowledge of WCAG principles, colour contrast, keyboard navigation and content structure.
+- **Working with developers**: clear annotations, a documented handoff and availability during development to settle edge cases.
+- **Communication**: the ability to present choices to leadership and stand up for users against business constraints.
 
-By following these stages, a UX designer creates products and services that deliver an exceptional user experience.
+## Which level of seniority does your project need?
 
-## **The tools our freelance UX designers use**
+A mid-level UX designer is often enough to produce wireframes and run tests on a well-defined scope. A senior profile becomes necessary when the problem is still fuzzy, several teams are involved or leadership needs convincing. They know how to frame, prioritise and run workshops with demanding stakeholders.
 
-UX designers rely on a variety of tools to support their work. Here are some of the most common:
+On budget, our [guide to freelance day rates](/en/blog/freelance-day-rates) gives an indicative range of €450 to €650 a day for UX/UI designers, with peaks around €800 for design-system specialists. Combined research and UI skills, and experience in demanding sectors such as fintech or healthcare, push rates up.
 
-1.  User interface design software, such as Sketch, Adobe XD and Figma, to create wireframes and interactive prototypes.
-2.  User research tools, such as online surveys, interviews and user tests, to collect information about users' needs.
-3.  Data analysis tools, such as Google Analytics, to analyse user behaviour and extract actionable insights.
-4.  Collaboration tools, such as Trello and Slack, to make communication and collaboration easier within the development team.
-5.  User testing tools, such as UserTesting, to gather feedback and insights from real users.
+## How the engagement works with digitags
 
-These tools help UX designers create, test and improve their designs to deliver an exceptional user experience.
+Our role is to save you time without compromising on the quality of the profile.
 
-## **Current trends in website design**
+### Scoping your need
 
-UX design keeps evolving, and staying current with the latest trends and innovations is part of the freelance UX designer's job. Here are some of today's UX design trends:
+We discuss the context, target users, expected deliverables, timeline and budget with you. This brief drives everything that follows.
 
-1.  Mobile-first design : With the explosion of smartphone usage, mobile-first design has become essential to deliver an optimal user experience on mobile devices.
-2.  Micro-interactions : Micro-interactions are small animations or reactions triggered when users interact with an interface. They add interactivity and life to the user experience.
-3.  Minimalist design : Minimalist design focuses on simplicity and clarity, removing anything superfluous. It lets users concentrate on what matters and makes interfaces easier to navigate and use.
-4.  Artificial intelligence and chatbots : AI and chatbots make it possible to deliver personalised user experiences and improve the efficiency of interactions between users and interfaces.
+### Peer-based selection
 
-## Working with a freelance UX designer via digitags.work
+We search our closed network for UX designers who are vetted and recommended by other freelancers who have worked with them. We then confirm their actual availability and interest in your project.
 
-If you're facing any of the following challenges, bringing in a freelance UX designer is the answer:
+### Profile shortlist
 
--   **Flexibility**: they can step in for a few weeks or a few months, depending on the needs of your design and user experience projects.
--   **Immediately operational**: a freelance UX designer quickly joins your product or design teams to craft intuitive, smooth interfaces that balance user needs and business goals.
--   **Advisory**: thanks to a wide range of experiences across clients and industries, they bring innovative approaches to optimise the user experience of your digital products or services.
--   **Training**: they can train your in-house teams, or mentor a junior UX designer to grow their skills in user research, prototyping and usability testing.
+You receive a short selection of profiles, with case studies close to your challenge. You meet them and make your choice. If none of them fits, we restart the search.
 
-digitags.work helps you take on these challenges by connecting you with experienced freelance UX designers.
+### Kick-off and follow-up
 
-## The freelance UX designer made for you!
+We contract the engagement directly with you, organise the kick-off (access, rituals, contacts) and stay involved until the end of the engagement to keep an eye on deadlines and quality.
 
-![The freelance UX designer made for you!](/uploads/metiers/ux-designer-freelance-0.webp)
+## Frequently asked questions about freelance UX designers
 
-At digitags, we support your UX design needs through our hub of 1,600+ freelance experts. We discuss your project to understand your expectations, then connect you with the UX designer who fits your needs.
+### How long does a UX design engagement last?
 
-We keep an eye on the project throughout its delivery and contract it directly with you, making sure it stays on track and on time. Looking for a freelance UX designer for your [**website build or redesign**](/en/projects/website-redesign)? [**Let's talk**](/en/contact)!
+It depends on the scope. A [UX audit](/en/projects/ux-audit) or a round of testing can fit into a few weeks. A journey redesign or ongoing support for a product team usually spans several months. Scoping sets a realistic duration from the start.
+
+### Can a freelance UX designer also design the interface?
+
+Yes, many profiles are UX/UI. Say so in your brief: we'll introduce designers who master both, or a UX and UI pair if the size of the project calls for it.
+
+### Can the engagement be fully remote?
+
+Yes. Most engagements are remote or hybrid, with on-site workshops when they help. Interviews and user tests also work very well over video.
+
+### What deliverables should you expect at the end?
+
+Depending on the scope: research synthesis, personas or journey maps, site structure, wireframes, a tested prototype, prioritised recommendations and documentation for developers. Write them down clearly when scoping.
+
+### Can you put together a full design team?
+
+Yes. We can bring together a UX designer, a UI designer, a [UX writer](/en/roles/freelance-ux-writer) or a product designer around your project, or point you to an established [freelance studio](/en/studios-and-collectives).
+
+## Hire your freelance UX designer with digitags.work
+
+![Freelance UX designer presenting user journey wireframes to a team](/uploads/metiers/ux-designer-freelance-0.webp)
+
+Working with a freelance UX designer gives you:
+
+- **Flexibility**: an engagement of a few weeks or several months, aligned with your roadmap.
+- **Up to speed fast**: an experienced profile who joins your product or design teams from the first days.
+- **An outside view**: experience gained across many clients and sectors to challenge your assumptions.
+- **Knowledge transfer**: research, prototyping and testing methods your teams keep after the engagement.
+
+Tell us about your project: we'll introduce vetted, available freelance UX designers suited to your context. [**Let's talk**](/en/contact).

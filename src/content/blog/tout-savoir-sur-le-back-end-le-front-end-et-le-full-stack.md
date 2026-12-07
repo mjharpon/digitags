@@ -18,8 +18,6 @@ Les **[développeurs back-end](/metiers/developpeur-back-end-freelance)** utilis
 
 ‍
 
-> **À lire aussi :** [Code durable : mesurer l’empreinte du code](/blog/code-durable)
-
 ## **Langages de programmation et frameworks back-end**
 
 Il existe de nombreux langages de programmation et frameworks utilisés pour développer le back-end. Voici quelques-uns d'entre eux :
@@ -91,7 +89,7 @@ Il doit avoir une bonne compréhension des langages de programmation, des bases 
 
 Maintenant que vous en savez plus sur le back-end, le front-end et le full-stack, vous comprenez mieux ce qui se cache derrière les sites et applications que vous utilisez. Choisir entre le back-end, le front-end ou le full-stack dépendra de vos besoins, de la technicité requise et de vos objectifs.
 
-Si votre projet dispose déjà d’une équipe structurée, un full-stack peut venir faire le lien entre tous les développeurs et prendre le lead sur la gestion de projet. Si vous avez un budget réduit, et que vous préférez ne recruter qu’un seul développeur freelance, alors il sera également une bonne option. si vous voulez structurer une équipe, commencer avec un back-end et un front-end peut être un bon début !
+Si votre projet dispose déjà d’une équipe structurée, un full-stack peut venir faire le lien entre tous les développeurs et prendre le lead sur la gestion de projet. Si vous avez un budget réduit, et que vous préférez ne faire appel qu’à un seul développeur freelance, alors il sera également une bonne option. si vous voulez structurer une équipe, commencer avec un back-end et un front-end peut être un bon début !
 
 Vous avez besoin d’aide pour préciser votre projet et vos besoins et trouver le freelance adapté ? [**Discutons-en**](/contact) ! Chez digitags.work, nous disposons d’un hub de 1500 freelances experts du digital prêts à vous accompagner.
 

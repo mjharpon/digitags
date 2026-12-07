@@ -1,48 +1,96 @@
 ---
-title: "How to choose the best web design agency?"
-description: "Choosing the best web design agency: a well-designed site boosts your online presence, generates leads and builds your brand's credibility."
+title: "Web agency, studio or freelancers: how to choose for your website?"
+description: "How to choose a web design agency? Agency, freelance studio or freelancers: the criteria, the questions to ask and the pitfalls to avoid."
 date: 2024-10-07
+updated: 2026-12-07
 image: "/uploads/blog/comment-choisir-la-meilleure-agence-de-creation-de-sites-web-cover.webp"
 tags: [design, tech-et-data]
+faq:
+  - q: "Agency or freelancer: who should build your website?"
+    a: "It depends on the size of the project and your ability to manage it. A freelancer suits a clear scope, if someone in-house can coordinate. For a site that involves design, development, content and SEO at the same time, an agency or a freelance studio brings a complete team with a single point of contact."
+  - q: "What is a freelance studio?"
+    a: "It's a team of independents (designers, developers, project managers) who are used to delivering together, with their own methods and tools. You get an established team, as with an agency, with the flexibility and specialist expertise of freelancers. [Discover our studios and collectives](/en/studios-and-collectives)."
+  - q: "What questions should you ask a web agency before signing?"
+    a: "Ask who will actually work on your project, for comparable projects and clients you can contact, how they work and how often you'll meet, what the quote includes (content, SEO, testing, training, maintenance), what happens if the budget is exceeded, and who will own the code, the mock-ups and the access credentials."
+  - q: "Who owns the website and its code once delivered?"
+    a: "You do, but only if the contract says so. Insist on a clause assigning the rights to the mock-ups, code and content produced, and on the handover of all access (hosting, domain name, CMS, code repository). Our guide to the [freelance contract](/en/blog/freelance-contract) covers these clauses."
 ---
 
-Do you want to create a website for your business, or redesign an existing one? You have several options: build it yourself if you have the skills, work with a freelancer, or call on a development agency. You want to be sure you find an agency that understands your needs and your brand, and that can create a website that will attract visitors and encourage them to take action.
+Launching a new website or redesigning an existing one? Before comparing quotes, you need to choose the right kind of partner: a web agency, a freelance studio, or one or more freelancers. Each option has its strengths. The right one depends on your project, your budget and the time you can devote to managing it.
 
-In this article, I share some valuable advice to help you choose the best web design agency. You'll learn how to assess their technical skills, their experience in your sector, their portfolio and their client references.
+This guide helps you scope your need, compare the options and assess a provider against concrete criteria, so you avoid unpleasant surprises.
 
-## **Why create a website for your business?**
+## Start by scoping your need
 
-If you've landed on this article, you're probably already convinced: having a website is essential today. A well-designed website can help you stand out from the competition, attract new customers and strengthen your online presence. Here are some of the main benefits of having a website for your business:
+A good provider will help you refine your project, but a few clear answers will save time and make proposals easier to compare:
 
-1.  Online presence: A website gives your business an online presence 24 hours a day, 7 days a week. This means your potential customers can find you and learn more about your products and services at any time.
-2.  Lead generation: A website can be a powerful tool for generating leads and sales. By using contact forms, CTAs or e-commerce features, you can encourage visitors to your site to take action, request a quote or make a purchase.
-3.  Credibility: Having a professional website can give your business more credibility. Your customers expect you to have an online presence, and a well-designed website is a sign of professionalism and reliability.
+- **The main objective**: sell online, generate enquiries, showcase your services, bring users to a product?
+- **The features**: contact form, booking, blog, customer area, shop, connections to your tools (CRM, ERP)?
+- **Your audiences**: who are your visitors and what are they looking for?
+- **The [visual identity](/en/projects/visual-identity)**: do you have brand guidelines, or do they need to be created?
+- **The technology**: do you have a preference for a CMS, a language or no-code? Who will update the site day to day?
+- **After launch**: do you need maintenance, hosting, SEO?
 
-> **Read also:** [The complete guide to building an e-commerce site](/en/blog/complete-guide-to-building-an-e-commerce-site)
+For a complex project, write a functional specification. And to benchmark your budget, read our article on [how much a website costs](/en/blog/how-much-does-a-website-cost).
 
-## **The different types of web design agencies**
+> **Read also:** [How to find the best freelancer for your project](/en/blog/how-to-find-the-best-freelancer-for-your-project)
 
-When you're looking for an agency to build your website, it's important to understand the different types of agencies available. Here are some of the most common:
+## Agency, freelance studio or freelancers: three options
 
-1.  Freelance collectives: These groups of independent designers and developers work like a studio, project by project. They can offer web design services at a more affordable cost, and can take on complex projects.
-2.  Traditional web design agencies: These agencies offer a full range of services, from initial design through to implementation and ongoing maintenance. They often have a multidisciplinary team of designers, developers, marketing specialists and content professionals.
-3.  Offshore web design agencies: These agencies are based in other countries and offer web design services at a cost that is often significantly lower. They can be an attractive option for businesses looking for budget-friendly solutions, but it's important to take linguistic and cultural differences into account.
+| | Web agency | Freelance studio | Freelancers |
+|---|---|---|---|
+| Team | Agency staff, often multidisciplinary | Independents used to delivering together | One or more experts chosen for the need |
+| Point of contact | An agency project manager | A single contact for the studio | You, or a freelance project manager |
+| Strengths | Full offer, from design to maintenance | Established team, specialist expertise, flexibility | Targeted expertise, fits into your teams |
+| Watch out for | Heavier structure, contacts who may change | Check that every skill you need is covered | Coordination needed if several freelancers |
 
-At [**digitags**](/en), we are a digital hub, and we staff your web design projects with our expert [**freelancers**](/en/tech-and-data) or [**collectives**](/en/studios-and-collectives). We analyse your project and find the perfect expert or experts to meet your needs. We handle project follow-up and take care of all the contracts. digitags is your trusted partner, at the intersection of freelance platforms and digital agencies.
+**The traditional web agency** covers the whole project: strategy, design, development, content, sometimes marketing. It's comfortable if you want to hand everything to a single provider.
 
-## **How do you define your website needs?**
+**The freelance studio or collective** brings together independents who work together from one engagement to the next, with their own methods and tools. You get an established team and a single point of contact, with the expertise and responsiveness of freelancers. We cover this model in our article on [the benefits of a freelance collective](/en/blog/benefits-of-a-freelance-collective).
 
-Before choosing your agency, it's essential to clearly define your website objectives and needs. Here are a few questions to consider:
+**Freelancers** are the right option for a well-defined scope (a [web developer](/en/roles/freelance-web-developer) for a new feature, a [UX designer](/en/roles/freelance-ux-designer) to rethink a user journey) or to strengthen an in-house team. If you bring in several, plan for coordination, in-house or with a [freelance project manager](/en/roles/freelance-project-manager).
 
-1.  What is the main goal of your website? Do you want to sell products online, promote your services or simply provide information to your visitors?
-2.  What specific features do you want to include on your website? For example, do you need an online booking system, a contact form, a blog or an online shop?
-3.  Who is your target audience? What are your target audience's needs and preferences when it comes to web design? Discover [**the 6 web design trends in our latest article.**](/en/blog/6-web-design-trends-2024)
-4.  Have you already defined a [brand identity](/en/projects/visual-identity): the use of specific colours, typefaces or layouts?
-5.  Do you have any preferences regarding the language or CMS used to build your site? Do you prefer no-code?
-6.  Do you need to hand over the website's maintenance for the long term?
+**Offshore providers** often quote lower rates. Factor language, time difference, cultural distance and the applicable legal framework into your comparison.
 
-In an ideal world, and to frame your project properly — especially if it's complex — you'll write a complete and precise functional specification upfront.
+## The criteria for assessing a provider
 
-By answering these questions, you'll be better able to communicate your needs and expectations to the web design agency, which will make the selection process easier and ensure the agency you choose is able to meet your specific needs.
+### Technical skills
 
-Have a website project? [**Let's talk**](/en/contact) and see how digitags can support you!
+The provider should master the technologies suited to your project (CMS, frameworks, no-code) and be able to explain why they recommend them. Also check the fundamentals: security (SSL certificate, updates, data protection), performance, accessibility and SEO basics. To find your way around the vocabulary, read [our article on back-end, front-end and full-stack](/en/blog/back-end-front-end-and-full-stack-explained).
+
+### Portfolio and references
+
+Go through the portfolio: variety of projects, design quality, sites still live and working. A provider who has already delivered a project comparable to yours, in size or complexity, will understand your expectations faster. Ask to speak to former clients: it's the best way to find out how they handle deadlines, setbacks and the relationship.
+
+### Method and communication
+
+Ask how the project will be run: stages, interim deliverables, meeting frequency, tracking tools, mock-up sign-off. A good partner keeps you continuously informed about progress, difficulties and their impact on the schedule. Agree on channels and the rhythm of exchanges from the start.
+
+### Budget, timelines and what's included
+
+A serious quote details the stages, the deliverables and what is not included. Clarify the payment terms, how extra requests are handled and the commitments on timelines. Unexpected issues always come up: what matters is that they are flagged and justified.
+
+## Questions to ask before signing
+
+- Who will actually work on my project, and who will be my contact?
+- Can you show me comparable projects and put me in touch with those clients?
+- What exactly does the quote include: content, SEO, testing, training, maintenance?
+- How do you handle change requests during the project?
+- Who will own the code, mock-ups and content? Will you hand over all access (hosting, domain name, CMS)?
+- What happens after go-live?
+
+## Warning signs
+
+- A very low quote with no breakdown of stages or deliverables.
+- No questions about your objectives, audiences or content.
+- A portfolio with no recent projects or live sites.
+- Vagueness about ownership of the code and access.
+- Unrealistic deadlines for the scope requested.
+
+If you're planning a redesign, our guide to the [key steps of a website redesign](/en/blog/key-steps-of-a-website-redesign) will also help you structure the project.
+
+## How digitags supports your website project
+
+digitags sits between the freelance platform and the agency. We analyse your project, then propose the right format: one or more freelancers from our network in [design](/en/design) and [tech](/en/tech-and-data), or one of our [studios and collectives](/en/studios-and-collectives) for a showcase site, an e-commerce site or a web platform. We handle the contracts and follow the project with you through to delivery.
+
+Planning a [website redesign](/en/projects/website-redesign) or a new site? [Let's talk](/en/contact).

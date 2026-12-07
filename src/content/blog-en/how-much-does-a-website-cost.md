@@ -20,7 +20,7 @@ Good website design starts with understanding the business's objectives and user
 
 Then, building a website also extends to the development phase, where the mock-ups and prototypes come to life. There are two options from there: either code, using programming languages such as HTML, CSS and JavaScript to build the site's features, or no-code or low-code. In short, designing a website is an art that combines creativity and technique.
 
-> **Read also:** [Webflow, the designer's CMS in 2020?](/en/blog/webflow-the-designers-cms)
+> **Read also:** [Scrum vs V-model: which method should you adopt?](/en/blog/scrum-vs-v-model)
 
 ## **The costs involved in designing a website**
 
