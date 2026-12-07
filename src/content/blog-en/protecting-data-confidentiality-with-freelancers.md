@@ -112,6 +112,6 @@ To check the rest of their skills, see our [method for evaluating a tech freelan
 
 ## A secure framework from day one with digitags
 
-At digitags, we help executives and tech teams structure their freelance engagements, from contracting to day-to-day good practice. Freelancers in our network are interviewed before joining the hub, which lets us put forward profiles used to demanding environments.
+At digitags, we help executives and tech teams structure their freelance engagements, from contracting to day-to-day good practice. For each need, we qualify freelancers from the network against your context, which lets us put forward profiles used to demanding environments.
 
 Looking for a freelance [DevOps engineer](/en/roles/freelance-devops-engineer), [tech lead](/en/roles/freelance-tech-lead) or [data engineer](/en/roles/freelance-data-engineer)? Explore our [Tech & Data](/en/tech-and-data) expertise or [tell us about your project](/en/contact).

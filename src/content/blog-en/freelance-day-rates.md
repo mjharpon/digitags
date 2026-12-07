@@ -63,7 +63,7 @@ Buyer's tip: on digitags.work, send your user flow or wireframe with the brief, 
 digitags.work is the partner that verifies skills and soft skills before validating a profile. In practice:
 
 1.  We meet to understand your needs.
-2.  We send you pre-qualified profiles within 48 hours.
+2.  We send you qualified profiles within 3 to 7 days.
 3.  You meet the talent, exchange, and make your decision.
 4.  We take care of everything else!
 

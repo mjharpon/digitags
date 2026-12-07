@@ -11,7 +11,7 @@ faq:
   - q: "What if none of the profiles suits me?"
     a: "We search again based on your feedback: what did not work with the first profiles (level of expertise, way of working, availability…) helps us refine the criteria. This new search is included, at no extra cost."
   - q: "How do you check the quality of the freelancers in your network?"
-    a: "Every freelancer joining the network goes through an in-depth interview with our team, which assesses their technical and interpersonal skills. We check references with former clients and review their previous projects. After each engagement, we also collect client feedback."
+    a: "For each need, we qualify freelancers from the network: technical and interpersonal skills against the engagement, experience and previous projects, availability. Only those who truly match your need are put forward. After each engagement, we also collect client feedback."
   - q: "How much does matching with digitags cost?"
     a: "The first conversation and the search for profiles are free and with no commitment. We are usually paid through a commission on the freelancer's rate, sometimes a fixed fee. You pay nothing until the engagement has started."
 ---

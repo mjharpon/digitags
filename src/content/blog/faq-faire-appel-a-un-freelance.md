@@ -51,7 +51,7 @@ tags: [collaboration, freelancer]
 digitags.work ne se contente pas d’être une plateforme : nous agissons comme un _Talent Partner_. Un Talent Manager humain sélectionne les talents freelances et valide chaque shortlist. Vous gagnez :
 
 -   **Pas de profils hors sujet** : uniquement des **experts freelances** pertinents.
--   **48 h de délai moyen** entre le brief et la proposition de talents.
+-   **3 à 7 jours** en moyenne entre le brief et la proposition de talents.
 -   **Suivi projet** : de A à Z.
 
 👉 Besoin d’un [Growth Marketer](/metiers/growth-marketer-freelance) ou d’un [Product Designer](/metiers/product-designer-freelance) par exemple ? [**Parlez-en à notre équipe**](/contact).
@@ -72,4 +72,4 @@ Définissez des **OKR** dès le kick-off, suivez un tableau de bord partagé (cl
 
 ## Conclusion
 
-**Faire appel à des freelances** est l’une des armes secrètes des dirigeants agiles : rapidité, expertise et flexibilité réunies. En maîtrisant les aspects juridiques, le pilotage quotidien et les KPI, vous démultipliez la valeur créée. Et avec digitags.work, vous trouvez en 48 h les talents indépendants qui dopent vos projets. **Prêt à accélérer ?** [**Contactez-nous**](/contact) **et transformez vos ambitions en résultats.**
+**Faire appel à des freelances** est l’une des armes secrètes des dirigeants agiles : rapidité, expertise et flexibilité réunies. En maîtrisant les aspects juridiques, le pilotage quotidien et les KPI, vous démultipliez la valeur créée. Et avec digitags.work, vous trouvez en quelques jours les talents indépendants qui dopent vos projets. **Prêt à accélérer ?** [**Contactez-nous**](/contact) **et transformez vos ambitions en résultats.**

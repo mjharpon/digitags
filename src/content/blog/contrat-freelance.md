@@ -126,6 +126,6 @@ Alignez ces pièces en parallèle du choix du freelance : l'[onboarding](/blog/o
 
 ## Comment digitags vous aide à démarrer sur de bonnes bases
 
-Chez digitags, le cadre fait partie de la mission. Vous exposez votre besoin, nous identifions les bons experts dans notre réseau et vous proposons au moins deux profils, généralement sous 48 h. Une fois votre choix fait, nous vous accompagnons sur la contractualisation (périmètre, propriété intellectuelle, confidentialité, résiliation) et centralisons la facturation et le suivi.
+Chez digitags, le cadre fait partie de la mission. Vous exposez votre besoin, nous identifions les bons experts dans notre réseau et vous proposons au moins deux profils, généralement en 3 à 7 jours. Une fois votre choix fait, nous vous accompagnons sur la contractualisation (périmètre, propriété intellectuelle, confidentialité, résiliation) et centralisons la facturation et le suivi.
 
 Vous cherchez un [chef de projet](/metiers/chef-de-projet-freelance), un [UX designer](/metiers/ux-designer-freelance) ou un [consultant SEO](/metiers/freelance-seo) freelance ? [Parlons de votre projet](/contact).

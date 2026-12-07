@@ -112,6 +112,6 @@ Pour vérifier le reste de ses compétences, voyez notre [méthode pour évaluer
 
 ## Un cadre sécurisé dès le premier jour avec digitags
 
-Chez digitags, nous accompagnons les dirigeants et les équipes tech dans la structuration de leurs missions freelances, de la contractualisation aux bonnes pratiques opérationnelles. Les freelances de notre réseau sont rencontrés en entretien avant d'intégrer le hub, ce qui nous permet de vous proposer des profils habitués aux environnements exigeants.
+Chez digitags, nous accompagnons les dirigeants et les équipes tech dans la structuration de leurs missions freelances, de la contractualisation aux bonnes pratiques opérationnelles. Pour chaque besoin, nous qualifions les freelances du réseau au regard de votre contexte, ce qui nous permet de vous proposer des profils habitués aux environnements exigeants.
 
 Vous cherchez un [DevOps](/metiers/devops-freelance), un [tech lead](/metiers/tech-lead-freelance) ou un [data engineer](/metiers/data-engineer-freelance) freelance ? Découvrez nos expertises [Tech & Data](/tech-data) ou [parlez-nous de votre projet](/contact).

@@ -126,6 +126,6 @@ Prepare these documents while you choose the freelancer: [onboarding](/en/blog/f
 
 ## How digitags helps you start on the right footing
 
-At digitags, the framework is part of the engagement. You describe your need, we identify the right experts in our network and put forward at least two profiles, usually within 48 hours. Once you've made your choice, we support you through the contract (scope, intellectual property, confidentiality, termination) and centralise invoicing and follow-up.
+At digitags, the framework is part of the engagement. You describe your need, we identify the right experts in our network and put forward at least two profiles, usually within 3 to 7 days. Once you've made your choice, we support you through the contract (scope, intellectual property, confidentiality, termination) and centralise invoicing and follow-up.
 
 Looking for a freelance [project manager](/en/roles/freelance-project-manager), [UX designer](/en/roles/freelance-ux-designer) or [SEO consultant](/en/roles/freelance-seo-consultant)? [Let's talk about your project](/en/contact).

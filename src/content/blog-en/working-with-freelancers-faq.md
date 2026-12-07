@@ -51,7 +51,7 @@ tags: [collaboration, freelancer]
 digitags.work isn't content with being just a platform: we act as a _Talent Partner_. A human Talent Manager selects the freelance talent and validates every shortlist. What you gain:
 
 -   **No off-target profiles**: only relevant **freelance experts**.
--   **48 hours on average** between the brief and the talent proposals.
+-   **3 to 7 days on average** between the brief and the talent proposals.
 -   **Project follow-up**: from A to Z.
 
 👉 Need a [Growth Marketer](/en/roles/freelance-growth-marketer) or a [Product Designer](/en/roles/freelance-product-designer), for example? [**Talk to our team**](/en/contact).
@@ -72,4 +72,4 @@ Set **OKRs** from the kick-off and follow a shared dashboard (clicks, leads, CAC
 
 ## Conclusion
 
-**Working with freelancers** is one of the secret weapons of agile leaders: speed, expertise and flexibility combined. By mastering the legal aspects, day-to-day management and KPIs, you multiply the value created. And thanks to digitags.work, you find the independent talent that boosts your projects within 48 hours. **Ready to speed up?** [**Contact us**](/en/contact) **and turn your ambitions into results.**
+**Working with freelancers** is one of the secret weapons of agile leaders: speed, expertise and flexibility combined. By mastering the legal aspects, day-to-day management and KPIs, you multiply the value created. And thanks to digitags.work, you find the independent talent that boosts your projects within days. **Ready to speed up?** [**Contact us**](/en/contact) **and turn your ambitions into results.**

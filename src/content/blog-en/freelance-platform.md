@@ -11,7 +11,7 @@ faq:
   - q: "Which platform should you use to find a freelancer abroad?"
     a: "Upwork and Freelancer bring together talent from all over the world and work well if you're comfortable working in English, across time zones and sorting through a large number of proposals. For an engagement in France or Europe, a marketplace like Malt or a curated network is often easier to manage."
   - q: "How long does it take to find a freelancer?"
-    a: "On a marketplace, it depends mostly on the time you spend sorting profiles and running interviews. At digitags, we put forward at least two qualified profiles, usually within 48 hours of discussing your need. [See our matching process](/en/blog/our-freelance-matching-process)."
+    a: "On a marketplace, it depends mostly on the time you spend sorting profiles and running interviews. At digitags, we put forward at least two qualified profiles, usually within 3 to 7 days of discussing your need, depending on how rare the profile is. [See our matching process](/en/blog/our-freelance-matching-process)."
   - q: "Is digitags suitable for small companies?"
     a: "Yes. Start-up, SME or large group: the format adapts to your need, from one freelancer for a targeted engagement to a full team or a studio. For a one-off micro-task on a small budget, however, a fixed-price services marketplace is often a better fit."
 ---
@@ -90,11 +90,11 @@ Fiverr works like a catalogue: each freelancer offers services described in adva
 
 ## digitags.work: a curated network, not a platform
 
-digitags works the opposite way to a marketplace: you don't search, we search for you. Every freelancer in the network was interviewed before joining. We know their strengths and the engagements that suit them.
+digitags works the opposite way to a marketplace: you don't search, we search for you. For each need, we qualify freelancers from the network (skills, experience, availability) so we only put forward those who truly match your engagement.
 
 **Strengths**
 
-- **Human matching**: a conversation to qualify your need, then a shortlist of at least two profiles, usually within 48 hours.
+- **Human matching**: a conversation to qualify your need, then a shortlist of at least two profiles, usually within 3 to 7 days.
 - **The right format**: one expert freelancer, a tailor-made team or an [established studio](/en/studios-and-collectives).
 - **End-to-end support**: contracting, invoicing and follow-up of the engagement with a dedicated contact.
 
@@ -110,7 +110,7 @@ digitags works the opposite way to a marketplace: you don't search, we search fo
 |---|---|---|---|---|
 | Model | Curated network | Marketplace | International marketplace | Services catalogue |
 | Who selects? | The digitags team, then you | You | You | You |
-| Freelancer vetting | Interview before joining the network | Profiles, portfolios and reviews | Profiles and reviews | Reviews per service |
+| Freelancer vetting | Qualified against your need | Profiles, portfolios and reviews | Profiles and reviews | Reviews per service |
 | Support | Dedicated contact, from brief to follow-up | Self-service | Self-service | Self-service |
 | Best for | High-stakes engagements, teams, sensitive projects | Varied engagements in France and Europe | Rare skills, remote work | Short, well-defined tasks |
 

@@ -11,7 +11,7 @@ faq:
   - q: "Quels sont les risques juridiques quand on travaille avec des freelances ?"
     a: "Le principal est la requalification en contrat de travail, quand le freelance travaille dans des conditions proches du salariat : horaires imposés, lien hiérarchique, exclusivité de fait. Pour l'éviter, formalisez la relation par un [contrat de prestation](/blog/contrat-freelance) détaillé, respectez l'autonomie du freelance et pilotez la mission sur les livrables plutôt que sur le temps passé."
   - q: "Un freelance coûte-t-il moins cher qu'un salarié à compétences égales ?"
-    a: "Cela dépend de la durée. Le tarif journalier d'un freelance est plus élevé que le salaire journalier d'un salarié, mais il n'y a ni charges patronales (environ 45 % du salaire brut), ni congés payés, ni formation, ni coûts de bureau et de matériel. Sur une mission courte ou moyenne, le freelance est généralement plus économique ; sur une très longue durée, l'équation s'inverse progressivement."
+    a: "Cela dépend de la durée. Le tarif journalier d'un freelance est plus élevé que le salaire journalier d'un salarié, mais il n'y a ni charges patronales (de 25 à 45 % environ du salaire brut selon le niveau de rémunération), ni congés payés, ni formation, ni coûts de bureau et de matériel. Sur une mission courte ou moyenne, le freelance est généralement plus économique ; sur une très longue durée, l'équation s'inverse progressivement."
   - q: "Comment attirer et fidéliser les meilleurs freelances ?"
     a: "Proposez des missions avec de vrais enjeux, des briefs clairs, des décisions rapides et des paiements ponctuels. Intégrez les freelances aux rituels d'équipe et valorisez leur contribution. Les bons freelances se recommandent entre eux : votre réputation de client compte. Voir aussi [nos conseils pour attirer et fidéliser les talents freelances](/blog/comment-attirer-les-meilleurs-talents-freelances-et-les-fideliser)."
 ---
@@ -22,19 +22,17 @@ Voici les chiffres clés du freelancing en 2026, les métiers les plus concerné
 
 ## Les chiffres clés du freelancing en 2026
 
-| Indicateur | Chiffre |
-|---|---|
-| Freelances en France | plus de 1,5 million |
-| Progression en France sur quinze ans | +92 % |
-| Part des actifs exerçant une activité freelance aux États-Unis (McKinsey) | 36 % |
-| Projection aux États-Unis pour 2028 | 50 % |
-| Indépendants au Royaume-Uni | 4,8 millions |
-| Croissance annuelle du segment en Allemagne | 12 % |
-| Développeurs de moins de 35 ans qui envisagent de passer freelance dans les deux ans (baromètre Malt) | 68 % |
+| Indicateur | Chiffre | Source |
+|---|---|---|
+| Personnes exerçant une activité non salariée en France (fin 2022) | 4,0 millions | [Insee, mai 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Hausse des non-salariés hors agriculture entre fin 2008 et fin 2022 | +72 % | [Insee, mai 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Micro-entrepreneurs économiquement actifs en France (fin 2022) | 1,8 million | [Insee, mai 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Actifs américains se déclarant travailleurs indépendants (2022) | 36 % | [McKinsey, American Opportunity Survey](https://www.mckinsey.com/featured-insights/future-of-work/freelance-side-hustles-and-gigs-many-more-americans-have-become-independent-workers) |
+| Freelances au Royaume-Uni (2025) | environ 2 millions | [IPSE, mai 2025](https://www.ipse.co.uk/articles/how-many-freelancers-are-in-the-uk) |
 
-En France, le nombre de freelances dépasse 1,5 million, en hausse de 92 % en quinze ans. Ce n'est plus un phénomène marginal mais une évolution de fond du marché du travail.
+En France, selon l'Insee, 4 millions de personnes exercent une activité non salariée, à titre principal ou en complément d'un emploi salarié. Hors agriculture, leur nombre a augmenté de 72 % entre fin 2008 et fin 2022, porté par la micro-entreprise. Ce n'est plus un phénomène marginal mais une évolution de fond du marché du travail.
 
-Aux États-Unis, selon McKinsey, 36 % des actifs exercent une activité freelance, à temps plein ou en complément d'un emploi salarié, et les projections évoquent la moitié des actifs d'ici 2028. En Europe, le mouvement s'accélère aussi : 4,8 millions d'indépendants au Royaume-Uni, une croissance de 12 % par an en Allemagne, et une progression à deux chiffres dans des pays traditionnellement attachés au salariat comme la Belgique ou les Pays-Bas.
+Aux États-Unis, l'enquête American Opportunity Survey de McKinsey (2022) montre que 36 % des actifs se déclarent travailleurs indépendants, en activité principale ou en complément, contre environ 27 % en 2016. Au Royaume-Uni, l'association professionnelle IPSE estime à environ 2 millions le nombre de freelances, soit près de la moitié des 4,2 millions d'indépendants sans salarié.
 
 Pour les entreprises, la conséquence est simple : le vivier d'experts freelances est plus large, plus qualifié et plus accessible que jamais. Encore faut-il savoir le mobiliser.
 
@@ -44,7 +42,7 @@ Pour les entreprises, la conséquence est simple : le vivier d'experts freelance
 
 ### Tech et data
 
-Les métiers du numérique sont en tête : [développeurs web](/metiers/developeur-web-freelance) et [mobile](/metiers/developpeur-mobile-freelance), [data scientists](/metiers/data-scientist-freelance), [DevOps](/metiers/devops-freelance), experts en cybersécurité. Selon le baromètre Malt, 68 % des développeurs de moins de 35 ans envisagent sérieusement de passer indépendants dans les deux ans.
+Les métiers du numérique sont en tête : [développeurs web](/metiers/developeur-web-freelance) et [mobile](/metiers/developpeur-mobile-freelance), [data scientists](/metiers/data-scientist-freelance), [DevOps](/metiers/devops-freelance), experts en cybersécurité.
 
 Pour un CTO, cela change la façon de constituer les équipes : on ne peut plus compter uniquement sur des postes salariés. Les meilleurs profils circulent en mode projet, et les organisations qui l'ont compris prennent de l'avance.
 

@@ -11,7 +11,7 @@ faq:
   - q: "Quelle plateforme choisir pour trouver un freelance à l'international ?"
     a: "Upwork et Freelancer réunissent des talents du monde entier et conviennent si vous êtes à l'aise avec le travail en anglais, les fuseaux horaires et le tri d'un grand nombre de propositions. Pour une mission en France ou en Europe, une place de marché comme Malt ou un réseau accompagné sera souvent plus simple à piloter."
   - q: "Combien de temps faut-il pour trouver un freelance ?"
-    a: "Sur une place de marché, cela dépend surtout du temps que vous consacrez au tri des profils et aux entretiens. Chez digitags, nous vous proposons au moins deux profils qualifiés, généralement sous 48 h après l'échange sur votre besoin. [Voir notre processus de matching](/blog/notre-processus-de-matching-freelance-entreprise)."
+    a: "Sur une place de marché, cela dépend surtout du temps que vous consacrez au tri des profils et aux entretiens. Chez digitags, nous vous proposons au moins deux profils qualifiés, généralement en 3 à 7 jours après l'échange sur votre besoin, selon la rareté du profil. [Voir notre processus de matching](/blog/notre-processus-de-matching-freelance-entreprise)."
   - q: "digitags convient-il aux petites entreprises ?"
     a: "Oui. Start-up, PME ou grand groupe : le format s'adapte à votre besoin, d'un freelance pour une mission ciblée à une équipe complète ou un studio. En revanche, pour une micro-tâche ponctuelle à petit budget, une place de marché de services à prix fixe sera souvent plus adaptée."
 ---
@@ -90,11 +90,11 @@ Fiverr fonctionne comme un catalogue : chaque freelance propose des prestations 
 
 ## digitags.work : un réseau accompagné, pas une plateforme
 
-digitags fonctionne à l'inverse d'une place de marché : vous ne cherchez pas, nous cherchons pour vous. Chaque freelance du réseau a été reçu en entretien avant d'y entrer. Nous connaissons ses forces et les missions qui lui conviennent.
+digitags fonctionne à l'inverse d'une place de marché : vous ne cherchez pas, nous cherchons pour vous. Pour chaque besoin, nous qualifions les freelances du réseau (compétences, expériences, disponibilité) afin de vous présenter ceux qui correspondent vraiment à votre mission.
 
 **Points forts**
 
-- **Un matching humain** : un échange pour qualifier votre besoin, puis une short-list d'au moins deux profils, généralement sous 48 h.
+- **Un matching humain** : un échange pour qualifier votre besoin, puis une short-list d'au moins deux profils, généralement en 3 à 7 jours.
 - **Le bon format** : un freelance expert, une équipe composée sur mesure ou un [studio constitué](/studios-et-collectifs).
 - **Un suivi de bout en bout** : contractualisation, facturation et suivi de la mission avec un interlocuteur dédié.
 
@@ -110,7 +110,7 @@ digitags fonctionne à l'inverse d'une place de marché : vous ne cherchez pas, 
 |---|---|---|---|---|
 | Modèle | Réseau accompagné | Place de marché | Place de marché internationale | Catalogue de services |
 | Qui sélectionne ? | L'équipe digitags, puis vous | Vous | Vous | Vous |
-| Sélection des freelances | Entretien avant l'entrée dans le réseau | Profils, portfolios et avis | Profils et avis | Avis par prestation |
+| Sélection des freelances | Qualification au regard de votre besoin | Profils, portfolios et avis | Profils et avis | Avis par prestation |
 | Accompagnement | Interlocuteur dédié, du brief au suivi | Self-service | Self-service | Self-service |
 | Idéal pour | Missions à fort enjeu, équipes, projets sensibles | Missions variées en France et en Europe | Compétences rares, travail à distance | Tâches courtes et bien définies |
 

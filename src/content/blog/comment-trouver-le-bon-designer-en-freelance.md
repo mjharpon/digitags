@@ -13,7 +13,7 @@ faq:
   - q: "Faut-il demander un test à un designer freelance ?"
     a: "Un court cas pratique ou une mise en situation aide à juger la méthode, au-delà du portfolio. Choisissez un cas fictif ou anonymisé, sans lien direct avec votre projet, pour que l'exercice ne ressemble pas à du travail gratuit."
   - q: "En combien de temps peut-on trouver un designer freelance ?"
-    a: "Avec un brief clair, digitags vous propose une sélection de designers du réseau sous 24 h. Le démarrage dépend ensuite de la disponibilité du profil retenu. [Envoyez votre brief](/contact) pour lancer la recherche."
+    a: "Avec un brief clair, digitags vous propose une sélection de designers du réseau en 3 à 7 jours. Le démarrage dépend ensuite de la disponibilité du profil retenu. [Envoyez votre brief](/contact) pour lancer la recherche."
 ---
 
 Faire appel à un designer freelance permet d'accéder vite à une expertise pointue, sans créer de poste. Encore faut-il choisir le bon profil : un graphiste ne fera pas le travail d'un UX designer, et un portfolio brillant ne dit pas tout de la méthode.
@@ -98,7 +98,7 @@ Chez digitags, vous n'avez pas à trier seul des dizaines de profils. Le fonctio
 
 1. Vous [envoyez votre brief](/contact) : besoin, objectifs, délais, budget.
 2. Votre brief est transmis à nos agents, qui sollicitent les designers du réseau.
-3. Votre [account manager](/metiers/account-manager-freelance) vous propose sous 24 h une sélection de profils adaptés à votre projet.
+3. Votre [account manager](/metiers/account-manager-freelance) vous propose en 3 à 7 jours une sélection de profils adaptés à votre projet.
 4. Vous échangez en visio avec les designers retenus, puis vous choisissez.
 5. Nous gérons la contractualisation et le suivi de la mission.
 

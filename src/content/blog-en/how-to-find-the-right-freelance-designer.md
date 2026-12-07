@@ -13,7 +13,7 @@ faq:
   - q: "Should you ask a freelance designer to do a test?"
     a: "A short exercise or a role-play scenario helps you judge their method beyond the portfolio. Use a fictional or anonymised case with no direct link to your project, so the exercise doesn't feel like free work."
   - q: "How quickly can you find a freelance designer?"
-    a: "With a clear brief, digitags puts forward a selection of designers from the network within 24 hours. The start date then depends on the chosen designer's availability. [Send your brief](/en/contact) to get the search started."
+    a: "With a clear brief, digitags puts forward a selection of designers from the network within 3 to 7 days. The start date then depends on the chosen designer's availability. [Send your brief](/en/contact) to get the search started."
 ---
 
 Bringing in a freelance designer gives you fast access to specialist expertise without creating a role. But you still need to pick the right profile: a graphic designer won't do a UX designer's job, and a brilliant portfolio doesn't tell you everything about someone's method.
@@ -98,7 +98,7 @@ At digitags, you don't have to sift through dozens of profiles on your own. Here
 
 1. You [send your brief](/en/contact): need, goals, deadlines, budget.
 2. Your brief goes to our agents, who reach out to designers in the network.
-3. Your [account manager](/en/roles/freelance-account-manager) puts forward a selection of profiles suited to your project within 24 hours.
+3. Your [account manager](/en/roles/freelance-account-manager) puts forward a selection of profiles suited to your project within 3 to 7 days.
 4. You talk to the shortlisted designers over video, then make your choice.
 5. We handle the contract and follow the engagement through.
 

@@ -11,7 +11,7 @@ faq:
   - q: "What are the legal risks of working with freelancers?"
     a: "The main one is reclassification as salaried work, when the freelancer works in conditions close to those of an employee: set hours, a reporting line, de facto exclusivity. To avoid it, formalise the relationship with a detailed [service agreement](/en/blog/freelance-contract), respect the freelancer's autonomy and manage the engagement on deliverables rather than time spent."
   - q: "Does a freelancer cost less than an employee with the same skills?"
-    a: "It depends on the duration. A freelancer's day rate is higher than an employee's daily salary, but there are no employer contributions (around 45% of gross salary in France), no paid leave, no training and no office or equipment costs. On a short or medium engagement, a freelancer is usually more economical; over a very long period, the balance gradually tips the other way."
+    a: "It depends on the duration. A freelancer's day rate is higher than an employee's daily salary, but there are no employer contributions (roughly 25% to 45% of gross salary in France), no paid leave, no training and no office or equipment costs. On a short or medium engagement, a freelancer is usually more economical; over a very long period, the balance gradually tips the other way."
   - q: "How do you attract and retain the best freelancers?"
     a: "Offer engagements with real stakes, clear briefs, quick decisions and on-time payments. Include freelancers in team rituals and recognise their contribution. Good freelancers recommend clients to each other, so your reputation as a client matters. See also [our tips to attract and retain top freelance talent](/en/blog/attract-and-retain-top-freelance-talent)."
 ---
@@ -22,19 +22,17 @@ Here are the key figures of freelancing in 2026, the roles most concerned and th
 
 ## The key figures of freelancing in 2026
 
-| Indicator | Figure |
-|---|---|
-| Freelancers in France | more than 1.5 million |
-| Growth in France over fifteen years | +92% |
-| Share of the US workforce doing freelance work (McKinsey) | 36% |
-| US projection for 2028 | 50% |
-| Independent workers in the United Kingdom | 4.8 million |
-| Annual growth of the segment in Germany | 12% |
-| Developers under 35 considering going freelance within two years (Malt barometer) | 68% |
+| Indicator | Figure | Source |
+|---|---|---|
+| People working as non-salaried workers in France (end 2022) | 4.0 million | [Insee, May 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Growth in non-agricultural non-salaried workers, end 2008 to end 2022 | +72% | [Insee, May 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Economically active micro-entrepreneurs in France (end 2022) | 1.8 million | [Insee, May 2025](https://www.insee.fr/fr/statistiques/8376583) |
+| Employed Americans identifying as independent workers (2022) | 36% | [McKinsey, American Opportunity Survey](https://www.mckinsey.com/featured-insights/future-of-work/freelance-side-hustles-and-gigs-many-more-americans-have-become-independent-workers) |
+| Freelancers in the United Kingdom (2025) | around 2 million | [IPSE, May 2025](https://www.ipse.co.uk/articles/how-many-freelancers-are-in-the-uk) |
 
-In France, the number of freelancers now exceeds 1.5 million, up 92% in fifteen years. This is no longer a marginal phenomenon but a deep shift in the labour market.
+In France, according to Insee, 4 million people work as non-salaried workers, as their main activity or alongside a salaried job. Outside agriculture, their number rose by 72% between the end of 2008 and the end of 2022, driven by the micro-enterprise status. This is no longer a marginal phenomenon but a deep shift in the labour market.
 
-In the United States, according to McKinsey, 36% of the workforce does freelance work, full-time or alongside a salaried job, and projections point to half of all workers by 2028. In Europe the movement is speeding up too: 4.8 million independent workers in the United Kingdom, 12% annual growth in Germany, and double-digit growth in countries traditionally attached to salaried work, such as Belgium and the Netherlands.
+In the United States, McKinsey's American Opportunity Survey (2022) found that 36% of employed people identify as independent workers, as their main or a secondary activity, up from about 27% in 2016. In the United Kingdom, the professional association IPSE estimates there are around 2 million freelancers, almost half of the 4.2 million solo self-employed.
 
 For companies, the consequence is simple: the pool of freelance experts is wider, more qualified and more accessible than ever. You still need to know how to tap into it.
 
@@ -44,7 +42,7 @@ For companies, the consequence is simple: the pool of freelance experts is wider
 
 ### Tech and data
 
-Digital roles lead the way: [web](/en/roles/freelance-web-developer) and [mobile developers](/en/roles/freelance-mobile-developer), [data scientists](/en/roles/freelance-data-scientist), [DevOps engineers](/en/roles/freelance-devops-engineer), cybersecurity experts. According to the Malt barometer, 68% of developers under 35 are seriously considering going independent within two years.
+Digital roles lead the way: [web](/en/roles/freelance-web-developer) and [mobile developers](/en/roles/freelance-mobile-developer), [data scientists](/en/roles/freelance-data-scientist), [DevOps engineers](/en/roles/freelance-devops-engineer), cybersecurity experts.
 
 For a CTO, this changes how teams are built: you can no longer rely on salaried roles alone. The best profiles move from project to project, and the organisations that have understood this are pulling ahead.
 

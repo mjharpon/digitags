@@ -11,7 +11,7 @@ faq:
   - q: "Que se passe-t-il si aucun profil ne me convient ?"
     a: "Nous repartons en recherche à partir de vos retours : ce qui coinçait sur les premiers profils (niveau d'expertise, façon de travailler, disponibilité…) nous aide à affiner les critères. Cette nouvelle recherche est incluse, sans frais."
   - q: "Comment vérifiez-vous la qualité des freelances de votre réseau ?"
-    a: "Chaque freelance qui rejoint le réseau passe un entretien approfondi avec notre équipe, qui évalue ses compétences techniques et relationnelles. Nous vérifions ses références auprès d'anciens clients et analysons ses projets précédents. Après chaque mission, nous recueillons aussi les retours des clients."
+    a: "Pour chaque besoin, nous qualifions les freelances du réseau : compétences techniques et relationnelles au regard de la mission, expériences et projets précédents, disponibilité. Seuls ceux qui correspondent vraiment à votre besoin vous sont présentés. Après chaque mission, nous recueillons aussi les retours des clients."
   - q: "Combien coûte le matching avec digitags ?"
     a: "Le premier échange et la recherche de profils sont gratuits et sans engagement. Notre rémunération prend généralement la forme d'une commission sur le tarif du freelance, parfois d'un forfait. Vous ne payez rien tant que la mission n'a pas démarré."
 ---

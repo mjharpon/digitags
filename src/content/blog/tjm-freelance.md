@@ -71,7 +71,7 @@ Astuce client : sur Digitags.work, envoyez votre user-flow ou wireframe dès la 
 Digitags.work, c’est l’agence qui vérifie compétences et soft skills avant de valider un profil. En pratique :
 
 1.  On se rencontre pour comprendre vos besoins.
-2.  On vous envoie des profils pré-qualifiés sous 48 h.
+2.  On vous envoie des profils qualifiés en 3 à 7 jours.
 3.  Vous rencontrez les talents, échangez, prenez votre décision.
 4.  On s’occupe de tout le reste !
 
