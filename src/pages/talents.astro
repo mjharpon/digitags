@@ -106,6 +106,7 @@ import Base from '../layouts/Base.astro';
               </div>
             </div>
           </div>
+          <div class="adding-bar" id="adding-bar" hidden></div>
           <div class="profiles-grid" id="results"></div>
           <p style="margin-top: 14px;"><button class="btn btn-outline btn-sm" id="more" hidden>Charger plus</button></p>
         </div>
@@ -113,20 +114,19 @@ import Base from '../layouts/Base.astro';
         <aside class="tool-side">
           <div class="side-card side-navy" id="sel-panel">
             <span class="side-spark">✦</span>
-            <h2>Besoin d'un profil spécifique&nbsp;?</h2>
-            <p class="empty" id="sel-empty">Ajoutez des profils avec le bouton «&nbsp;+&nbsp;» des cartes pour composer une propale.</p>
+            <h2>Votre sélection</h2>
+            <p class="empty" id="sel-empty">Ajoutez des profils avec le bouton «&nbsp;+&nbsp;» des cartes, puis créez la propale. Vous pourrez aussi en ajouter depuis le formulaire.</p>
             <ul id="sel-list"></ul>
             <button class="btn btn-yellow btn-sm" id="sel-create" hidden>Créer une propale →</button>
+            <div class="sel-addto" id="sel-addto" hidden>
+              <label for="sel-prop">ou ajouter à une propale existante</label>
+              <select id="sel-prop"><option value="">Choisir la propale…</option></select>
+            </div>
           </div>
           <div class="side-card">
             <h3><span class="side-bolt">⚡</span> Filtres rapides</h3>
             <div class="quick-chips" id="quick-groups"></div>
             <a class="side-link" href="/metiers" target="_blank" rel="noopener">Voir tous les métiers →</a>
-          </div>
-          <div class="side-card">
-            <h3>Vous êtes freelance&nbsp;?</h3>
-            <p class="side-text">Rejoignez le Hub et accédez à des missions de qualité.</p>
-            <a href="/devenir-freelance" class="btn btn-dark btn-sm">Rejoindre digitags</a>
           </div>
         </aside>
       </div>
@@ -148,6 +148,7 @@ import Base from '../layouts/Base.astro';
           <option value="">Tous les clients</option>
         </select>
         <label class="chk arch-toggle"><input type="checkbox" id="props-arch" /> Voir les archivées</label>
+        <button class="btn btn-blue btn-sm" id="prop-new">+ Nouvelle propale</button>
       </div>
       <div class="props-list" id="props-list"></div>
     </div>
@@ -211,7 +212,7 @@ import Base from '../layouts/Base.astro';
       try { sessionStorage.setItem(SEL_KEY, JSON.stringify([...state.selection.values()])); } catch {}
     }
 
-    let state = { page: 0, selection: loadSelection(), groups: [], clients: [], archivedClients: [], propFilter: '', showArchClients: false, showArchProps: false, userEmail: '', lastCount: 0, fGroups: new Set(), fExps: new Set(), fTjms: new Set(), sort: 'pertinence' };
+    let state = { page: 0, propsLite: [], selection: loadSelection(), groups: [], clients: [], archivedClients: [], propFilter: '', showArchClients: false, showArchProps: false, userEmail: '', lastCount: 0, fGroups: new Set(), fExps: new Set(), fTjms: new Set(), sort: 'pertinence' };
 
     let toastT;
     const toast = (msg, ms = 2600) => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), ms); };
@@ -282,6 +283,10 @@ import Base from '../layouts/Base.astro';
         start();
       }
     });
+    // Lien « Modifier cette propale » de l'aperçu client : gardé le temps de la connexion.
+    const editFromHash = (location.hash.match(/^#edit=([0-9a-f-]{36})$/) ?? [])[1];
+    if (editFromHash) sessionStorage.setItem('talents-edit', editFromHash);
+
     async function init() {
       const { data: { session } } = await sb.auth.getSession();
       if (session) return start();
@@ -328,6 +333,54 @@ import Base from '../layouts/Base.astro';
     let msGroup, msExp, msTjm;
     function onFilterChange() { renderQuickChips(); search(true); }
 
+    // Filtres de recherche : lus/appliqués d'un bloc, mémorisés (dernier listing)
+    // et enregistrés sur la propale pour y revenir quand on lui ajoute des profils.
+    const CHECKS = ['f-dispo', 'f-en', 'f-stars', 'f-cdi', 'f-dg', 'f-sf', 'f-site', 'f-incv'];
+    const FILTERS_KEY = 'talents-filters';
+    function getFilters() {
+      return {
+        q: $('f-q').value.trim(),
+        groups: [...state.fGroups], exps: [...state.fExps], tjms: [...state.fTjms],
+        checks: CHECKS.filter((id) => $(id).checked),
+        sort: state.sort,
+      };
+    }
+    function applyFilters(f) {
+      if (!f || typeof f !== 'object') return;
+      $('f-q').value = String(f.q ?? '');
+      CHECKS.forEach((id) => { $(id).checked = Array.isArray(f.checks) && f.checks.includes(id); });
+      const fill = (set, arr) => { set.clear(); (Array.isArray(arr) ? arr : []).forEach((v) => set.add(String(v))); };
+      fill(state.fGroups, f.groups); fill(state.fExps, f.exps); fill(state.fTjms, f.tjms);
+      msGroup?.update(); msExp?.update(); msTjm?.update();
+      state.sort = ['pertinence', 'tjm-asc', 'tjm-desc', 'dispo', 'nom'].includes(f.sort) ? f.sort : 'pertinence';
+      $('f-sort').value = state.sort;
+      onFilterChange();
+    }
+    const rememberFilters = () => { try { localStorage.setItem(FILTERS_KEY, JSON.stringify(getFilters())); } catch {} };
+    const lastFilters = () => { try { return JSON.parse(localStorage.getItem(FILTERS_KEY) || 'null'); } catch { return null; } };
+    const hasFilters = (f) => !!f && !!(f.q || f.groups?.length || f.exps?.length || f.tjms?.length || f.checks?.length);
+
+    // Mode « ajout à une propale » : on revient au listing, on coche avec +, puis on retourne à la propale.
+    function setAdding(target) {
+      state.adding = target;
+      const bar = $('adding-bar');
+      bar.hidden = !target;
+      if (!target) return;
+      const n = state.selection.size;
+      bar.innerHTML = `<span>➕ Ajout de profils à <strong>« ${esc(target.title)} »</strong> — cochez-les avec <b>+</b>, puis revenez à la propale.</span>
+        <span class="adding-actions">
+          <button type="button" class="btn btn-yellow btn-sm" id="adding-back">Revenir à la propale${n ? ` avec ${n} profil${n > 1 ? 's' : ''}` : ''} →</button>
+          <button type="button" class="btn btn-outline btn-sm" id="adding-cancel">Annuler</button>
+        </span>`;
+    }
+    $('adding-bar').addEventListener('click', (e) => {
+      const t = state.adding;
+      if (!t) return;
+      if (e.target.closest('#adding-cancel')) { setAdding(null); renderSelection(); return; }
+      const back = e.target.closest('#adding-back');
+      if (back) busy(back, async () => { await openPropForm(t.id, { add: [...state.selection.values()] }); setAdding(null); renderSelection(); });
+    });
+
     async function start() {
       if (started) return;
       started = true;
@@ -358,7 +411,15 @@ import Base from '../layouts/Base.astro';
       ], state.fTjms);
       renderQuickChips();
       renderSelection();
-      search(true);
+      const saved = lastFilters();
+      if (hasFilters(saved)) applyFilters(saved); else search(true);
+      refreshPropPicker();
+      const editId = sessionStorage.getItem('talents-edit');
+      if (editId) {
+        sessionStorage.removeItem('talents-edit');
+        document.querySelector('[data-tab="propales"]').click();
+        openPropForm(editId);
+      }
       loadClients().then(loadProposals);
     }
 
@@ -439,6 +500,7 @@ import Base from '../layouts/Base.astro';
     let deb = null;
     async function search(reset) {
       clearTimeout(deb); // une recherche explicite annule la frappe en attente
+      if (reset && started) rememberFilters();
       const seq = ++searchSeq;
       const page = reset ? 0 : state.page + 1;
       const from = page * PAGE;
@@ -573,8 +635,10 @@ import Base from '../layouts/Base.astro';
       syncSelButtons();
       const n = state.selection.size;
       $('sel-empty').hidden = n > 0;
-      $('sel-create').hidden = n === 0;
+      $('sel-create').hidden = n === 0 || !!state.adding; // en mode ajout, c'est le bandeau qui ramène à la propale
       $('sel-create').textContent = n ? `Créer une propale (${n}) →` : 'Créer une propale →';
+      $('sel-addto').hidden = n === 0 || !state.propsLite.length || !!state.adding;
+      if (state.adding) setAdding(state.adding);
       $('sel-list').innerHTML = [...state.selection.values()]
         .map((s) => `<li><span>${esc(s.name)}</span><button data-rm="${esc(s.id)}" title="Retirer">×</button></li>`).join('');
     }
@@ -606,7 +670,7 @@ import Base from '../layouts/Base.astro';
       const { data: p, error } = await sb.from('profiles').select(PROFILE_COLS).eq('id', id).single();
       if (seq !== profileSeq) return;
       if (error) return toastErr('Erreur : ' + error.message);
-      [p.cv_url, p.portfolio_pdf_url] = await Promise.all([docUrl(p.cv_url), docUrl(p.portfolio_pdf_url)]);
+      [p.cv_url, p.cv_anonyme_url, p.portfolio_pdf_url] = await Promise.all([docUrl(p.cv_url), docUrl(p.cv_anonyme_url), docUrl(p.portfolio_pdf_url)]);
       if (seq !== profileSeq) return;
       drawerProfile = { id: p.id, name: p.name ?? '', job: p.job ?? '' };
       const d = $('drawer');
@@ -616,7 +680,7 @@ import Base from '../layouts/Base.astro';
           ${p.photo_url ? `<img src="${esc(p.photo_url)}" style="width:64px;height:64px;border-radius:12px;object-fit:cover;" alt="" />` : ''}
           <div><h2>${esc(p.name)}</h2><p class="job">${esc(p.job ?? '')}</p></div>
         </div>
-        ${$('prop-form').hidden ? '<p style="margin-bottom:16px;"><button class="btn btn-blue btn-sm" id="drawer-sel"></button></p>' : ''}
+        ${$('prop-form').hidden ? `<div class="drawer-actions"><button class="btn btn-blue btn-sm" id="drawer-sel"></button>${state.propsLite.length ? `<select id="drawer-prop" title="Ajouter ce profil directement à une propale déjà créée"><option value="">+ Ajouter à une propale…</option>${propOptions()}</select>` : ''}</div>` : ''}
         <section><div class="kv">
           <div><span>TJM freelance</span>${p.tjm_free ? p.tjm_free + ' €/j' : '—'}</div>
           <div><span>Tarif jour (vente)</span>${p.tarif_jour ? p.tarif_jour + ' €/j' : '—'}</div>
@@ -652,6 +716,13 @@ import Base from '../layouts/Base.astro';
     $('drawer').addEventListener('click', (e) => {
       if (e.target.closest('#drawer-close')) closeProfile();
       else if (e.target.closest('#drawer-sel') && drawerProfile) toggleSelection(drawerProfile);
+    });
+    $('drawer').addEventListener('change', (e) => {
+      if (e.target.id !== 'drawer-prop' || !e.target.value || !drawerProfile) return;
+      const id = e.target.value;
+      const p = drawerProfile;
+      closeProfile();
+      busy(e.target, () => openPropForm(id, { add: [p] }));
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !$('drawer').hidden) closeProfile();
@@ -802,54 +873,186 @@ import Base from '../layouts/Base.astro';
 
     // ---------- Formulaire de propale : création ET modification ----------
     // formCtx.prop : la propale en cours de modification (null en création).
-    // formCtx.lines : les profils du formulaire ; formCtx.removed : lignes à supprimer à l'enregistrement.
+    // formCtx.lines : les profils du formulaire (clé unique par ligne) ;
+    // formCtx.removed : lignes existantes à supprimer à l'enregistrement.
     let formCtx = null;
+    let lineSeq = 0;
+
+    const sha256hex = async (s) => {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+    // Aperçu de l'équipe : ouvre la propale sans saisir le mot de passe
+    // (même empreinte que le cookie posé chez le client).
+    const previewUrl = async (token, pw) => `${location.origin}/p/${token}${pw ? `?k=${await sha256hex(`${token}:${pw}`)}` : ''}#equipe`;
 
     $('sel-create').addEventListener('click', () => busy($('sel-create'), () => openPropForm(null)));
 
-    async function openPropForm(editId) {
+    // Propales en cours (non archivées) pour « Ajouter à une propale existante ».
+    const propOptions = () => {
+      const groups = new Map();
+      state.propsLite.forEach((p) => {
+        const label = p.clients?.name || p.client_name || 'Sans client';
+        if (!groups.has(label)) groups.set(label, []);
+        groups.get(label).push(p);
+      });
+      return [...groups.keys()].sort((a, b) => (a === 'Sans client') - (b === 'Sans client') || a.localeCompare(b, 'fr'))
+        .map((label) => `<optgroup label="${esc(label)}">${groups.get(label).map((p) => `<option value="${p.id}">${esc(p.title)}</option>`).join('')}</optgroup>`).join('');
+    };
+    async function refreshPropPicker() {
+      const { data, error } = await sb.from('proposals')
+        .select('id, title, client_name, clients(name)')
+        .eq('archived', false).order('created_at', { ascending: false });
+      if (error) return;
+      state.propsLite = data ?? [];
+      $('sel-prop').innerHTML = '<option value="">Choisir la propale…</option>' + propOptions();
+      renderSelection();
+    }
+    $('sel-prop').addEventListener('change', (e) => {
+      const id = e.target.value;
+      e.target.value = '';
+      if (id) busy(e.target, () => openPropForm(id, { add: [...state.selection.values()] }));
+    });
+    $('prop-new').addEventListener('click', () => busy($('prop-new'), () => openPropForm(null)));
+
+    // Données utiles d'un profil pour une ligne de propale (TJM freelance, CV).
+    // Brouillon de « points clés » à partir du texte brut du CV (une seule ligne) :
+    // coordonnées, liens et nom retirés, puis les grandes rubriques résumées.
+    // C'est un point de départ : l'équipe relit avant que le client le voie.
+    const escRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Motif tolérant aux accents (« Laidi » retrouve « LAÏDI »).
+    const ACC = { a: 'aàâäá', e: 'eéèêë', i: 'iîïí', o: 'oôöó', u: 'uùûüú', c: 'cç', y: 'yÿ', n: 'nñ' };
+    const loosePattern = (w) => [...w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()]
+      .map((ch) => (ACC[ch] ? `[${ACC[ch]}]` : escRe(ch))).join('');
+    const clip = (str, n) => {
+      const x = str.replace(/^[\s:•·●▪|,;.–—/-]+/, '').trim();
+      if (x.length <= n) return x;
+      const cut = x.slice(0, n);
+      return cut.slice(0, Math.max(cut.lastIndexOf(' '), n * 0.6)).replace(/[\s,;:–—-]+$/, '') + '…';
+    };
+    const CV_SECTIONS = [
+      ['Compétences', ['COMP[ÉE]TENCES', 'Comp[ée]tences', 'SKILLS', 'Skills', 'STACK TECHNIQUE', 'Stack technique', 'OUTILS', 'Outils'], 260],
+      ['Expériences', ['EXP[ÉE]RIENCES?(?: PROFESSIONNELLES?)?', 'Exp[ée]riences? professionnelles?', 'PARCOURS', 'Parcours professionnel', 'Exp[ée]riences', 'Work experience'], 320],
+      ['Formation', ['FORMATIONS?', 'DIPL[ÔO]MES?', 'EDUCATION', 'Formations?', 'Dipl[ôo]mes?', 'Education'], 180],
+      ['Certifications', ['CERTIFICATIONS?', 'Certifications?'], 160],
+      ['Langues', ['LANGUES', 'LANGUAGES', 'Langues', 'Languages'], 80],
+    ];
+    function cvDraft(raw, name, email) {
+      let t = String(raw ?? '').replace(/\s+/g, ' ').trim();
+      if (t.length < 40) return '';
+      t = t.replace(/\S*@\S+|\S+@/g, ' ') // emails (même coupés) et pseudos @…
+        .replace(/\b(?:https?:\/\/|www\.)\S+/gi, ' ')
+        .replace(/\b(?:linkedin|github|gitlab|malt|behance|dribbble)\.(?:com|fr|io)\S*/gi, ' ')
+        .replace(/(?:\+\d{1,3}[\s.-]?)?(?:\(0\)[\s.-]?)?\d(?:[\s.-]?\d){8,}/g, ' ');
+      // Nom de la fiche + morceaux de l'adresse email (le nom de famille n'est parfois que là).
+      const bare = (w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const nameWords = String(name ?? '').split(/[\s'’-]+/).filter((w) => w.length >= 2).map(bare);
+      const idWords = [...nameWords];
+      String(email ?? '').split('@')[0].split(/[^\p{L}]+/u).filter((w) => w.length >= 3).forEach((w) => {
+        idWords.push(w);
+        // « prenomnom@… » : ce qui reste une fois le prénom retiré est le nom de famille.
+        let rest = bare(w);
+        nameWords.forEach((n) => { if (n.length >= 3) rest = rest.split(n).join(' '); });
+        rest.split(' ').filter((x) => x.length >= 3 && x !== bare(w)).forEach((x) => idWords.push(x));
+      });
+      [...new Set(idWords.map((w) => w.toLowerCase()))].forEach((w) => {
+        t = t.replace(new RegExp(`(^|[^\\p{L}])${loosePattern(w)}(?=[^\\p{L}]|$)`, 'giu'), '$1');
+      });
+      // Tout mot contenu dans l'identifiant email (« prenomnom2024@… ») est retiré aussi.
+      const local = bare(String(email ?? '').split('@')[0]).replace(/[^a-z]/g, '');
+      if (local.length >= 4) t = t.replace(/\p{L}{4,}/gu, (w) => (local.includes(bare(w)) ? ' ' : w));
+      t = t.replace(/\s+/g, ' ').trim();
+      // En-têtes : d'abord en capitales (titres de rubrique), puis en minuscules.
+      const found = CV_SECTIONS.map(([label, pats, n], order) => {
+        for (const pat of pats) {
+          const m = new RegExp(`(?:^|[^\\p{L}])(${pat})(?=[^\\p{L}]|$)`, 'u').exec(t);
+          if (m) { const start = m.index + m[0].length - m[1].length; return { label, n, order, start, end: start + m[1].length }; }
+        }
+        return null;
+      }).filter(Boolean);
+      const byPos = [...found].sort((a, b) => a.start - b.start);
+      const words = (x) => (x.match(/\p{L}{3,}/gu) ?? []).length;
+      const out = found.sort((a, b) => a.order - b.order).map((s) => {
+        const next = byPos.find((o) => o.start > s.start);
+        let body = t.slice(s.end, next?.start ?? t.length).trim();
+        if (s.label === 'Compétences') {
+          const seen = new Set();
+          const parts = body.split(/\s*(?:[•·●▪|;,/]|\s[-–]\s)\s*/)
+            .map((x) => x.trim()).filter((x) => x.length >= 2 && x.length <= 40 && /\p{L}/u.test(x))
+            .filter((x) => !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
+          if (parts.length >= 3) body = parts.slice(0, 14).join(', ');
+        }
+        body = clip(body, s.n);
+        return words(body) >= 2 ? `• ${s.label} : ${body}` : null;
+      }).filter(Boolean);
+      return out.length ? out.join('\n') : '• ' + clip(t, 400);
+    }
+
+    async function profileFacts(ids) {
+      if (!ids.length) return new Map();
+      const { data, error } = await sb.from('profiles').select('id, tjm_free, tarif_jour, cv_url, cv_anonyme_url').in('id', ids);
+      if (error) toastErr('Informations des profils non chargées : ' + error.message);
+      return new Map((data ?? []).map((p) => [p.id, p]));
+    }
+    const newLine = (p, facts, extra = {}) => ({
+      key: 'l' + (++lineSeq), itemId: null, profileId: p.id, isNew: true,
+      name: p.name ?? 'Profil', job: p.job ?? '', role: '', tjm: '', days: 10, note: '', hl: '',
+      included: true, showCv: false,
+      base: tjmOf(facts ?? {}) ?? null, cvAnon: facts?.cv_anonyme_url ?? null, cvOrig: facts?.cv_url ?? null,
+      ...extra,
+    });
+
+    async function openPropForm(editId, opts = {}) {
       const f = $('prop-form');
       let prop = null;
       let lines;
+      let added = 0;
+      let already = [];
       if (editId) {
         const { data, error } = await sb.from('proposals')
-          .select('id, token, title, client_id, intro, start_date, password, proposal_items(id, profile_id, role_label, tjm, days_week, sort, profiles(name, job))')
+          .select('id, token, title, client_id, intro, start_date, password, client_can_edit_days, search_filters, proposal_items(id, profile_id, role_label, tjm, days_week, sort, note, highlights, included, show_original_cv, profiles(name, job))')
           .eq('id', editId).single();
         if (error) return toastErr('Propale non chargée : ' + error.message);
         prop = data;
-        lines = [...(prop.proposal_items ?? [])].sort((x, y) => (x.sort ?? 0) - (y.sort ?? 0)).map((it) => ({
-          itemId: it.id, profileId: it.profile_id, isNew: false,
-          name: it.profiles?.name ?? 'Profil', job: it.profiles?.job ?? '',
+        const items = [...(prop.proposal_items ?? [])].sort((x, y) => (x.sort ?? 0) - (y.sort ?? 0));
+        const facts = await profileFacts(items.map((it) => it.profile_id));
+        lines = items.map((it) => newLine({ id: it.profile_id, name: it.profiles?.name, job: it.profiles?.job }, facts.get(it.profile_id), {
+          itemId: it.id, isNew: false,
           role: it.role_label ?? '', tjm: Number(it.tjm) > 0 ? Number(it.tjm) : '', days: clampDays(it.days_week) ?? 10,
+          note: it.note ?? '', hl: it.highlights ?? '', included: it.included !== false, showCv: !!it.show_original_cv,
         }));
-        // Les profils de la sélection en cours (absents de la propale) sont proposés en ajout.
-        const known = new Set(lines.map((l) => l.profileId));
-        [...state.selection.values()].filter((sel) => !known.has(sel.id)).forEach((sel) => lines.push({
-          itemId: crypto.randomUUID(), profileId: sel.id, isNew: true, name: sel.name, job: sel.job, role: '', tjm: '', days: 10,
-        }));
+        // Ouverte depuis « Ajouter à une propale » : les profils arrivent déjà dans la liste.
+        const toAdd = (opts.add ?? []).filter((s) => !lines.some((l) => l.profileId === s.id));
+        already = (opts.add ?? []).filter((s) => lines.some((l) => l.profileId === s.id && !toAdd.includes(s))).map((s) => s.name);
+        if (toAdd.length) {
+          const more = await profileFacts(toAdd.map((s) => s.id));
+          lines.push(...toAdd.map((s) => newLine(s, more.get(s.id), { fromSel: state.selection.has(s.id) })));
+        }
+        added = toAdd.length;
       } else {
-        lines = [...state.selection.values()].map((sel) => ({
-          itemId: null, profileId: sel.id, isNew: true, name: sel.name, job: sel.job, role: '', tjm: '', days: 10,
-        }));
+        const sel = [...state.selection.values()];
+        const facts = await profileFacts(sel.map((s) => s.id));
+        lines = sel.map((s) => newLine(s, facts.get(s.id), { fromSel: true }));
       }
-      if (!lines.length) return;
-      const { data: tjms, error: tjmErr } = await sb.from('profiles').select('id, tjm_free, tarif_jour').in('id', lines.map((l) => l.profileId));
-      if (tjmErr) toastErr('TJM des profils non chargés : ' + tjmErr.message);
-      const tjmMap = new Map((tjms ?? []).map((p) => [p.id, tjmOf(p)]));
       formCtx = { prop, lines, removed: [] };
+      const pwOn = !!prop?.password;
       // Une propale rattachée à un client archivé garde son client à l'enregistrement.
       const archClient = prop?.client_id && !state.clients.some((c) => c.id === prop.client_id)
         ? state.archivedClients.find((c) => c.id === prop.client_id) : null;
+      const pendingSel = prop ? [...state.selection.values()].filter((s) => !lines.some((l) => l.profileId === s.id)) : [];
       f.innerHTML = `
         <button class="close" id="prop-close">×</button>
         <h2 style="margin-bottom:16px;">${prop ? 'Modifier la propale' : 'Nouvelle propale'}</h2>
+        ${already.length ? `<p class="np-already">${esc(already.join(', '))} ${already.length > 1 ? 'sont déjà' : 'est déjà'} dans cette propale.</p>` : ''}
+        ${added ? `<p class="np-added">✓ ${added > 1 ? `${added} profils ajoutés` : '1 profil ajouté'} en bas de la liste : vérifiez TJM et jours, puis enregistrez.</p>` : ''}
         ${prop ? '<p class="np-hint">Le lien envoyé au client ne change pas : il verra la version modifiée dès l\'enregistrement.</p>' : ''}
+        <div class="np-head-grid"><div class="np-head-main">
         <div class="field"><label>Titre du projet *</label><input id="np-title" placeholder="Refonte e-commerce — Acme" value="${esc(prop?.title ?? '')}" /></div>
         <div class="field"><label>Client</label>
           <div style="display:flex; gap:8px;">
             <select id="np-client" style="flex:1;">
               <option value="">— Aucun client —</option>
-              ${state.clients.map((c) => `<option value="${c.id}"${c.id === prop?.client_id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}
+              ${state.clients.map((c) => `<option value="${c.id}"${c.id === (prop?.client_id ?? (state.propFilter && state.propFilter !== 'none' ? state.propFilter : '')) ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}
               ${archClient ? `<option value="${archClient.id}" selected>${esc(archClient.name)} (archivé)</option>` : ''}
             </select>
             <button type="button" class="btn btn-outline btn-sm" id="np-client-new">+ Nouveau</button>
@@ -859,7 +1062,8 @@ import Base from '../layouts/Base.astro';
             <button type="button" class="btn btn-dark btn-sm" id="np-client-create">Créer</button>
           </div>
         </div>
-        <div class="field"><label>Introduction (visible par le prospect)</label><textarea id="np-intro" placeholder="Suite à nos échanges, voici l'équipe que nous vous proposons…">${esc(prop?.intro ?? '')}</textarea></div>
+        <div class="field"><label>Introduction (visible par le client)</label><textarea id="np-intro" placeholder="Suite à nos échanges, voici les profils que nous vous proposons…">${esc(prop?.intro ?? '')}</textarea></div>
+        </div><div class="np-head-side">
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
           <div class="field" style="max-width: 160px;">
             <label>Marge digitags (%)</label>
@@ -869,32 +1073,227 @@ import Base from '../layouts/Base.astro';
             <label>Démarrage prévu</label>
             <input id="np-start" type="date" value="${prop ? esc(prop.start_date ?? '') : new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10)}" />
           </div>
-          <div class="field" style="max-width: 190px;">
-            <label>Mot de passe client</label>
-            <input id="np-password" type="text" value="${prop ? esc(prop.password ?? '') : genPassword()}" autocomplete="off" title="Demandé au client pour ouvrir la propale — vider pour un accès libre" />
-          </div>
         </div>
-        <h4 style="margin: 10px 0;">Profils &amp; rôles — TJM client = TJM freelance + marge</h4>
-        ${prop ? '<p class="np-hint">Pour ajouter un profil : fermez ce formulaire, ajoutez-le à la sélection (+) depuis la Recherche, puis rouvrez « Modifier ».</p>' : ''}
-        ${lines.map((l, i) => `
-          <div class="field" data-np-item="${esc(l.profileId)}" data-np-i="${i}" data-np-base="${tjmMap.get(l.profileId) ?? ''}"${prop && !l.isNew ? ' data-np-old="1"' : ''}>
-            <label for="np-role-${i}"><button type="button" class="np-open" data-np-open="${esc(l.profileId)}" title="Ouvrir la fiche du profil">${esc(l.name)}</button>${tjmMap.get(l.profileId) ? ` <span style="color:var(--ink-faint); font-weight:600;">(TJM freelance : ${tjmMap.get(l.profileId)} €)</span>` : ''}${prop && l.isNew ? ' <span class="np-new">ajouté</span>' : ''} — rôle, TJM client &amp; nombre de jours</label>
-            <div style="display:flex; gap:8px;">
-              <input class="np-role" id="np-role-${i}" value="${esc(l.role)}" placeholder="${esc(l.job || 'Rôle (facultatif)')}" style="flex:1;" />
-              <input class="np-tjm" type="number" min="0" step="5" value="${esc(l.tjm)}"${l.tjm !== '' ? ' data-dirty="1"' : ''} placeholder="TJM €" title="TJM facturé au client — vide = « sur devis » côté client" style="width:100px;" />
-              <input class="np-days" type="number" value="${esc(l.days)}" min="0.5" max="365" step="0.5" title="Nombre de jours sur la mission (0,5 à 365)" style="width:80px;" />
-              ${prop ? `<button type="button" class="np-rm" data-np-rm="${i}" title="Retirer ce profil de la propale">×</button>` : ''}
-            </div>
-          </div>`).join('')}
+        <div class="np-opts">
+          <label class="chk"><input type="checkbox" id="np-days-edit"${prop?.client_can_edit_days === false ? '' : ' checked'} /> Le client peut ajuster le nombre de jours</label>
+          <div class="np-pw-row">
+            <label class="chk"><input type="checkbox" id="np-pw-on"${pwOn ? ' checked' : ''} /> Protéger par mot de passe</label>
+            <input id="np-password" type="text" value="${esc(prop?.password ?? '')}" autocomplete="off" placeholder="Mot de passe"${pwOn ? '' : ' hidden'} />
+          </div>
+          <p class="np-hint" style="margin:0;">Sans mot de passe, seul le lien (impossible à deviner) donne accès à la propale.</p>
+        </div>
+        </div></div>
+        <h4 style="margin: 18px 0 8px;">Profils — TJM client = TJM freelance + marge</h4>
+        <div class="np-add">
+          <input id="np-search" type="search" placeholder="+ Ajouter un profil : nom ou métier…" autocomplete="off" />
+          <div id="np-results" class="np-results" hidden></div>
+        </div>
+        ${prop ? `<p class="np-listing"><button type="button" class="btn btn-outline btn-sm" id="np-listing">🔎 Chercher dans le listing${hasFilters(prop.search_filters) ? ' (avec les filtres de cette propale)' : ''}</button></p>` : ''}
+        ${pendingSel.length ? `<p style="margin:8px 0 0;"><button type="button" class="btn btn-outline btn-sm" id="np-addsel">+ Ajouter ${pendingSel.length > 1 ? `les ${pendingSel.length} profils` : 'le profil'} de ma sélection</button></p>` : ''}
+        <div id="np-lines"></div>
+        <p id="np-empty" class="np-hint" style="margin-top:10px;">Aucun profil pour l'instant : cherchez-en un ci-dessus.</p>
         <p id="np-warn" class="np-warn" hidden></p>
         <button class="btn btn-dark" id="np-save">${prop ? 'Enregistrer les modifications' : 'Créer la propale'}</button>
         <p id="np-msg" style="font-size:13px; color:var(--ink-faint); margin-top:10px;"></p>`;
       openForm(f);
       f.scrollTop = 0;
-      $('prop-close').addEventListener('click', () => closeForm(f));
+      lines.forEach((l) => $('np-lines').insertAdjacentHTML('beforeend', lineHtml(l)));
+      bindPropForm(f, pendingSel);
+      applyMarge(true);
+      if (added) f.querySelector('.np-line:last-child')?.scrollIntoView({ block: 'center' });
+    }
+
+    function cvHtml(l) {
+      return l.cvAnon
+        ? `CV anonymisé ✓ <button type="button" class="np-link" data-np-cvview>voir</button> · <label class="np-link">remplacer<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`
+        : `<span class="np-cv-missing">CV anonymisé manquant</span> · <label class="np-link">déposer (PDF)<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`;
+    }
+
+    // Résumé replié de ce que le client verra pour ce profil.
+    const presState = (l) => [
+      l.note ? 'note ✓' : 'sans note',
+      l.hl ? 'points clés ✓' : 'sans points clés',
+      l.showCv ? 'CV d\'origine' : (l.cvAnon ? 'CV anonymisé ✓' : 'pas de CV'),
+    ].join(' · ');
+
+    function lineHtml(l) {
+      const prop = formCtx.prop;
+      return `
+        <div class="np-line" data-key="${l.key}">
+          <div class="np-line-head">
+            <button type="button" class="np-open" data-np-open="${esc(l.profileId)}" title="Ouvrir la fiche du profil">${esc(l.name)}</button>
+            ${l.base ? `<span class="np-base">TJM freelance : ${l.base} €</span>` : ''}
+            ${prop && l.isNew ? '<span class="np-new">ajouté</span>' : ''}
+            <button type="button" class="np-rm" data-np-rm title="Retirer ce profil de la propale">×</button>
+          </div>
+          <div class="np-line-fields">
+            <input class="np-role" value="${esc(l.role)}" placeholder="${esc(l.job || 'Rôle (facultatif)')}" title="Rôle affiché au client" />
+            <label class="np-mini">TJM client<input class="np-tjm" type="number" min="0" step="5" value="${esc(l.tjm)}"${l.tjm !== '' ? ' data-dirty="1"' : ''} placeholder="€" title="TJM facturé au client — vide = « sur devis » côté client" /></label>
+            <label class="np-mini">Jours<input class="np-days" type="number" value="${esc(l.days)}" min="0.5" max="365" step="0.5" title="Nombre de jours sur la mission (0,5 à 365)" /></label>
+          </div>
+          <label class="chk np-inc-row" title="Décoché : le profil apparaît « En option » chez le client, hors budget tant qu'il ne le coche pas"><input type="checkbox" class="np-inc"${l.included ? ' checked' : ''} /> Compté dans le budget</label>
+          <details class="np-more">
+            <summary>Présentation au client <span class="np-more-state">${presState(l)}</span></summary>
+            <textarea class="np-note" rows="2" maxlength="600" placeholder="Pourquoi ce profil ? (visible par le client)">${esc(l.note)}</textarea>
+            <div class="np-hl-head">
+              <span>Points clés du CV <em>— visibles dans la liste des profils</em></span>
+              <button type="button" class="np-link" data-np-hl title="Brouillon tiré du texte du CV : email, téléphone, liens et nom retirés">Pré-remplir depuis le CV</button>
+            </div>
+            <textarea class="np-hl" rows="4" maxlength="1200" placeholder="Une ligne par point : compétences, missions marquantes, formation, certifications…">${esc(l.hl)}</textarea>
+            <div class="np-line-opts">
+              <span class="np-cv">${cvHtml(l)}</span>
+              <label class="chk" title="${l.cvOrig ? 'Le client verra le CV complet, avec le nom du freelance' : 'Aucun CV d\'origine sur la fiche'}"><input type="checkbox" class="np-orig"${l.showCv ? ' checked' : ''}${l.cvOrig ? '' : ' disabled'} /> Montrer le CV d'origine (nominatif)</label>
+            </div>
+          </details>
+        </div>`;
+    }
+
+    const lineOf = (el) => formCtx.lines.find((l) => l.key === el.closest('.np-line')?.dataset.key);
+    // Met à jour le résumé replié après une saisie (note, points clés, CV).
+    function refreshPres(el) {
+      const row = el.closest('.np-line');
+      const l = lineOf(el);
+      if (!row || !l) return;
+      l.note = row.querySelector('.np-note').value.trim();
+      l.hl = row.querySelector('.np-hl').value.trim();
+      l.showCv = row.querySelector('.np-orig').checked;
+      row.querySelector('.np-more-state').textContent = presState(l);
+    }
+
+    // Un TJM vide n'est pas bloquant mais doit se voir : côté client la ligne
+    // passe « sur devis » et sort du budget estimé.
+    function warnTjm() {
+      const f = $('prop-form');
+      const names = [];
+      const els = f.querySelectorAll('.np-line');
+      els.forEach((el) => {
+        const missing = !(Number(el.querySelector('.np-tjm').value) > 0);
+        el.classList.toggle('np-missing', missing);
+        if (missing) names.push(lineOf(el)?.name ?? '?');
+      });
+      $('np-empty').hidden = els.length > 0;
+      const w = $('np-warn');
+      w.hidden = names.length === 0;
+      w.textContent = names.length
+        ? `⚠ TJM client manquant pour ${names.join(', ')} : côté client, ${names.length > 1 ? 'ces profils seront affichés' : 'ce profil sera affiché'} « sur devis » et ne comptera pas dans le budget estimé.`
+        : '';
+    }
+    // TJM client auto-calculé depuis la marge ; la saisie manuelle fige le champ,
+    // le vider le rend à nouveau au calcul automatique. À l'ouverture d'une propale
+    // existante (initial), ses lignes ne sont pas touchées : un TJM laissé vide le reste.
+    function applyMarge(initial) {
+      const m = Math.max(0, Number($('np-marge').value) || 0);
+      $('prop-form').querySelectorAll('.np-line').forEach((el) => {
+        const l = lineOf(el);
+        if (!l || (initial === true && !l.isNew)) return;
+        const input = el.querySelector('.np-tjm');
+        if (l.base > 0 && !input.dataset.dirty) input.value = tjmClient(l.base, m);
+      });
+      warnTjm();
+    }
+
+    function addLines(newLines) {
+      newLines.forEach((l) => {
+        formCtx.lines.push(l);
+        $('np-lines').insertAdjacentHTML('beforeend', lineHtml(l));
+      });
+      applyMarge(false);
+    }
+
+    function bindPropForm(f, pendingSel) {
+      // Délégation posée par affectation : rouvrir le formulaire ne cumule pas les écouteurs.
+      f.onclick = async (e) => {
+        if (e.target.closest('#prop-close')) return closeForm(f);
+        if (e.target.closest('#np-listing')) {
+          const prop = formCtx.prop;
+          if (formCtx.dirty && !confirm('Les modifications non enregistrées de cette propale seront perdues.\n\nAller quand même au listing ?')) return;
+          closeForm(f);
+          document.querySelector('[data-tab="recherche"]').click();
+          setAdding({ id: prop.id, title: prop.title });
+          renderSelection();
+          if (hasFilters(prop.search_filters)) applyFilters(prop.search_filters);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const op = e.target.closest('[data-np-open]');
+        if (op) return openProfile(op.dataset.npOpen); // la fiche s'ouvre par-dessus le formulaire
+        const rm = e.target.closest('[data-np-rm]');
+        if (rm) {
+          const l = lineOf(rm);
+          if (!l) return;
+          // Ligne déjà en base (ou peut-être écrite par un essai précédent) : supprimée à l'enregistrement.
+          if (l.itemId) formCtx.removed.push(l.itemId);
+          formCtx.lines = formCtx.lines.filter((x) => x !== l);
+          rm.closest('.np-line').remove();
+          warnTjm();
+          return;
+        }
+        const hlBtn = e.target.closest('[data-np-hl]');
+        if (hlBtn) {
+          const l = lineOf(hlBtn);
+          const area = hlBtn.closest('.np-line')?.querySelector('.np-hl');
+          if (!l || !area) return;
+          const { data, error } = await sb.from('profiles').select('name, email, cv_text').eq('id', l.profileId).single();
+          if (error) return toastErr('CV non chargé : ' + error.message);
+          const draft = cvDraft(data?.cv_text, data?.name, data?.email);
+          if (!draft) return toastErr('Aucun texte de CV disponible pour ce profil.');
+          if (area.value.trim() && !confirm('Remplacer les points clés actuels par un brouillon tiré du CV ?')) return;
+          area.value = draft.slice(0, 1200);
+          refreshPres(area);
+          area.focus();
+          toast('Brouillon ajouté — relisez-le : rien ne doit permettre d\'identifier le freelance.');
+          return;
+        }
+        const cv = e.target.closest('[data-np-cvview]');
+        if (cv) {
+          const l = lineOf(cv);
+          const u = await docUrl(l?.cvAnon);
+          if (u) window.open(u, '_blank', 'noopener'); else toastErr('CV introuvable.');
+          return;
+        }
+        const add = e.target.closest('[data-np-add]');
+        if (add) {
+          const p = searchHits.get(add.dataset.npAdd);
+          if (!p || formCtx.lines.some((l) => l.profileId === p.id)) return;
+          addLines([newLine(p, p)]);
+          $('np-search').value = '';
+          $('np-results').hidden = true;
+          $('np-search').focus();
+        }
+      };
+      f.oninput = (e) => {
+        if (e.target.id !== 'np-search') formCtx.dirty = true;
+        if (e.target.id === 'np-marge') return applyMarge(false);
+        if (e.target.matches('.np-note, .np-hl')) return refreshPres(e.target);
+        if (e.target.classList.contains('np-tjm')) {
+          if (e.target.value.trim() === '') delete e.target.dataset.dirty;
+          else e.target.dataset.dirty = '1';
+          return warnTjm();
+        }
+        if (e.target.id === 'np-search') {
+          clearTimeout(searchDeb);
+          searchDeb = setTimeout(() => formSearch(e.target.value), 250);
+        }
+      };
+      f.onchange = async (e) => {
+        const t = e.target;
+        if (t.id !== 'np-search') formCtx.dirty = true;
+        // Jours : la valeur affichée est celle qui sera enregistrée (0,5 à 365).
+        if (t.classList.contains('np-days')) { t.value = clampDays(t.value) ?? 10; return; }
+        if (t.id === 'np-pw-on') {
+          $('np-password').hidden = !t.checked;
+          if (t.checked && !$('np-password').value.trim()) $('np-password').value = genPassword();
+          return;
+        }
+        if (t.classList.contains('np-orig')) return refreshPres(t);
+        if (t.classList.contains('np-cvfile')) return uploadCv(t);
+      };
       $('np-save').addEventListener('click', () => busy($('np-save'), saveProposal));
-      // La fiche d'un profil s'ouvre par-dessus le formulaire (sans toucher à la sélection).
-      f.querySelectorAll('[data-np-open]').forEach((b) => b.addEventListener('click', () => openProfile(b.dataset.npOpen)));
+      $('np-addsel')?.addEventListener('click', async (e) => {
+        const facts = await profileFacts(pendingSel.map((s) => s.id));
+        addLines(pendingSel.filter((s) => !formCtx.lines.some((l) => l.profileId === s.id)).map((s) => newLine(s, facts.get(s.id), { fromSel: true })));
+        e.target.remove();
+      });
       // Création rapide d'un client sans quitter le formulaire de propale.
       $('np-client-new').addEventListener('click', () => {
         const inline = $('np-client-inline');
@@ -916,93 +1315,105 @@ import Base from '../layouts/Base.astro';
         toast('Client créé ✓');
         loadClients();
       }));
-      // Un TJM vide n'est pas bloquant mais doit se voir : côté client la ligne
-      // passe « sur devis » et sort du budget estimé.
-      const warnTjm = () => {
-        const names = [];
-        f.querySelectorAll('[data-np-item]').forEach((el) => {
-          const missing = !(Number(el.querySelector('.np-tjm').value) > 0);
-          el.classList.toggle('np-missing', missing);
-          if (missing) names.push(lines[Number(el.dataset.npI)]?.name ?? '?');
-        });
-        const w = $('np-warn');
-        w.hidden = names.length === 0;
-        w.textContent = names.length
-          ? `⚠ TJM client manquant pour ${names.join(', ')} : côté client, ${names.length > 1 ? 'ces profils seront affichés' : 'ce profil sera affiché'} « sur devis » et ne comptera pas dans le budget estimé.`
-          : '';
-      };
-      // TJM client auto-calculé depuis la marge ; la saisie manuelle fige le champ,
-      // le vider le rend à nouveau au calcul automatique. À l'ouverture d'une propale
-      // existante (initial), ses lignes ne sont pas touchées : un TJM laissé vide le reste.
-      const applyMarge = (initial) => {
-        const m = Math.max(0, Number($('np-marge').value) || 0);
-        f.querySelectorAll('[data-np-item]').forEach((el) => {
-          if (initial === true && el.dataset.npOld) return;
-          const base = Number(el.dataset.npBase);
-          const input = el.querySelector('.np-tjm');
-          if (base > 0 && !input.dataset.dirty) input.value = tjmClient(base, m);
-        });
-        warnTjm();
-      };
-      $('np-marge').addEventListener('input', applyMarge);
-      f.querySelectorAll('.np-tjm').forEach((i) => i.addEventListener('input', () => {
-        if (i.value.trim() === '') delete i.dataset.dirty;
-        else i.dataset.dirty = '1';
-        warnTjm();
-      }));
-      // Jours : la valeur affichée est celle qui sera enregistrée (0,5 à 365).
-      f.querySelectorAll('.np-days').forEach((i) => i.addEventListener('change', () => { i.value = clampDays(i.value) ?? 10; }));
-      // Modification : retirer un profil (effectif à l'enregistrement seulement).
-      f.querySelectorAll('[data-np-rm]').forEach((b) => b.addEventListener('click', () => {
-        if (f.querySelectorAll('[data-np-item]').length <= 1) {
-          $('np-msg').textContent = 'Une propale garde au moins un profil — archivez-la si elle n\'a plus lieu d\'être.';
-          return;
-        }
-        const l = lines[Number(b.dataset.npRm)];
-        if (!l.isNew) formCtx.removed.push(l.itemId);
-        b.closest('[data-np-item]').remove();
-        warnTjm();
-      }));
-      applyMarge(true);
+    }
+
+    // Recherche de profils dans le formulaire (nom ou métier).
+    let searchDeb = null;
+    let formSearchSeq = 0;
+    const searchHits = new Map();
+    async function formSearch(raw) {
+      const seq = ++formSearchSeq;
+      const box = $('np-results');
+      const text = String(raw ?? '').replace(/[(),%]/g, ' ').trim();
+      if (text.length < 2) { box.hidden = true; return; }
+      const { data, error } = await sb.from('profiles')
+        .select('id, name, job, tjm_free, tarif_jour, cv_url, cv_anonyme_url, disponible, dispo_from')
+        .or(`name.ilike.%${text}%,job.ilike.%${text}%`)
+        .order('stars', { ascending: false, nullsFirst: false }).order('name')
+        .limit(8);
+      if (seq !== formSearchSeq || !$('np-results')) return;
+      if (error) { box.innerHTML = `<p class="np-hint">Recherche impossible : ${esc(error.message)}</p>`; box.hidden = false; return; }
+      (data ?? []).forEach((p) => searchHits.set(p.id, p));
+      box.innerHTML = (data ?? []).map((p) => {
+        const inProp = formCtx.lines.some((l) => l.profileId === p.id);
+        return `<button type="button" class="np-hit" data-np-add="${p.id}"${inProp ? ' disabled' : ''}>
+          <strong>${esc(p.name)}</strong> <span>${esc(p.job ?? '')}${tjmOf(p) ? ` · ${tjmOf(p)} €/j` : ''}${p.cv_anonyme_url ? ' · CV anonymisé' : ''}${inProp ? ' · déjà dans la propale' : ''}</span>
+        </button>`;
+      }).join('') || '<p class="np-hint" style="margin:8px;">Aucun profil trouvé.</p>';
+      box.hidden = false;
+    }
+
+    // Dépôt du CV anonymisé : enregistré tout de suite sur la fiche du freelance
+    // (réutilisé dans ses prochaines propales).
+    async function uploadCv(input) {
+      const l = lineOf(input);
+      const file = input.files?.[0];
+      input.value = '';
+      if (!l || !file) return;
+      if (file.type !== 'application/pdf') return toastErr('Le CV doit être un PDF.');
+      if (file.size > 10 * 1024 * 1024) return toastErr('PDF trop lourd (10 Mo maximum).');
+      const span = input.closest('.np-cv');
+      span.textContent = 'Envoi du CV…';
+      const path = `${l.profileId}/cv-anonyme.pdf`;
+      const { error } = await sb.storage.from('docs-internes').upload(path, file, { upsert: true, contentType: 'application/pdf' });
+      if (error) { span.innerHTML = cvHtml(l); return toastErr('CV non envoyé : ' + error.message); }
+      const { data, error: e2 } = await sb.from('profiles').update({ cv_anonyme_url: `docs-internes/${path}` }).eq('id', l.profileId).select('id');
+      if (e2 || !data?.length) { span.innerHTML = cvHtml(l); return toastErr('CV envoyé mais non rattaché à la fiche : ' + (e2?.message ?? 'aucune ligne modifiée')); }
+      formCtx.lines.filter((x) => x.profileId === l.profileId).forEach((x) => { x.cvAnon = `docs-internes/${path}`; });
+      span.innerHTML = cvHtml(l);
+      refreshPres(span);
+      toast('CV anonymisé enregistré sur la fiche ✓');
     }
 
     async function saveProposal() {
       const msg = $('np-msg');
-      const { prop, lines, removed } = formCtx;
+      const { prop, removed } = formCtx;
       const title = $('np-title').value.trim();
       if (!title) { msg.textContent = 'Le titre est requis.'; return; }
-      const rows = [...document.querySelectorAll('#prop-form [data-np-item]')].map((el, i) => {
-        const l = lines[Number(el.dataset.npI)];
+      const rows = [...document.querySelectorAll('#prop-form .np-line')].map((el, i) => {
+        const l = lineOf(el);
         const tjm = Number(el.querySelector('.np-tjm').value);
+        // Identifiant fixé dès le premier essai : un nouvel essai ne crée pas de doublon.
+        if (!l.itemId) l.itemId = crypto.randomUUID();
         return {
           name: l.name,
           itemId: l.itemId,
           isNew: l.isNew,
+          fromSel: !!l.fromSel,
           item: {
             profile_id: l.profileId,
             // Rôle vide : le métier du profil, sinon rien (jamais le texte indicatif du champ).
             role_label: el.querySelector('.np-role').value.trim() || l.job?.trim() || null,
             tjm: tjm > 0 ? tjm : null,
-            // days_week stocke désormais le nombre TOTAL de jours du consultant sur la mission.
+            // days_week stocke le nombre TOTAL de jours du consultant sur la mission.
             days_week: clampDays(el.querySelector('.np-days').value) ?? 10,
             sort: i,
+            note: el.querySelector('.np-note').value.trim() || null,
+            highlights: el.querySelector('.np-hl').value.replace(/\r\n?/g, '\n').trim() || null,
+            included: el.querySelector('.np-inc').checked,
+            show_original_cv: el.querySelector('.np-orig').checked,
           },
         };
       });
-      if (!rows.length) { msg.textContent = 'Aucun profil dans la propale.'; return; }
+      if (!rows.length) { msg.textContent = 'Ajoutez au moins un profil (recherche ci-dessus).'; return; }
       const missing = rows.filter((r) => r.item.tjm === null).map((r) => r.name);
       if (missing.length && !confirm(`TJM client manquant pour : ${missing.join(', ')}.\n\nCôté client, ${missing.length > 1 ? 'ces profils seront affichés' : 'ce profil sera affiché'} « sur devis » et ne comptera pas dans le budget estimé.\n\n${prop ? 'Enregistrer' : 'Créer la propale'} quand même ?`)) {
         msg.textContent = `${prop ? 'Enregistrement annulé' : 'Création annulée'} — complétez les TJM manquants.`;
         return;
       }
+      const pwOn = $('np-pw-on').checked;
       const pw = $('np-password').value.trim();
+      if (pwOn && !pw) { msg.textContent = 'Saisissez un mot de passe, ou décochez « Protéger par mot de passe ».'; return; }
       const fields = {
         title,
         client_id: $('np-client').value || null,
         intro: $('np-intro').value.trim() || null,
         start_date: $('np-start').value || null,
-        password: pw || null,
+        password: pwOn ? pw : null,
+        client_can_edit_days: $('np-days-edit').checked,
       };
+      // Profils venus du listing : on garde les filtres utilisés, pour y revenir plus tard.
+      if (rows.some((r) => r.fromSel) && hasFilters(getFilters())) fields.search_filters = getFilters();
       if (prop) return updateProposal(prop, fields, rows, removed, msg);
 
       msg.textContent = 'Création en cours…';
@@ -1021,17 +1432,13 @@ import Base from '../layouts/Base.astro';
             : ' — rien n\'a été créé, vous pouvez réessayer.');
         return;
       }
-      closeForm($('prop-form'));
-      state.selection.clear();
-      renderSelection(); // remet aussi les boutons ✓ des cartes à « + »
+      if (rows.some((r) => r.fromSel)) { state.selection.clear(); renderSelection(); } // remet aussi les boutons ✓ des cartes à « + »
       // La nouvelle propale doit être visible : filtres de l'onglet Propales remis à zéro.
       state.propFilter = ''; $('props-client').value = '';
       state.showArchProps = false; $('props-arch').checked = false;
-      const share = `${location.origin}/p/${created.token}${pw ? ` — mot de passe : ${pw}` : ''}`;
-      try { await navigator.clipboard.writeText(share); toast(pw ? 'Propale créée — lien + mot de passe copiés ✓' : 'Propale créée — lien copié ✓'); }
-      catch { toast('Propale créée'); }
       document.querySelector('[data-tab="propales"]').click(); // recharge la liste
       loadClients(); // compteurs de propales par client
+      showShare({ ...created, ...fields }, rows.map((r) => r.item), 'Propale créée ✓');
     }
 
     // Modification d'une propale existante. Trois requêtes, chacune atomique et rejouable :
@@ -1048,43 +1455,161 @@ import Base from '../layouts/Base.astro';
         if (e2) { msg.textContent = `Profils enregistrés, mais ${removed.length > 1 ? 'les profils retirés sont' : 'le profil retiré est'} toujours dans la propale (${e2.message}). Recliquez sur « Enregistrer ».`; return; }
       }
       const { data: up, error: e3 } = await sb.from('proposals').update(fields).eq('id', prop.id).select('id');
-      if (e3 || !up?.length) { msg.textContent = `Profils enregistrés, mais titre, client, dates et mot de passe n'ont pas été modifiés (${e3?.message ?? 'aucune ligne modifiée'}). Recliquez sur « Enregistrer ».`; return; }
-      closeForm($('prop-form'));
-      // Les profils ajoutés venaient de la sélection : elle a servi, on la vide.
-      if (rows.some((r) => r.isNew)) { state.selection.clear(); renderSelection(); }
-      toast((fields.password ?? '') !== (prop.password ?? '')
-        ? 'Propale mise à jour ✓ — même lien, pensez à transmettre le nouveau mot de passe'
-        : 'Propale mise à jour ✓ — le lien client ne change pas', 5000);
+      if (e3 || !up?.length) { msg.textContent = `Profils enregistrés, mais titre, client, dates et réglages n'ont pas été modifiés (${e3?.message ?? 'aucune ligne modifiée'}). Recliquez sur « Enregistrer ».`; return; }
+      if (rows.some((r) => r.fromSel)) { state.selection.clear(); renderSelection(); }
       await loadProposals();
       loadClients();
+      showShare({ ...prop, ...fields }, rows.map((r) => r.item),
+        (fields.password ?? '') !== (prop.password ?? '') && fields.password
+          ? 'Propale mise à jour ✓ — même lien, nouveau mot de passe'
+          : 'Propale mise à jour ✓ — même lien');
     }
 
-    const propRow = (p) => `
+    // ---------- Message prêt à envoyer ----------
+    function shareText(prop, items) {
+      const lines = [...items].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map((it, i) => {
+        const role = it.role_label || it.profiles?.job || '';
+        const days = clampDays(it.days_week) ?? 10;
+        const tjm = Number(it.tjm) > 0 ? Number(it.tjm) : 0;
+        return `• Consultant ${i + 1}${role ? ` — ${role}` : ''} : ${days} jour${days >= 2 ? 's' : ''}${tjm ? ` à ${tjm} € HT/jour` : ', sur devis'}${it.included === false ? ' (en option)' : ''}`;
+      });
+      return [
+        'Bonjour,',
+        '',
+        `Comme convenu, voici les profils que nous vous proposons pour « ${prop.title} » :`,
+        '',
+        ...lines,
+        '',
+        'Sur cette page, vous retrouverez leurs références et leurs CV. Cochez les profils qui vous intéressent pour voir le budget estimé et nous demander des entretiens en un clic :',
+        `${location.origin}/p/${prop.token}`,
+        '',
+        'Bien à vous,',
+      ].join('\n');
+    }
+
+    async function showShare(prop, items, heading) {
+      const f = $('prop-form');
+      const pw = prop.password || '';
+      f.innerHTML = `
+        <button class="close" id="prop-close">×</button>
+        <h2 style="margin-bottom:6px;">${esc(heading)}</h2>
+        <p class="np-hint" style="margin:0 0 12px;">Message prêt à coller dans votre email au client (modifiable ci-dessous avant de copier).</p>
+        <textarea id="sh-msg" class="np-share-text" rows="14">${esc(shareText(prop, items))}</textarea>
+        <div class="np-share-btns">
+          <button type="button" class="btn btn-dark btn-sm" id="sh-copy">Copier le message</button>
+          <button type="button" class="btn btn-outline btn-sm" id="sh-link">Copier le lien seul</button>
+          <a class="btn btn-outline btn-sm" id="sh-preview" target="_blank" rel="noopener" href="${location.origin}/p/${esc(prop.token)}">Aperçu client</a>
+        </div>
+        ${pw ? `<div class="np-share-pw">
+            <span>🔒 Mot de passe : <strong>${esc(pw)}</strong></span>
+            <button type="button" class="btn btn-outline btn-sm" id="sh-pw">Copier le mot de passe</button>
+          </div>
+          <p class="np-hint">Envoyez le mot de passe par un autre canal que le lien (SMS, appel) : dans le même email, il ne protège rien de plus.</p>` : ''}`;
+      openForm(f);
+      f.scrollTop = 0;
+      $('sh-preview').href = await previewUrl(prop.token, pw);
+      const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); toast(ok); } catch { toastErr('Copie impossible : sélectionnez le texte à la main.'); } };
+      f.onclick = (e) => {
+        if (e.target.closest('#prop-close')) return closeForm(f);
+        if (e.target.closest('#sh-copy')) return copy($('sh-msg').value, 'Message copié ✓');
+        if (e.target.closest('#sh-link')) return copy(`${location.origin}/p/${prop.token}`, 'Lien copié ✓');
+        if (e.target.closest('#sh-pw')) return copy(pw, 'Mot de passe copié ✓');
+      };
+      f.oninput = null;
+      f.onchange = null;
+    }
+
+    async function openShare(id) {
+      const { data, error } = await sb.from('proposals')
+        .select('id, token, title, password, proposal_items(role_label, tjm, days_week, sort, included, profiles(job))')
+        .eq('id', id).single();
+      if (error) return toastErr('Propale non chargée : ' + error.message);
+      showShare(data, data.proposal_items ?? [], 'Message pour le client');
+    }
+
+    // ---------- Demandes d'entretiens reçues ----------
+    async function openResponses(id) {
+      const f = $('prop-form');
+      const { data: prop, error } = await sb.from('proposals')
+        .select('id, title, proposal_responses(id, created_at, contact_name, contact_email, message, start_date, items, total, handled)')
+        .eq('id', id).single();
+      if (error) return toastErr('Réponses non chargées : ' + error.message);
+      const resps = [...(prop.proposal_responses ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at));
+      const fmt = (n) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+      f.innerHTML = `
+        <button class="close" id="prop-close">×</button>
+        <h2 style="margin-bottom:4px;">Demandes d'entretiens</h2>
+        <p class="np-hint" style="margin:0 0 14px;">« ${esc(prop.title)} »</p>
+        ${resps.map((r) => `
+          <div class="resp-card${r.handled ? ' is-handled' : ''}">
+            <p class="resp-meta">${new Date(r.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' })}${r.handled ? ' · traitée' : ''}</p>
+            <p><strong>${esc(r.contact_name ?? '')}</strong> · <a href="mailto:${esc(r.contact_email ?? '')}">${esc(r.contact_email ?? '')}</a></p>
+            <ul>${(r.items ?? []).map((it) => `<li>Consultant ${esc(it.consultant)} — <strong>${esc(it.name)}</strong>${it.role ? ` · ${esc(it.role)}` : ''} : ${fmt(it.days)} j${Number(it.tjm) > 0 ? ` × ${fmt(it.tjm)} €` : ' (sur devis)'}</li>`).join('')}</ul>
+            <p>Démarrage souhaité : ${r.start_date ? frDate(r.start_date) : '—'} · Budget estimé : ${Number(r.total) > 0 ? `${fmt(r.total)} € HT` : 'sur devis'}</p>
+            ${r.message ? `<p class="resp-msg">${esc(r.message)}</p>` : ''}
+            <button type="button" class="btn ${r.handled ? 'btn-outline' : 'btn-dark'} btn-sm" data-handle="${r.id}" data-to="${r.handled ? '0' : '1'}">${r.handled ? 'Rouvrir' : 'Marquer comme traitée'}</button>
+          </div>`).join('') || '<p style="color:var(--ink-faint);">Aucune demande pour cette propale.</p>'}`;
+      openForm(f);
+      f.scrollTop = 0;
+      f.oninput = null;
+      f.onchange = null;
+      f.onclick = async (e) => {
+        if (e.target.closest('#prop-close')) return closeForm(f);
+        const h = e.target.closest('[data-handle]');
+        if (!h) return;
+        await busy(h, async () => {
+          const { data, error: err } = await sb.from('proposal_responses').update({ handled: h.dataset.to === '1' }).eq('id', h.dataset.handle).select('id');
+          if (err || !data?.length) return toastErr('Mise à jour impossible : ' + (err?.message ?? 'aucune ligne modifiée'));
+          await loadProposals();
+          openResponses(id);
+        });
+      };
+    }
+
+    const propRow = (p) => {
+      const resps = p.proposal_responses ?? [];
+      const open = resps.filter((r) => !r.handled).length;
+      const n = p.proposal_items.length;
+      return `
         <div class="prop-row${state.showArchProps ? ' is-archived' : ''}">
-          <h3>${esc(p.title)}</h3>
-          <span class="meta">${p.proposal_items.length} profil${p.proposal_items.length > 1 ? 's' : ''} · ${new Date(p.created_at).toLocaleDateString('fr-FR')} · ${esc(p.created_by ?? '')} · ${state.showArchProps ? 'archivée — lien client désactivé' : (p.password ? `🔒 ${esc(p.password)}` : 'accès libre')}</span>
+          <h3>${esc(p.title)}${open ? ` <button class="resp-badge" data-resp="${p.id}" title="Voir la demande du client">📩 ${open > 1 ? `${open} demandes d'entretiens` : 'Demande d\'entretiens'}</button>` : resps.length ? ` <button class="resp-badge done" data-resp="${p.id}">✓ Réponse traitée</button>` : ''}</h3>
+          <span class="meta">${n} profil${n > 1 ? 's' : ''} · ${new Date(p.created_at).toLocaleDateString('fr-FR')} · ${esc(p.created_by ?? '')} · ${state.showArchProps ? 'archivée — lien client désactivé' : (p.password ? '🔒 protégée par mot de passe' : 'accès par lien')}</span>
           ${state.showArchProps ? `<button class="btn btn-dark btn-sm" data-rest="${p.id}">Restaurer</button>` : `
-          <a class="btn btn-outline btn-sm" href="/p/${esc(p.token)}" target="_blank" rel="noopener">Voir</a>
-          <button class="btn btn-dark btn-sm" data-copy="${esc(p.token)}" data-pw="${esc(p.password ?? '')}">Copier le lien</button>
-          <button class="btn btn-outline btn-sm" data-edit="${p.id}" title="Modifier titre, TJM, jours, rôles ou profils — le lien client ne change pas">Modifier</button>
+          <a class="btn btn-outline btn-sm" href="${esc(p.preview)}" target="_blank" rel="noopener" title="Voir la propale comme le client, sans saisir le mot de passe">Aperçu</a>
+          <button class="btn btn-dark btn-sm" data-share="${p.id}" title="Message prêt à coller dans votre email (lien${p.password ? ' et mot de passe' : ''})">Message client</button>
+          <button class="btn btn-outline btn-sm" data-edit="${p.id}" title="Modifier titre, TJM, jours, rôles ou profils — le lien client ne change pas">Modifier / ajouter des profils</button>
           <button class="btn btn-outline btn-sm" data-arch="${p.id}">Archiver</button>`}
         </div>`;
+    };
 
     let propSeq = 0;
     async function loadProposals() {
+      refreshPropPicker();
       const seq = ++propSeq;
       let q = sb.from('proposals')
-        .select('id, token, title, client_name, client_id, created_at, created_by, password, proposal_items(id), clients(name)')
+        .select('id, token, title, client_name, client_id, created_at, created_by, password, proposal_items(id), proposal_responses(id, handled), clients(name)')
         .eq('archived', state.showArchProps)
         .order('created_at', { ascending: false });
       if (state.propFilter === 'none') q = q.is('client_id', null);
       else if (state.propFilter) q = q.eq('client_id', state.propFilter);
-      const { data, error } = await q;
+      let { data, error } = await q;
+      // Filet : si la migration 011 (proposal_responses) n'est pas passée, on liste quand même sans les réponses.
+      if (error && /proposal_responses/.test(error.message)) {
+        let q2 = sb.from('proposals')
+          .select('id, token, title, client_name, client_id, created_at, created_by, password, proposal_items(id), clients(name)')
+          .eq('archived', state.showArchProps)
+          .order('created_at', { ascending: false });
+        if (state.propFilter === 'none') q2 = q2.is('client_id', null);
+        else if (state.propFilter) q2 = q2.eq('client_id', state.propFilter);
+        ({ data, error } = await q2);
+      }
       if (seq !== propSeq) return;
       if (error) {
         $('props-list').innerHTML = `<p style="color:var(--ink-faint);">Propales non chargées : ${esc(error.message)}</p>`;
         return;
       }
+      await Promise.all((data ?? []).map(async (p) => { p.preview = await previewUrl(p.token, p.password); }));
+      if (seq !== propSeq) return;
       // Propales groupées par client (anciennes propales : client_name texte libre).
       const groups = new Map();
       (data ?? []).forEach((p) => {
@@ -1099,23 +1624,19 @@ import Base from '../layouts/Base.astro';
         + groups.get(label).map(propRow).join('')
       ).join('') || (state.showArchProps
         ? '<p style="color:var(--ink-faint);">Aucune propale archivée.</p>'
-        : state.propFilter
-          ? '<p style="color:var(--ink-faint);">Aucune propale pour ce client — composez une sélection depuis l\'onglet Recherche.</p>'
-          : '<p style="color:var(--ink-faint);">Aucune propale pour l\'instant — composez une sélection depuis l\'onglet Recherche.</p>');
+        : '<p style="color:var(--ink-faint);">Aucune propale pour l\'instant — cliquez sur « + Nouvelle propale ».</p>');
     }
 
     $('props-list').addEventListener('click', async (e) => {
-      const cp = e.target.closest('[data-copy]');
-      if (cp) {
-        const share = `${location.origin}/p/${cp.dataset.copy}${cp.dataset.pw ? ` — mot de passe : ${cp.dataset.pw}` : ''}`;
-        try { await navigator.clipboard.writeText(share); toast('Lien copié ✓'); } catch {}
-        return;
-      }
+      const rp = e.target.closest('[data-resp]');
+      if (rp) { await busy(rp, () => openResponses(rp.dataset.resp)); return; }
+      const sh = e.target.closest('[data-share]');
+      if (sh) { await busy(sh, () => openShare(sh.dataset.share)); return; }
       const ed = e.target.closest('[data-edit]');
       if (ed) { await busy(ed, () => openPropForm(ed.dataset.edit)); return; }
       const ar = e.target.closest('[data-arch]');
       if (ar) {
-        const title = ar.closest('.prop-row').querySelector('h3').textContent;
+        const title = ar.closest('.prop-row').querySelector('h3').firstChild.textContent;
         if (!confirm(`Archiver la propale « ${title} » ?\n\nLe lien envoyé au client cessera de fonctionner tout de suite. Vous pourrez la restaurer depuis « Voir les archivées ».`)) return;
         await setArchived(ar, 'proposals', ar.dataset.arch, true, 'Propale archivée — lien client désactivé');
         return;

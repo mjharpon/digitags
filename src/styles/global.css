@@ -1755,6 +1755,25 @@ a.stat:hover span:last-child { text-decoration: underline; text-underline-offset
   padding: 26px;
 }
 /* Formulaires (propale, client) bloquants ; la fiche profil passe au-dessus. */
+/* Formulaire de propale : grande fenêtre centrée (lecture confortable), pas un volet étroit. */
+#prop-form.drawer {
+  top: 3vh; bottom: 3vh; right: auto; left: 50%; transform: translateX(-50%);
+  width: min(1080px, 94vw);
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(17,28,63,.3);
+  padding: 28px 36px;
+}
+#prop-form #np-save { position: sticky; bottom: 4px; z-index: 2; box-shadow: 0 10px 28px rgba(17,28,63,.28); }
+#prop-form .np-head-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 28px; }
+#prop-form .np-head-grid #np-intro { min-height: 0; height: 84px; }
+@media (max-width: 860px) { #prop-form .np-head-grid { grid-template-columns: 1fr; } }
+#prop-form .np-line-fields .np-role { max-width: 520px; }
+#prop-form .np-lines-grid, #prop-form #np-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; align-items: start; }
+#prop-form #np-lines .np-line { margin: 0; }
+@media (max-width: 700px) {
+  #prop-form.drawer { top: 0; bottom: 0; width: 100vw; border-radius: 0; padding: 20px 18px; }
+  #prop-form #np-lines { grid-template-columns: 1fr; }
+}
 .drawer-backdrop { position: fixed; inset: 0; background: rgba(17, 28, 63, .45); z-index: 99; }
 .drawer.drawer-top { z-index: 110; }
 .drawer .np-open { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); cursor: pointer; text-decoration: underline; }
@@ -1763,6 +1782,72 @@ a.stat:hover span:last-child { text-decoration: underline; text-underline-offset
 .drawer .np-new { font-size: 11px; font-weight: 700; color: var(--blue); background: rgba(43, 70, 240, .08); border-radius: 999px; padding: 2px 8px; }
 .drawer .np-rm { flex: none; width: 38px; border-radius: 8px; cursor: pointer; border: 1.5px solid var(--line); background: var(--white); font-size: 16px; font-weight: 700; color: var(--red); }
 .drawer .np-missing .np-tjm { border-color: #e0a100; background: #fffaf0; }
+/* Propales v2 : lignes de profils, ajout par recherche, réglages, partage, réponses */
+/* Outil Talents : l'attribut hidden l'emporte toujours sur le display des boutons/blocs. */
+#app [hidden], .drawer [hidden], .adding-bar[hidden] { display: none !important; }
+.adding-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; background: #111c3f; color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; position: sticky; top: 8px; z-index: 20; }
+.adding-bar .adding-actions { display: flex; gap: 8px; }
+.adding-bar .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
+#prop-form .np-listing { margin: 8px 0 0; }
+.sel-addto { display: grid; gap: 6px; margin-top: 12px; font-size: 12.5px; }
+.sel-addto label { color: rgba(255,255,255,.75); }
+.sel-addto select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 0; font: inherit; font-size: 13px; }
+.drawer-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.drawer-actions select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; font-size: 13px; max-width: 280px; }
+.drawer .np-already { background: #fff6dc; color: #6b4e00; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; font-weight: 600; margin: -6px 0 12px; }
+.drawer .np-added { background: #e8f7ee; color: #146c3a; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; font-weight: 600; margin: -6px 0 12px; }
+.drawer .np-inc-row { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; margin-top: 8px; }
+.drawer .np-more { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.drawer .np-more summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink); padding: 4px 0; }
+.drawer .np-more-state { font-weight: 400; color: var(--ink-faint); margin-left: 6px; }
+.drawer .np-more[open] summary { margin-bottom: 6px; }
+.drawer .np-hl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 8px; font-size: 12.5px; font-weight: 700; }
+.drawer .np-hl-head em { font-weight: 400; font-style: normal; color: var(--ink-faint); }
+.drawer .np-hl { width: 100%; resize: vertical; min-height: 0; margin-top: 4px; font-size: 13px; line-height: 1.45; }
+.drawer .np-opts { display: grid; gap: 8px; background: #f7f8fc; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 6px; }
+.drawer .np-opts .chk { font-size: 13.5px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+.drawer .np-pw-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.drawer .np-pw-row input[type="text"] { width: 170px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-size: 13.5px; }
+.drawer .np-pw-row input[hidden] { display: none; }
+.drawer .np-add { position: relative; }
+.drawer .np-add input { width: 100%; padding: 10px 12px; border: 1.5px dashed var(--blue); border-radius: 10px; font: inherit; font-size: 14px; background: rgba(43, 70, 240, .03); }
+.drawer .np-results { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(17, 28, 63, .15); max-height: 320px; overflow-y: auto; }
+.drawer .np-results[hidden] { display: none; }
+.drawer .np-hit { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
+.drawer .np-hit:hover:not(:disabled) { background: rgba(43, 70, 240, .06); }
+.drawer .np-hit:disabled { opacity: .5; cursor: default; }
+.drawer .np-hit span { color: var(--ink-faint); font-size: 12.5px; }
+.drawer #np-lines { display: grid; gap: 10px; margin-top: 12px; }
+.drawer .np-line { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; background: var(--white); }
+.drawer .np-line.np-missing { border-color: #f5d98a; }
+.drawer .np-line-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.drawer .np-line-head .np-rm { margin-left: auto; height: 30px; width: 30px; }
+.drawer .np-base { font-size: 12px; font-weight: 600; color: var(--ink-faint); }
+.drawer .np-line-fields { display: flex; gap: 8px; align-items: end; }
+.drawer .np-line-fields .np-role { flex: 1; min-width: 0; }
+.drawer .np-line input, .drawer .np-line textarea { padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-size: 13.5px; }
+.drawer .np-mini { display: grid; gap: 3px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); }
+.drawer .np-mini .np-tjm { width: 92px; }
+.drawer .np-mini .np-days { width: 72px; }
+.drawer .np-note { width: 100%; resize: vertical; min-height: 0; }
+.drawer .np-line-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 12.5px; }
+.drawer .np-line-opts .chk { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; cursor: pointer; }
+.drawer .np-line-opts .chk:has(input:disabled) { opacity: .5; cursor: default; }
+.drawer .np-cv { color: var(--ink-soft); }
+.drawer .np-cv-missing { color: #8a5a00; font-weight: 700; }
+.drawer .np-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--blue); cursor: pointer; text-decoration: underline; }
+.drawer .np-share-text { width: 100%; font: inherit; font-size: 13.5px; line-height: 1.5; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; resize: vertical; }
+.drawer .np-share-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.drawer .np-share-pw { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #fff6dd; border: 1px solid #f5d98a; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 10px; }
+.drawer .resp-card { border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 6px; font-size: 13.5px; }
+.drawer .resp-card.is-handled { border-left-color: var(--line); opacity: .75; }
+.drawer .resp-card ul { margin: 0 0 0 18px; display: grid; gap: 3px; }
+.drawer .resp-meta { font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+.drawer .resp-msg { white-space: pre-wrap; border-left: 3px solid var(--line); padding-left: 10px; color: var(--ink-soft); }
+.drawer .resp-card .btn { justify-self: start; }
+.resp-badge { font: inherit; font-size: 12px; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: 999px; padding: 3px 10px; margin-left: 6px; cursor: pointer; vertical-align: middle; }
+.resp-badge.done { background: #e9f6ee; color: #1d7a45; }
+.props-filter #prop-new { margin-left: 4px; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .drawer .close { position: absolute; top: 14px; right: 16px; background: none; border: 0; font-size: 22px; cursor: pointer; color: var(--ink-faint); }
 .drawer h2 { font-size: 20px; font-weight: 800; margin-bottom: 2px; }
@@ -2331,7 +2416,7 @@ a.chip-more:hover { color: var(--yellow); }
 .prop3-rows { display: grid; gap: 10px; }
 .prop3-row {
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto auto;
+  grid-template-columns: auto 1fr auto auto auto;
   gap: 16px;
   align-items: center;
   border: 1px solid var(--line);
@@ -2345,6 +2430,14 @@ a.chip-more:hover { color: var(--yellow); }
 .p3-id strong { font-size: 15px; font-weight: 800; display: block; }
 .p3-role { font-size: 12.5px; color: var(--blue); font-weight: 700; display: block; margin: 2px 0 6px; }
 .p3-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+.team-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; padding: 10px 16px; background: #ffd84d; color: #111c3f; font-size: 14px; }
+.team-bar a { color: #111c3f; font-weight: 800; }
+.p3-hl { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; line-height: 1.45; color: var(--ink-soft, #44506b); }
+.p3-hl li { position: relative; padding-left: 14px; }
+.p3-hl li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+.p3-cv { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; }
+.p3-cv:hover { text-decoration: underline; }
+.prop2-hl { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; line-height: 1.5; }
 .p3-refs { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
 .p3-refs em {
   font-style: normal; font-size: 10.5px; font-weight: 700;
@@ -2376,6 +2469,31 @@ a.chip-more:hover { color: var(--yellow); }
   font-size: 16px; font-weight: 700; color: var(--red);
 }
 
+/* Case « Retenir » d'un profil (propale v2) */
+.p3-pick {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint);
+}
+.p3-pick input { width: 22px; height: 22px; accent-color: var(--blue); cursor: pointer; }
+.prop3-row.off .p3-pick { opacity: 1; }
+.badge.opt { background: #fff6dd; color: #8a5a00; border-color: #f5d98a; }
+.p3b-count { font-size: 12.5px; font-weight: 700; color: #fff; margin: -8px 0 12px; }
+.p3b-cta:disabled { opacity: .6; cursor: not-allowed; }
+.p3b-cta[hidden], .rq-form[hidden], .rq-done[hidden] { display: none; }
+.rq-form { display: grid; gap: 10px; margin-top: 4px; }
+.rq-form label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 700; color: #fff; }
+.rq-form label small { font-weight: 500; color: #b9c0d8; }
+.rq-form input, .rq-form textarea {
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+  border: 1.5px solid transparent; border-radius: 8px; padding: 9px 10px; background: #fff; outline: none;
+}
+.rq-form input:focus, .rq-form textarea:focus { border-color: var(--yellow, #f5b731); }
+.rq-lead { font-size: 12.5px; color: #b9c0d8; }
+.rq-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rq-msg { font-size: 12.5px; color: #ffd27a; min-height: 1em; }
+.rq-done { background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 14px; }
+.rq-done strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+.rq-done p { font-size: 12.5px; color: #b9c0d8; }
 .prop3-side { display: grid; gap: 14px; position: sticky; top: 20px; }
 .prop3-budget {
   background: var(--navy);
