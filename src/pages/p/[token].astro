@@ -2,15 +2,15 @@
 // Page propale privée, accessible uniquement via son lien à jeton.
 // Rendue à la demande côté serveur (clé service_role, jamais exposée).
 // Document commercial autonome (sans la navigation du site).
-// Anonymisation anti-contournement : « Consultant N » (le nom n'est même
-// pas requêté), avatar générique, pas de lien portfolio, pas d'email ni de
-// notes internes. CV : l'anonymisé, ou le CV d'origine (nominatif) seulement
-// si l'équipe l'a choisi pour ce profil. Liens de CV valables 7 jours.
+// Profils présentés avec leur identité (décision MJ + Hugo, 11 déc. 2026) :
+// nom, photo, parcours, CV complet, portfolio. Ne sortent JAMAIS vers le client :
+// le TJM freelance (tjm_free, tarif_jour : la marge s'en déduirait), les notes
+// internes de l'équipe (elles citent parfois des tarifs). Liens signés 7 jours.
 export const prerender = false;
 
 import '../../styles/global.css';
 import { serverEnv, safeJson, PRIVATE_PAGE_HEADERS } from '../../lib/form-guards';
-import { TOKEN_RE, hasAccess, pwCookieName, safeEqual, docLink, clampDays } from '../../lib/propale';
+import { TOKEN_RE, hasAccess, pwCookieName, safeEqual, clampDays } from '../../lib/propale';
 
 const { token } = Astro.params;
 const { SUPABASE_URL: url, SUPABASE_SERVICE_KEY: key } = serverEnv(Astro.locals);
@@ -31,12 +31,20 @@ let proposal: any = null;
 let items: any[] = [];
 
 if (url && key && token && TOKEN_RE.test(token)) {
-  const props = await rest(`proposals?select=id,title,client_name,intro,created_at,start_date,duration_weeks,password,client_can_edit_days,clients(name)&token=eq.${token}&archived=eq.false&limit=1`);
+  const props = await rest(`proposals?select=id,title,client_name,intro,created_at,start_date,duration_weeks,password,client_can_edit_days,contact_first_name,contact_last_name,contact_email,reviewer_name,clients(name)&token=eq.${token}&archived=eq.false&limit=1`);
   proposal = props[0] ?? null;
 }
 
 // Nom du client : fiche client si rattachée, sinon texte libre historique.
 const clientName = proposal?.clients?.name ?? proposal?.client_name ?? null;
+// Contact côté client saisi par l'équipe : le formulaire de demande est pré-rempli.
+const contactName = [proposal?.contact_first_name, proposal?.contact_last_name].filter(Boolean).join(' ').trim();
+const contactEmail = String(proposal?.contact_email ?? '').trim();
+const knownContact = !!(contactName && contactEmail);
+// Avis de l'expert digitags : signé du prénom saisi dans l'outil.
+const reviewer = String(proposal?.reviewer_name ?? '').trim();
+const avisTitle = reviewer ? `L'avis de ${reviewer}, digitags` : "L'avis de digitags";
+const starsOf = (n?: number | null) => (n && n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
 // Réglage de l'équipe : le client peut-il ajuster les jours ?
 const editDays = proposal?.client_can_edit_days !== false;
 
@@ -68,23 +76,55 @@ if (proposal) {
   }
 }
 
+// Références rich-text → liste de clients (chips) si les lignes sont courtes.
+const strip = (h: string) => h
+  .replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&#39;|&apos;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/\s+/g, ' ')
+  .trim();
+// Texte riche (Webflow) → lignes de texte brut, sans HTML.
+const textLines = (html?: string | null) => String(html ?? '')
+  .split(/<\/p>|<\/li>|<br\s*\/?>|\n/i)
+  .map((l) => strip(l))
+  .filter(Boolean)
+  .slice(0, 12);
+const refLines = (html?: string) => {
+  if (!html) return null;
+  const lines = html
+    .split(/<\/p>|<\/li>|<br\s*\/?>/i)
+    .map((l) => strip(l))
+    .filter(Boolean);
+  if (lines.length === 0) return null;
+  return lines.every((l) => l.length <= 45) ? { chips: lines } : { html };
+};
+
 // Le contenu (profils, tarifs) n'est chargé qu'une fois l'accès autorisé.
 if (proposal && authorized) {
-  items = await rest(`proposal_items?select=id,role_label,tjm,note,highlights,sort,days_week,included,show_original_cv,profiles(job,experience,stars,fluent_english,reference_html,cv_anonyme_url,cv_url)&proposal_id=eq.${proposal.id}&order=sort`);
+  items = await rest(`proposal_items?select=id,role_label,tjm,note,highlights,rating,sort,days_week,included,profiles(name,photo_url,job,experience,fluent_english,disponible,dispo_from,reference_html,preferences_html,formation_html,portfolio_url,portfolio_pdf_url,cv_anonyme_url,cv_url)&proposal_id=eq.${proposal.id}&order=sort`);
   // Liens de CV signés pour 7 jours (fichiers privés).
   await Promise.all(items.map(async (it) => {
     const p = it.profiles ?? {};
-    const [anon, orig] = await Promise.all([
-      docLink(url!, key!, p.cv_anonyme_url),
-      it.show_original_cv ? docLink(url!, key!, p.cv_url) : Promise.resolve(null),
-    ]);
-    it.cvLink = orig ?? anon;
+    // Documents consultables uniquement dans la visionneuse de la page (aucune URL de fichier exposée) :
+    // le CV de la fiche, sinon celui déposé depuis l'outil ; portfolio PDF.
+    const viewable = (v?: string | null) => /\.(pdf|png|jpe?g)(\?|$)/i.test(String(v ?? ''));
+    it.cvDoc = viewable(p.cv_url) || viewable(p.cv_anonyme_url) ? `/p/${token}/doc/${it.id}/cv` : null;
+    it.pfDoc = viewable(p.portfolio_pdf_url) ? `/p/${token}/doc/${it.id}/portfolio` : null;
+    it.portfolioUrl = /^https?:\/\//i.test(String(p.portfolio_url ?? '')) ? p.portfolio_url : null;
+    it.skills = textLines(p.preferences_html).join(' · ');
+    it.formation = textLines(p.formation_html);
+    const today = new Date().toISOString().slice(0, 10);
+    it.dispo = p.disponible || (p.dispo_from && p.dispo_from <= today)
+      ? 'Disponible'
+      : p.dispo_from ? `Disponible dès le ${new Date(p.dispo_from).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
     // Points clés du CV (relus par l'équipe) : une ligne par point, puces retirées.
     it.hl = String(it.highlights ?? '').split('\n')
       .map((x: string) => x.replace(/^\s*[•·●▪*-]\s*/, '').trim()).filter(Boolean).slice(0, 10);
-    it.cvOriginal = !!orig;
     delete p.cv_url;
     delete p.cv_anonyme_url;
+    delete p.portfolio_pdf_url;
   }));
 }
 
@@ -96,25 +136,6 @@ if (!proposal) {
 // marque en rotation pour différencier les consultants d'un coup d'œil.
 const AVA_COLORS = ['#2b46f0', '#f5b731', '#f2543d', '#111c3f'];
 
-// Références rich-text → liste de clients (chips) si les lignes sont courtes.
-const strip = (h: string) => h
-  .replace(/<[^>]+>/g, '')
-  .replace(/&nbsp;/g, ' ')
-  .replace(/&amp;/g, '&')
-  .replace(/&#39;|&apos;/g, "'")
-  .replace(/&quot;/g, '"')
-  .replace(/\s+/g, ' ')
-  .trim();
-const refLines = (html?: string) => {
-  if (!html) return null;
-  const lines = html
-    .split(/<\/p>|<\/li>|<br\s*\/?>/i)
-    .map((l) => strip(l))
-    .filter(Boolean);
-  if (lines.length === 0) return null;
-  return lines.every((l) => l.length <= 45) ? { chips: lines } : { html };
-};
-
 const dateFmt = proposal
   ? new Date(proposal.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
@@ -124,13 +145,14 @@ const defaultStart = proposal?.start_date ?? new Date(Date.now() + 14 * 864e5).t
 const euro = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }).replace(/\u202f/g, '\u00a0');
 const jours = (n: number) => `${euro(n)} jour${n >= 2 ? 's' : ''}`;
 
-// Données du configurateur (aucun nom : « Consultant N »).
+// Données du configurateur (nom du freelance, rôle, TJM client).
 // days = nombre TOTAL de jours du consultant sur la mission.
 // tjm = 0 → ligne « sur devis » : affichée, mais hors du budget estimé.
 // option = profil proposé « En option » par l'équipe : décoché au départ.
 const cfgItems = items.map((it, i) => ({
   id: it.id as string,
   n: i + 1,
+  name: String(it.profiles?.name ?? '').trim() || `Consultant ${i + 1}`,
   role: it.role_label || it.profiles?.job || '',
   tjm: Number(it.tjm) > 0 ? Number(it.tjm) : 0,
   days: clampDays(it.days_week),
@@ -252,13 +274,16 @@ const options = cfgItems.length - base.length;
                         <span>Retenir</span>
                       </label>
                       <div class="p3-id">
-                        <strong>Consultant {i + 1}</strong>
+                        <span class="p3-who">
+                          {p.photo_url && <img class="p3-photo" src={p.photo_url} alt="" loading="lazy" />}
+                          <strong>{c.name}</strong>
+                        </span>
                         <span class="p3-role">{c.role}</span>
                         <span class="p3-badges">
                           {c.option && <span class="badge opt">En option</span>}
                           {p.experience && <span class="badge">{p.experience}</span>}
-                          {p.stars > 0 && p.stars <= 5 && <span class="badge star">★ {p.stars}</span>}
                           {p.fluent_english && <span class="badge en">Anglais courant</span>}
+                          {it.dispo && <span class="badge dispo">{it.dispo}</span>}
                         </span>
                         {refChips.length > 0 && (
                           <span class="p3-refs">
@@ -267,11 +292,17 @@ const options = cfgItems.length - base.length;
                             {refChips.length > 4 && <span class="p3-ref p3-ref-more">+{refChips.length - 4}</span>}
                           </span>
                         )}
+                        {(it.rating || it.note) && (
+                          <p class="p3-avis">
+                            {it.rating >= 1 && it.rating <= 5 && <span class="p3-avis-stars" title={`Note de l'expert digitags : ${it.rating}/5`} aria-label={`${it.rating} sur 5`}>{starsOf(it.rating)}</span>}
+                            {it.note && <span>« {it.note.length > 170 ? it.note.slice(0, 170).trimEnd() + '…' : it.note} »</span>}
+                          </p>
+                        )}
                         {it.hl.length > 0 && (
                           <ul class="p3-hl">{it.hl.map((l: string) => <li>{l}</li>)}</ul>
                         )}
-                        {it.cvLink && (
-                          <a class="p3-cv" href={it.cvLink} target="_blank" rel="noopener">📄 {it.cvOriginal ? 'Voir le CV' : 'Voir le CV détaillé'}</a>
+                        {it.cvDoc && (
+                          <button type="button" class="p3-cv" data-doc={it.cvDoc} data-doc-title={`CV — ${c.name}`}>📄 Voir le CV</button>
                         )}
                       </div>
                       <div class="p3-cell">
@@ -298,7 +329,7 @@ const options = cfgItems.length - base.length;
                 <span class="p3-ico">🔎</span>
                 <div>
                   <h2>3. Les profils en détail</h2>
-                  <p>Références et CV — les coordonnées complètes sont communiquées lors de l'entretien.</p>
+                  <p>Parcours, compétences, références, CV et portfolio de chaque talent.</p>
                 </div>
               </div>
               <div class="prop2-list">
@@ -310,31 +341,45 @@ const options = cfgItems.length - base.length;
                       <div class="prop2-head">
                         <span class="num-badge">{String(i + 1).padStart(2, '0')}</span>
                         <span class="prop2-ava" aria-hidden="true">
-                          <svg viewBox="0 0 86 86" width="72" height="72">
+                          {p.photo_url ? <img src={p.photo_url} alt="" width="72" height="72" loading="lazy" /> : <svg viewBox="0 0 86 86" width="72" height="72">
                             <polygon points="43,4 78,23.5 78,62.5 43,82 8,62.5 8,23.5" fill={AVA_COLORS[i % AVA_COLORS.length]} />
                             <circle cx="43" cy="36" r="11" fill="#fff" opacity="0.92" />
                             <path d="M24 66c2.5-12 9.5-18 19-18s16.5 6 19 18v2H24z" fill="#fff" opacity="0.92" />
-                          </svg>
+                          </svg>}
                         </span>
                         <div>
-                          <h2>Consultant {i + 1}</h2>
+                          <h2>{cfgItems[i].name}</h2>
                           <p class="role">{cfgItems[i].role}</p>
                           <div class="badges">
                             {cfgItems[i].option && <span class="badge opt">En option</span>}
                             {p.experience && <span class="badge">{p.experience}</span>}
-                            {p.stars > 0 && p.stars <= 5 && <span class="badge star">★ {p.stars} — note du Hub</span>}
                             {p.fluent_english && <span class="badge">Anglais courant</span>}
+                            {it.dispo && <span class="badge dispo">{it.dispo}</span>}
                           </div>
                         </div>
                         {cfgItems[i].tjm > 0
                           ? <div class="prop2-tjm"><strong>{euro(cfgItems[i].tjm)} €</strong><span>par jour</span></div>
                           : anyTjm && <div class="prop2-tjm"><strong class="p3-quote">Sur devis</strong></div>}
                       </div>
-                      {it.note && <p class="prop2-note">{it.note}</p>}
+                      {(it.rating || it.note) && (
+                        <div class="prop2-avis">
+                          <p class="prop2-avis-head">
+                            <strong>{avisTitle}</strong>
+                            {it.rating >= 1 && it.rating <= 5 && <span class="prop2-avis-stars" aria-label={`${it.rating} sur 5`}>{starsOf(it.rating)} <small>{it.rating}/5</small></span>}
+                          </p>
+                          {it.note && <p class="prop2-avis-text">{it.note}</p>}
+                        </div>
+                      )}
                       {it.hl.length > 0 && (
                         <>
                           <p class="prop2-section-label">Points clés du parcours</p>
                           <ul class="prop2-hl">{it.hl.map((l: string) => <li>{l}</li>)}</ul>
+                        </>
+                      )}
+                      {it.skills && (
+                        <>
+                          <p class="prop2-section-label">Compétences</p>
+                          <p class="prop2-text">{it.skills}</p>
                         </>
                       )}
                       {refs && (
@@ -345,9 +390,17 @@ const options = cfgItems.length - base.length;
                             : <div class="prop2-refs-text" set:html={refs.html} />}
                         </>
                       )}
-                      {it.cvLink && (
+                      {it.formation.length > 0 && (
+                        <>
+                          <p class="prop2-section-label">Formation</p>
+                          <ul class="prop2-hl">{it.formation.map((l: string) => <li>{l}</li>)}</ul>
+                        </>
+                      )}
+                      {(it.cvDoc || it.portfolioUrl || it.pfDoc) && (
                         <div class="doc-links">
-                          <a href={it.cvLink} target="_blank" rel="noopener">{it.cvOriginal ? 'Consulter le CV' : 'Consulter le CV détaillé'}</a>
+                          {it.cvDoc && <button type="button" data-doc={it.cvDoc} data-doc-title={`CV — ${cfgItems[i].name}`}>Consulter le CV</button>}
+                          {it.pfDoc && <button type="button" data-doc={it.pfDoc} data-doc-title={`Portfolio — ${cfgItems[i].name}`}>Portfolio (PDF)</button>}
+                          {it.portfolioUrl && <a href={it.portfolioUrl} target="_blank" rel="noopener nofollow">Portfolio en ligne</a>}
                         </div>
                       )}
                     </article>
@@ -366,7 +419,7 @@ const options = cfgItems.length - base.length;
                 <p class="p3b-count" id="cfg-count">{base.length} profil{base.length > 1 ? 's' : ''} retenu{base.length > 1 ? 's' : ''} sur {cfgItems.length}</p>
                 <ul class="p3b-lines" id="cfg-lines">
                   {cfgItems.map((c, i) => (
-                    <li data-bline={i} class={c.option ? 'off' : ''}><span>Consultant {c.n}{c.role && ` · ${c.role}`}</span><strong>{c.option ? 'en option' : c.tjm > 0 ? `${euro(c.tjm * c.days)} €` : 'sur devis'}</strong></li>
+                    <li data-bline={i} class={c.option ? 'off' : ''}><span>{c.name}{c.role && ` · ${c.role}`}</span><strong>{c.option ? 'en option' : c.tjm > 0 ? `${euro(c.tjm * c.days)} €` : 'sur devis'}</strong></li>
                   ))}
                 </ul>
                 <p class="p3b-note">ⓘ Estimation indicative. Le périmètre exact est affiné ensemble avant démarrage.</p>
@@ -374,8 +427,13 @@ const options = cfgItems.length - base.length;
 
                 <form class="rq-form" id="rq-form" hidden novalidate>
                   <p class="rq-lead" id="rq-lead">Nous organisons les entretiens avec les profils retenus.</p>
-                  <label>Votre nom<input name="name" maxlength="120" autocomplete="name" required /></label>
-                  <label>Email professionnel<input name="email" type="email" maxlength="254" autocomplete="email" required /></label>
+                  {knownContact && (
+                    <p class="rq-who" id="rq-who">Demande envoyée au nom de <strong>{contactName}</strong> ({contactEmail}). <button type="button" class="rq-notme" id="rq-notme">Ce n'est pas vous ?</button></p>
+                  )}
+                  <div class="rq-id" id="rq-id" hidden={knownContact}>
+                    <label>Votre nom<input name="name" maxlength="120" autocomplete="name" value={contactName} required /></label>
+                    <label>Email professionnel<input name="email" type="email" maxlength="254" autocomplete="email" value={contactEmail} required /></label>
+                  </div>
                   <label>Message <small>(facultatif)</small><textarea name="message" maxlength="3000" rows="3" placeholder="Disponibilités pour les entretiens, contexte, questions…"></textarea></label>
                   <input name="website" tabindex="-1" autocomplete="off" class="rq-hp" aria-hidden="true" />
                   <button type="submit" class="btn p3b-cta" id="rq-send">Envoyer la demande</button>
@@ -534,8 +592,16 @@ const options = cfgItems.length - base.length;
           const openForm = () => {
             form.hidden = false;
             cta.hidden = true;
-            form.querySelector('[name="name"]').focus({ preventScroll: true });
+            const first = document.getElementById('rq-id').hidden ? form.querySelector('[name="message"]') : form.querySelector('[name="name"]');
+            first.focus({ preventScroll: true });
           };
+          document.getElementById('rq-notme')?.addEventListener('click', () => {
+            document.getElementById('rq-who').hidden = true;
+            const id = document.getElementById('rq-id');
+            id.hidden = false;
+            id.querySelectorAll('input').forEach((i) => { i.value = ''; });
+            id.querySelector('input').focus();
+          });
           cta.addEventListener('click', openForm);
           document.getElementById('cta-bottom').addEventListener('click', () => { if (!cta.disabled) openForm(); });
           form.addEventListener('submit', async (e) => {
@@ -573,12 +639,84 @@ const options = cfgItems.length - base.length;
         }
       </script>
 
+      <div class="doc-viewer" id="doc-viewer" role="dialog" aria-modal="true" aria-labelledby="dv-title" hidden>
+        <div class="dv-bar">
+          <strong id="dv-title"></strong>
+          <button type="button" class="dv-close" id="dv-close">Fermer ✕</button>
+        </div>
+        <div class="dv-body" id="dv-body"></div>
+      </div>
+      <script>
+        // Visionneuse : CV et portfolios s'affichent dans la page (PDF.js, rendu en images),
+        // sans lien vers le fichier ni bouton de téléchargement.
+        const viewer = document.getElementById('doc-viewer');
+        const body = document.getElementById('dv-body');
+        let openSeq = 0;
+        const close = () => {
+          openSeq++;
+          viewer.hidden = true;
+          body.innerHTML = '';
+          document.documentElement.style.overflow = '';
+        };
+        async function openDoc(src: string, title: string) {
+          const seq = ++openSeq;
+          document.getElementById('dv-title').textContent = title;
+          body.innerHTML = '<p class="dv-msg">Chargement…</p>';
+          viewer.hidden = false;
+          document.documentElement.style.overflow = 'hidden';
+          try {
+            const res = await fetch(src, { credentials: 'same-origin' });
+            if (!res.ok) throw new Error(res.status === 403 ? 'Accès expiré : rechargez la page.' : 'Document indisponible.');
+            const type = res.headers.get('content-type') || '';
+            const data = await res.arrayBuffer();
+            if (seq !== openSeq) return;
+            body.innerHTML = '';
+            if (type.startsWith('image/')) {
+              const img = document.createElement('img');
+              img.src = URL.createObjectURL(new Blob([data], { type }));
+              img.alt = title;
+              img.draggable = false;
+              body.append(img);
+              return;
+            }
+            const pdfjs = await import('pdfjs-dist');
+            const { default: workerSrc } = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+            pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+            const pdf = await pdfjs.getDocument({ data }).promise;
+            const width = Math.min(body.clientWidth - 24, 900);
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            for (let n = 1; n <= Math.min(pdf.numPages, 40); n++) {
+              if (seq !== openSeq) return;
+              const page = await pdf.getPage(n);
+              const base = page.getViewport({ scale: 1 });
+              const viewport = page.getViewport({ scale: (width / base.width) * ratio });
+              const canvas = document.createElement('canvas');
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              canvas.style.width = `${width}px`;
+              body.append(canvas);
+              await page.render({ canvasContext: canvas.getContext('2d')!, viewport }).promise;
+            }
+          } catch (err) {
+            if (seq === openSeq) body.innerHTML = `<p class="dv-msg">${(err as Error)?.message?.startsWith('Accès') ? 'Accès expiré : rechargez la page.' : 'Ce document ne peut pas être affiché.'}</p>`;
+          }
+        }
+        document.addEventListener('click', (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLElement>('[data-doc]');
+          if (b) { e.preventDefault(); openDoc(b.dataset.doc!, b.dataset.docTitle || 'Document'); }
+        });
+        document.getElementById('dv-close').addEventListener('click', close);
+        viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+        viewer.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !viewer.hidden) close(); });
+      </script>
+
       <footer class="prop2-footer">
         <span class="logo">
           <img src="/assets/logo-mark.svg" alt="" class="logo-mark" />
         </span>
         <p>Proposition préparée par digitags.work — le hub de plus de 1 600 talents digitaux vérifiés.<br />
-        Les coordonnées complètes des talents sont communiquées lors de l'entretien organisé par digitags.work.</p>
+        Les entretiens sont organisés par digitags.work.</p>
       </footer>
     </>
   ) : (

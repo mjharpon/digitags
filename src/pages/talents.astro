@@ -700,7 +700,7 @@ import Base from '../layouts/Base.astro';
         ${p.notes_tags_html ? `<section><h4>Tags</h4><div class="rich">${p.notes_tags_html}</div></section>` : ''}
         <section><h4>Documents</h4><div class="doc-links">
           ${p.cv_url ? `<a href="${esc(p.cv_url)}" target="_blank" rel="noopener">CV complet</a>` : ''}
-          ${p.cv_anonyme_url ? `<a href="${esc(p.cv_anonyme_url)}" target="_blank" rel="noopener">CV anonymisé</a>` : ''}
+          ${p.cv_anonyme_url ? `<a href="${esc(p.cv_anonyme_url)}" target="_blank" rel="noopener">CV déposé (propales)</a>` : ''}
           ${p.portfolio_url ? `<a href="${esc(p.portfolio_url)}" target="_blank" rel="noopener">Portfolio</a>` : ''}
           ${p.portfolio_pdf_url ? `<a href="${esc(p.portfolio_pdf_url)}" target="_blank" rel="noopener">Portfolio PDF</a>` : ''}
         </div></section>`;
@@ -996,7 +996,7 @@ import Base from '../layouts/Base.astro';
     }
     const newLine = (p, facts, extra = {}) => ({
       key: 'l' + (++lineSeq), itemId: null, profileId: p.id, isNew: true,
-      name: p.name ?? 'Profil', job: p.job ?? '', role: '', tjm: '', days: 10, note: '', hl: '',
+      name: p.name ?? 'Profil', job: p.job ?? '', role: '', tjm: '', days: 10, note: '', hl: '', rating: null,
       included: true, showCv: false,
       base: tjmOf(facts ?? {}) ?? null, cvAnon: facts?.cv_anonyme_url ?? null, cvOrig: facts?.cv_url ?? null,
       ...extra,
@@ -1010,7 +1010,7 @@ import Base from '../layouts/Base.astro';
       let already = [];
       if (editId) {
         const { data, error } = await sb.from('proposals')
-          .select('id, token, title, client_id, intro, start_date, password, client_can_edit_days, search_filters, proposal_items(id, profile_id, role_label, tjm, days_week, sort, note, highlights, included, show_original_cv, profiles(name, job))')
+          .select('id, token, title, client_id, intro, start_date, password, client_can_edit_days, search_filters, contact_first_name, contact_last_name, contact_email, reviewer_name, proposal_items(id, profile_id, role_label, tjm, days_week, sort, note, highlights, rating, included, show_original_cv, profiles(name, job))')
           .eq('id', editId).single();
         if (error) return toastErr('Propale non chargée : ' + error.message);
         prop = data;
@@ -1019,7 +1019,7 @@ import Base from '../layouts/Base.astro';
         lines = items.map((it) => newLine({ id: it.profile_id, name: it.profiles?.name, job: it.profiles?.job }, facts.get(it.profile_id), {
           itemId: it.id, isNew: false,
           role: it.role_label ?? '', tjm: Number(it.tjm) > 0 ? Number(it.tjm) : '', days: clampDays(it.days_week) ?? 10,
-          note: it.note ?? '', hl: it.highlights ?? '', included: it.included !== false, showCv: !!it.show_original_cv,
+          note: it.note ?? '', hl: it.highlights ?? '', rating: it.rating ?? null, included: it.included !== false, showCv: !!it.show_original_cv,
         }));
         // Ouverte depuis « Ajouter à une propale » : les profils arrivent déjà dans la liste.
         const toAdd = (opts.add ?? []).filter((s) => !lines.some((l) => l.profileId === s.id));
@@ -1062,6 +1062,14 @@ import Base from '../layouts/Base.astro';
             <button type="button" class="btn btn-dark btn-sm" id="np-client-create">Créer</button>
           </div>
         </div>
+        <div class="field"><label>Contact chez le client * <small class="np-sub">— destinataire de la propale, pré-rempli depuis la fiche client</small></label>
+          <div class="np-contact">
+            <input id="np-c-first" placeholder="Prénom" autocomplete="off" value="${esc(prop?.contact_first_name ?? '')}" />
+            <input id="np-c-last" placeholder="Nom" autocomplete="off" value="${esc(prop?.contact_last_name ?? '')}" />
+            <input id="np-c-email" type="email" placeholder="email@client.fr" autocomplete="off" value="${esc(prop?.contact_email ?? '')}" />
+          </div>
+        </div>
+        <div class="field"><label>Avis signés par <small class="np-sub">— votre prénom, affiché avec vos avis sur chaque profil</small></label><input id="np-reviewer" maxlength="60" placeholder="ex. Hugo" value="${esc(prop?.reviewer_name ?? reviewerGuess())}" /></div>
         <div class="field"><label>Introduction (visible par le client)</label><textarea id="np-intro" placeholder="Suite à nos échanges, voici les profils que nous vous proposons…">${esc(prop?.intro ?? '')}</textarea></div>
         </div><div class="np-head-side">
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
@@ -1084,14 +1092,22 @@ import Base from '../layouts/Base.astro';
         </div>
         </div></div>
         <h4 style="margin: 18px 0 8px;">Profils — TJM client = TJM freelance + marge</h4>
-        <div class="np-add">
-          <input id="np-search" type="search" placeholder="+ Ajouter un profil : nom ou métier…" autocomplete="off" />
-          <div id="np-results" class="np-results" hidden></div>
+        <div class="np-finder">
+          <input id="np-search" type="search" placeholder="🔎 Rechercher des talents : compétences, métier, techno, client, nom… (ex. « react senior », « SEA e-commerce »)" autocomplete="off" />
+          <div class="np-fchips">
+            <select id="npf-group"><option value="">Toutes les familles</option>${state.groups.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select>
+            <label class="chk"><input type="checkbox" id="npf-dispo" /> Disponibles</label>
+            <label class="chk"><input type="checkbox" id="npf-stars" /> ★ 4+</label>
+            <label class="chk"><input type="checkbox" id="npf-en" /> Anglais</label>
+            <label class="chk" title="Chercher aussi dans le texte intégral des CV"><input type="checkbox" id="npf-cv" checked /> Dans les CV</label>
+          </div>
+          <p id="np-fmeta" class="np-fmeta"></p>
+          <div id="np-results" class="np-results"></div>
         </div>
         ${prop ? `<p class="np-listing"><button type="button" class="btn btn-outline btn-sm" id="np-listing">🔎 Chercher dans le listing${hasFilters(prop.search_filters) ? ' (avec les filtres de cette propale)' : ''}</button></p>` : ''}
         ${pendingSel.length ? `<p style="margin:8px 0 0;"><button type="button" class="btn btn-outline btn-sm" id="np-addsel">+ Ajouter ${pendingSel.length > 1 ? `les ${pendingSel.length} profils` : 'le profil'} de ma sélection</button></p>` : ''}
         <div id="np-lines"></div>
-        <p id="np-empty" class="np-hint" style="margin-top:10px;">Aucun profil pour l'instant : cherchez-en un ci-dessus.</p>
+        <p id="np-empty" class="np-hint" style="margin-top:10px;">Aucun profil pour l'instant : recherchez des talents ci-dessus.</p>
         <p id="np-warn" class="np-warn" hidden></p>
         <button class="btn btn-dark" id="np-save">${prop ? 'Enregistrer les modifications' : 'Créer la propale'}</button>
         <p id="np-msg" style="font-size:13px; color:var(--ink-faint); margin-top:10px;"></p>`;
@@ -1099,21 +1115,25 @@ import Base from '../layouts/Base.astro';
       f.scrollTop = 0;
       lines.forEach((l) => $('np-lines').insertAdjacentHTML('beforeend', lineHtml(l)));
       bindPropForm(f, pendingSel);
+      fillContactFromClient(false);
+      formSearch();
+      loadFinderIndex().catch(() => {}); // index prêt avant la première frappe
       applyMarge(true);
       if (added) f.querySelector('.np-line:last-child')?.scrollIntoView({ block: 'center' });
     }
 
+    // Le client voit le CV de la fiche ; s'il n'y en a pas, on peut en déposer un ici.
     function cvHtml(l) {
+      if (l.cvOrig) return `CV ✓ <button type="button" class="np-link" data-np-cvview>voir</button>`;
       return l.cvAnon
-        ? `CV anonymisé ✓ <button type="button" class="np-link" data-np-cvview>voir</button> · <label class="np-link">remplacer<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`
-        : `<span class="np-cv-missing">CV anonymisé manquant</span> · <label class="np-link">déposer (PDF)<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`;
+        ? `CV déposé ✓ <button type="button" class="np-link" data-np-cvview>voir</button> · <label class="np-link">remplacer<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`
+        : `<span class="np-cv-missing">Pas de CV sur la fiche</span> · <label class="np-link">déposer (PDF)<input type="file" accept="application/pdf" class="np-cvfile" hidden /></label>`;
     }
 
     // Résumé replié de ce que le client verra pour ce profil.
     const presState = (l) => [
-      l.note ? 'note ✓' : 'sans note',
       l.hl ? 'points clés ✓' : 'sans points clés',
-      l.showCv ? 'CV d\'origine' : (l.cvAnon ? 'CV anonymisé ✓' : 'pas de CV'),
+      l.cvOrig || l.cvAnon ? 'CV ✓' : 'pas de CV',
     ].join(' · ');
 
     function lineHtml(l) {
@@ -1132,9 +1152,15 @@ import Base from '../layouts/Base.astro';
             <label class="np-mini">Jours<input class="np-days" type="number" value="${esc(l.days)}" min="0.5" max="365" step="0.5" title="Nombre de jours sur la mission (0,5 à 365)" /></label>
           </div>
           <label class="chk np-inc-row" title="Décoché : le profil apparaît « En option » chez le client, hors budget tant qu'il ne le coche pas"><input type="checkbox" class="np-inc"${l.included ? ' checked' : ''} /> Compté dans le budget</label>
+          <div class="np-avis">
+            <div class="np-avis-head">
+              <span>Votre avis <em>— visible par le client</em></span>
+              <span class="np-stars" role="radiogroup" aria-label="Note de l'expert sur 5">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="np-star${l.rating >= n ? ' on' : ''}" data-np-star="${n}" title="${n}/5${l.rating === n ? ' (cliquer pour retirer)' : ''}" aria-label="${n} sur 5">★</button>`).join('')}</span>
+            </div>
+            <textarea class="np-note" rows="3" maxlength="800" placeholder="Pourquoi ce profil ? En quoi il répond au besoin du client : missions similaires, expertise, savoir-être…">${esc(l.note)}</textarea>
+          </div>
           <details class="np-more">
             <summary>Présentation au client <span class="np-more-state">${presState(l)}</span></summary>
-            <textarea class="np-note" rows="2" maxlength="600" placeholder="Pourquoi ce profil ? (visible par le client)">${esc(l.note)}</textarea>
             <div class="np-hl-head">
               <span>Points clés du CV <em>— visibles dans la liste des profils</em></span>
               <button type="button" class="np-link" data-np-hl title="Brouillon tiré du texte du CV : email, téléphone, liens et nom retirés">Pré-remplir depuis le CV</button>
@@ -1142,7 +1168,6 @@ import Base from '../layouts/Base.astro';
             <textarea class="np-hl" rows="4" maxlength="1200" placeholder="Une ligne par point : compétences, missions marquantes, formation, certifications…">${esc(l.hl)}</textarea>
             <div class="np-line-opts">
               <span class="np-cv">${cvHtml(l)}</span>
-              <label class="chk" title="${l.cvOrig ? 'Le client verra le CV complet, avec le nom du freelance' : 'Aucun CV d\'origine sur la fiche'}"><input type="checkbox" class="np-orig"${l.showCv ? ' checked' : ''}${l.cvOrig ? '' : ' disabled'} /> Montrer le CV d'origine (nominatif)</label>
             </div>
           </details>
         </div>`;
@@ -1156,7 +1181,6 @@ import Base from '../layouts/Base.astro';
       if (!row || !l) return;
       l.note = row.querySelector('.np-note').value.trim();
       l.hl = row.querySelector('.np-hl').value.trim();
-      l.showCv = row.querySelector('.np-orig').checked;
       row.querySelector('.np-more-state').textContent = presState(l);
     }
 
@@ -1200,6 +1224,25 @@ import Base from '../layouts/Base.astro';
       applyMarge(false);
     }
 
+    // Signature des avis : dernier prénom saisi sur ce navigateur, sinon déduit de l'email (hugo@… → Hugo).
+    function reviewerGuess() {
+      try { const v = localStorage.getItem('talents-reviewer'); if (v) return v; } catch {}
+      const local = String(state.userEmail ?? '').split('@')[0].split(/[._-]/)[0];
+      return local.length > 2 ? local[0].toUpperCase() + local.slice(1).toLowerCase() : '';
+    }
+
+    // Contact de la fiche client → champs vides du formulaire (« Prénom Nom » découpé au 1er espace).
+    function fillContactFromClient(onChange) {
+      const c = [...state.clients, ...state.archivedClients].find((x) => x.id === $('np-client')?.value);
+      if (!c) return;
+      const [first, ...rest] = String(c.contact_name ?? '').trim().split(/\s+/);
+      const set = (id, v) => { const el = $(id); if (el && v && (onChange || !el.value.trim())) el.value = v; };
+      if (onChange && !c.contact_name && !c.contact_email) return;
+      set('np-c-first', first);
+      set('np-c-last', rest.join(' '));
+      set('np-c-email', c.contact_email);
+    }
+
     function bindPropForm(f, pendingSel) {
       // Délégation posée par affectation : rouvrir le formulaire ne cumule pas les écouteurs.
       f.onclick = async (e) => {
@@ -1241,13 +1284,13 @@ import Base from '../layouts/Base.astro';
           area.value = draft.slice(0, 1200);
           refreshPres(area);
           area.focus();
-          toast('Brouillon ajouté — relisez-le : rien ne doit permettre d\'identifier le freelance.');
+          toast('Brouillon ajouté — relisez-le et allégez-le avant d\'enregistrer.');
           return;
         }
         const cv = e.target.closest('[data-np-cvview]');
         if (cv) {
           const l = lineOf(cv);
-          const u = await docUrl(l?.cvAnon);
+          const u = await docUrl(l?.cvOrig || l?.cvAnon);
           if (u) window.open(u, '_blank', 'noopener'); else toastErr('CV introuvable.');
           return;
         }
@@ -1256,13 +1299,26 @@ import Base from '../layouts/Base.astro';
           const p = searchHits.get(add.dataset.npAdd);
           if (!p || formCtx.lines.some((l) => l.profileId === p.id)) return;
           addLines([newLine(p, p)]);
-          $('np-search').value = '';
-          $('np-results').hidden = true;
-          $('np-search').focus();
+          renderFinder(formCtx.finderWords);
+          toast(`${p.name ?? 'Profil'} ajouté en bas de la propale ✓`);
+          return;
         }
+        const star = e.target.closest('[data-np-star]');
+        if (star) {
+          const l = lineOf(star);
+          if (!l) return;
+          const n = Number(star.dataset.npStar);
+          l.rating = l.rating === n ? null : n;
+          formCtx.dirty = true;
+          star.parentElement.querySelectorAll('.np-star').forEach((b) => b.classList.toggle('on', l.rating >= Number(b.dataset.npStar)));
+          return;
+        }
+        const fiche = e.target.closest('[data-np-fiche]');
+        if (fiche) return openProfile(fiche.dataset.npFiche);
+        if (e.target.closest('[data-np-more]')) { formCtx.finderShown += 12; return renderFinder(formCtx.finderWords); }
       };
       f.oninput = (e) => {
-        if (e.target.id !== 'np-search') formCtx.dirty = true;
+        if (e.target.id !== 'np-search' && !e.target.id?.startsWith('npf-')) formCtx.dirty = true;
         if (e.target.id === 'np-marge') return applyMarge(false);
         if (e.target.matches('.np-note, .np-hl')) return refreshPres(e.target);
         if (e.target.classList.contains('np-tjm')) {
@@ -1272,20 +1328,21 @@ import Base from '../layouts/Base.astro';
         }
         if (e.target.id === 'np-search') {
           clearTimeout(searchDeb);
-          searchDeb = setTimeout(() => formSearch(e.target.value), 250);
+          searchDeb = setTimeout(formSearch, 250);
         }
       };
       f.onchange = async (e) => {
         const t = e.target;
+        if (t.id?.startsWith('npf-')) return formSearch();
         if (t.id !== 'np-search') formCtx.dirty = true;
         // Jours : la valeur affichée est celle qui sera enregistrée (0,5 à 365).
         if (t.classList.contains('np-days')) { t.value = clampDays(t.value) ?? 10; return; }
+        if (t.id === 'np-client') { fillContactFromClient(true); return; }
         if (t.id === 'np-pw-on') {
           $('np-password').hidden = !t.checked;
           if (t.checked && !$('np-password').value.trim()) $('np-password').value = genPassword();
           return;
         }
-        if (t.classList.contains('np-orig')) return refreshPres(t);
         if (t.classList.contains('np-cvfile')) return uploadCv(t);
       };
       $('np-save').addEventListener('click', () => busy($('np-save'), saveProposal));
@@ -1317,33 +1374,161 @@ import Base from '../layouts/Base.astro';
       }));
     }
 
-    // Recherche de profils dans le formulaire (nom ou métier).
+    // Moteur de recherche du formulaire de propale. Index local des fiches (chargé
+    // une fois par session) : plusieurs mots, sans accents, préfixes (« dev » trouve
+    // « Développeur »), dans le nom, le métier, la séniorité, la famille, les
+    // compétences et les références ; plus le texte intégral des CV (recherche
+    // plein-texte Supabase, mot par mot). Tous les mots doivent être trouvés quelque part.
     let searchDeb = null;
     let formSearchSeq = 0;
     const searchHits = new Map();
-    async function formSearch(raw) {
+    const fold = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const plain = (h) => String(h ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+    let finderIndex = null;
+    const cvHitCache = new Map();
+    async function loadFinderIndex() {
+      if (finderIndex) return finderIndex;
+      const rows = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await sb.from('profiles')
+          .select('id, name, job, photo_url, experience, stars, fluent_english, disponible, dispo_from, tjm_free, tarif_jour, job_group_id, cv_url, cv_anonyme_url, preferences_html, reference_html')
+          .order('id').range(from, from + 999);
+        if (error) throw error;
+        rows.push(...(data ?? []));
+        if (!data || data.length < 1000) break;
+      }
+      const gName = new Map(state.groups.map((g) => [g.id, g.name]));
+      finderIndex = rows.map((p) => {
+        const skills = plain(p.preferences_html);
+        const refs = plain(p.reference_html);
+        delete p.preferences_html; delete p.reference_html;
+        return {
+          p, skills, refs,
+          f: [
+            [fold(p.name), 6], [fold(p.job), 5], [fold(p.experience), 3],
+            [fold(gName.get(p.job_group_id)), 2], [fold(skills), 3], [fold(refs), 2],
+          ],
+        };
+      });
+      return finderIndex;
+    }
+    // Ids des profils dont le CV contient ce mot (plein-texte français, avec racines).
+    async function cvIds(word) {
+      if (cvHitCache.has(word)) return cvHitCache.get(word);
+      const { data } = await sb.from('profiles').select('id').filter('cv_fts', 'wfts(french)', word).limit(2000);
+      const set = new Set((data ?? []).map((r) => r.id));
+      cvHitCache.set(word, set);
+      return set;
+    }
+    const SENIORITY = new Set(['junior', 'jr', 'confirme', 'confirmee', 'senior', 'sr', 'expert', 'experte', 'lead']);
+    const isDispo = (p) => p.disponible || (p.dispo_from && new Date(p.dispo_from) <= new Date());
+    function wordScore(fields, w) {
+      let best = 0;
+      const re = new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+      // Mot entier > début de mot (« dev » → développeur) > ailleurs dans un mot :
+      // « java » classe les profils Java avant les profils Javascript.
+      const whole = new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
+      let sum = 0;
+      for (const [txt, weight] of fields) {
+        if (!txt || !txt.includes(w)) continue;
+        const sc = whole.test(txt) ? weight : re.test(txt) ? weight * 0.6 : weight * 0.25;
+        best = Math.max(best, sc);
+        sum += sc;
+      }
+      // Bonus quand le mot revient dans plusieurs rubriques (métier + compétences…).
+      return best ? best + (sum - best) * 0.25 : 0;
+    }
+    function snippet(text, words) {
+      const ft = fold(text);
+      const i = words.map((w) => ft.indexOf(w)).filter((n) => n >= 0).sort((a, b) => a - b)[0];
+      if (i === undefined) return '';
+      const start = Math.max(0, i - 40);
+      return (start ? '…' : '') + text.slice(start, start + 130).trim() + (start + 130 < text.length ? '…' : '');
+    }
+    async function formSearch() {
       const seq = ++formSearchSeq;
       const box = $('np-results');
-      const text = String(raw ?? '').replace(/[(),%]/g, ' ').trim();
-      if (text.length < 2) { box.hidden = true; return; }
-      const { data, error } = await sb.from('profiles')
-        .select('id, name, job, tjm_free, tarif_jour, cv_url, cv_anonyme_url, disponible, dispo_from')
-        .or(`name.ilike.%${text}%,job.ilike.%${text}%`)
-        .order('stars', { ascending: false, nullsFirst: false }).order('name')
-        .limit(8);
+      const meta = $('np-fmeta');
+      if (!box) return;
+      const words = [...new Set(fold($('np-search').value).split(/[^a-z0-9+#.]+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter((w) => w.length >= 2))].slice(0, 6);
+      const fGroup = $('npf-group').value;
+      const fDispo = $('npf-dispo').checked, fStars = $('npf-stars').checked, fEn = $('npf-en').checked, inCv = $('npf-cv').checked;
+      if (!words.length && !fGroup && !fDispo && !fStars && !fEn) {
+        box.innerHTML = ''; meta.textContent = 'Tapez des mots-clés ou choisissez un filtre : les meilleurs profils s\'affichent ici.';
+        return;
+      }
+      meta.textContent = 'Recherche…';
+      let idx, cvSets;
+      try {
+        [idx, cvSets] = await Promise.all([loadFinderIndex(), inCv ? Promise.all(words.map(cvIds)) : Promise.resolve(words.map(() => new Set()))]);
+      } catch (err) {
+        if (seq === formSearchSeq) meta.textContent = 'Recherche impossible : ' + (err.message ?? err);
+        return;
+      }
       if (seq !== formSearchSeq || !$('np-results')) return;
-      if (error) { box.innerHTML = `<p class="np-hint">Recherche impossible : ${esc(error.message)}</p>`; box.hidden = false; return; }
-      (data ?? []).forEach((p) => searchHits.set(p.id, p));
-      box.innerHTML = (data ?? []).map((p) => {
+      const hits = [];
+      for (const e of idx) {
+        const p = e.p;
+        if (fGroup && p.job_group_id !== fGroup) continue;
+        if (fDispo && !isDispo(p)) continue;
+        if (fStars && !(p.stars >= 4 && p.stars <= 5)) continue;
+        if (fEn && !p.fluent_english) continue;
+        let score = 0, cvOnly = [], ok = true;
+        words.forEach((w, i) => {
+          // Séniorité : un critère (filtre), pas ce qui fait la pertinence.
+          const sc = SENIORITY.has(w) ? (wordScore(e.f, w) ? 1 : 0) : wordScore(e.f, w);
+          if (sc) score += sc;
+          else if (cvSets[i].has(p.id)) { score += 1; cvOnly.push(w); }
+          else ok = false;
+        });
+        if (!ok) continue;
+        score += (p.stars > 0 && p.stars <= 5 ? p.stars * 0.15 : 0) + (isDispo(p) ? 0.5 : 0);
+        hits.push({ e, score, cvOnly });
+      }
+      hits.sort((a, b) => b.score - a.score || fold(a.e.p.name).localeCompare(fold(b.e.p.name)));
+      formCtx.finderHits = hits;
+      formCtx.finderShown = 12;
+      renderFinder(words);
+    }
+    function renderFinder(words) {
+      const box = $('np-results');
+      const hits = formCtx.finderHits ?? [];
+      const shown = hits.slice(0, formCtx.finderShown);
+      $('np-fmeta').textContent = hits.length
+        ? `${hits.length} profil${hits.length > 1 ? 's' : ''} — les plus pertinents en premier`
+        : 'Aucun profil ne correspond : retirez un mot-clé ou un filtre.';
+      shown.forEach(({ e }) => searchHits.set(e.p.id, e.p));
+      const hlw = (t) => {
+        let out = esc(t);
+        words?.forEach((w) => {
+          if (w.length < 3) return;
+          out = out.replace(new RegExp(`(${[...w].map((c) => `${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\u0300-\\u036f]*`).join('')})`, 'gi'), '<mark>$1</mark>');
+        });
+        return out;
+      };
+      box.innerHTML = shown.map(({ e, cvOnly }) => {
+        const p = e.p;
         const inProp = formCtx.lines.some((l) => l.profileId === p.id);
-        return `<button type="button" class="np-hit" data-np-add="${p.id}"${inProp ? ' disabled' : ''}>
-          <strong>${esc(p.name)}</strong> <span>${esc(p.job ?? '')}${tjmOf(p) ? ` · ${tjmOf(p)} €/j` : ''}${p.cv_anonyme_url ? ' · CV anonymisé' : ''}${inProp ? ' · déjà dans la propale' : ''}</span>
-        </button>`;
-      }).join('') || '<p class="np-hint" style="margin:8px;">Aucun profil trouvé.</p>';
-      box.hidden = false;
+        const ws = words ?? [];
+        const sn = ws.length ? (snippet(e.skills, ws) || snippet(e.refs, ws)) : e.skills.slice(0, 130);
+        return `<div class="np-hit2${inProp ? ' in' : ''}">
+          ${p.photo_url ? `<img src="${esc(p.photo_url)}" alt="" loading="lazy" />` : `<span class="avatar-fallback">${esc((p.name ?? '?')[0])}</span>`}
+          <div class="np-hit2-main">
+            <p><strong>${hlw(p.name ?? '')}</strong> · ${hlw(p.job ?? '')}${p.experience ? ` · <span>${esc(p.experience)}</span>` : ''}</p>
+            <p class="np-hit2-meta">${dispoPill(p)}${p.stars > 0 && p.stars <= 5 ? ` <span>★ ${p.stars}</span>` : ''}${tjmOf(p) ? ` <span>${tjmOf(p)} €/j freelance</span>` : ''}${p.fluent_english ? ' <span>EN</span>' : ''}${p.cv_url || p.cv_anonyme_url ? '' : ' <span class="np-cv-missing">pas de CV</span>'}</p>
+            ${sn ? `<p class="np-hit2-sn">${hlw(sn)}</p>` : ''}
+            ${cvOnly.length ? `<p class="np-hit2-cv">📄 « ${esc(cvOnly.join(' », « '))} » trouvé dans le CV</p>` : ''}
+          </div>
+          <div class="np-hit2-act">
+            <button type="button" class="btn ${inProp ? 'btn-outline' : 'btn-dark'} btn-sm" data-np-add="${p.id}"${inProp ? ' disabled' : ''}>${inProp ? '✓ Dans la propale' : '+ Ajouter'}</button>
+            <button type="button" class="np-link" data-np-fiche="${p.id}">Voir la fiche</button>
+          </div>
+        </div>`;
+      }).join('') + (hits.length > shown.length ? `<p style="text-align:center;margin:10px 0 0;"><button type="button" class="btn btn-outline btn-sm" data-np-more>Afficher plus (${hits.length - shown.length} autres)</button></p>` : '');
+      formCtx.finderWords = words;
     }
 
-    // Dépôt du CV anonymisé : enregistré tout de suite sur la fiche du freelance
+    // Dépôt d'un CV pour un profil qui n'en a pas : enregistré tout de suite sur la fiche du freelance
     // (réutilisé dans ses prochaines propales).
     async function uploadCv(input) {
       const l = lineOf(input);
@@ -1362,7 +1547,7 @@ import Base from '../layouts/Base.astro';
       formCtx.lines.filter((x) => x.profileId === l.profileId).forEach((x) => { x.cvAnon = `docs-internes/${path}`; });
       span.innerHTML = cvHtml(l);
       refreshPres(span);
-      toast('CV anonymisé enregistré sur la fiche ✓');
+      toast('CV enregistré sur la fiche ✓');
     }
 
     async function saveProposal() {
@@ -1370,6 +1555,17 @@ import Base from '../layouts/Base.astro';
       const { prop, removed } = formCtx;
       const title = $('np-title').value.trim();
       if (!title) { msg.textContent = 'Le titre est requis.'; return; }
+      const contact = {
+        contact_first_name: $('np-c-first').value.trim() || null,
+        contact_last_name: $('np-c-last').value.trim() || null,
+        contact_email: $('np-c-email').value.trim().toLowerCase() || null,
+      };
+      if (!contact.contact_first_name || !contact.contact_last_name || !contact.contact_email) {
+        msg.textContent = 'Indiquez le prénom, le nom et l\'email du contact chez le client.';
+        $(!contact.contact_first_name ? 'np-c-first' : !contact.contact_last_name ? 'np-c-last' : 'np-c-email').focus();
+        return;
+      }
+      if (!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(contact.contact_email)) { msg.textContent = 'Email du contact invalide.'; $('np-c-email').focus(); return; }
       const rows = [...document.querySelectorAll('#prop-form .np-line')].map((el, i) => {
         const l = lineOf(el);
         const tjm = Number(el.querySelector('.np-tjm').value);
@@ -1389,9 +1585,9 @@ import Base from '../layouts/Base.astro';
             days_week: clampDays(el.querySelector('.np-days').value) ?? 10,
             sort: i,
             note: el.querySelector('.np-note').value.trim() || null,
+            rating: lineOf(el)?.rating ?? null,
             highlights: el.querySelector('.np-hl').value.replace(/\r\n?/g, '\n').trim() || null,
             included: el.querySelector('.np-inc').checked,
-            show_original_cv: el.querySelector('.np-orig').checked,
           },
         };
       });
@@ -1411,7 +1607,17 @@ import Base from '../layouts/Base.astro';
         start_date: $('np-start').value || null,
         password: pwOn ? pw : null,
         client_can_edit_days: $('np-days-edit').checked,
+        reviewer_name: $('np-reviewer').value.trim() || null,
+        ...contact,
       };
+      try { if (fields.reviewer_name) localStorage.setItem('talents-reviewer', fields.reviewer_name); } catch {}
+      // Fiche client sans contact : on y garde celui-ci pour les prochaines propales.
+      const cl = state.clients.find((c) => c.id === fields.client_id);
+      if (cl && !cl.contact_email) {
+        const contact_name = `${contact.contact_first_name} ${contact.contact_last_name}`;
+        const { error: ce } = await sb.from('clients').update({ contact_name, contact_email: contact.contact_email }).eq('id', cl.id);
+        if (!ce) Object.assign(cl, { contact_name, contact_email: contact.contact_email });
+      }
       // Profils venus du listing : on garde les filtres utilisés, pour y revenir plus tard.
       if (rows.some((r) => r.fromSel) && hasFilters(getFilters())) fields.search_filters = getFilters();
       if (prop) return updateProposal(prop, fields, rows, removed, msg);
@@ -1438,7 +1644,7 @@ import Base from '../layouts/Base.astro';
       state.showArchProps = false; $('props-arch').checked = false;
       document.querySelector('[data-tab="propales"]').click(); // recharge la liste
       loadClients(); // compteurs de propales par client
-      showShare({ ...created, ...fields }, rows.map((r) => r.item), 'Propale créée ✓');
+      showShare({ ...created, ...fields }, rows.map((r) => ({ ...r.item, name: r.name })), 'Propale créée ✓');
     }
 
     // Modification d'une propale existante. Trois requêtes, chacune atomique et rejouable :
@@ -1459,7 +1665,7 @@ import Base from '../layouts/Base.astro';
       if (rows.some((r) => r.fromSel)) { state.selection.clear(); renderSelection(); }
       await loadProposals();
       loadClients();
-      showShare({ ...prop, ...fields }, rows.map((r) => r.item),
+      showShare({ ...prop, ...fields }, rows.map((r) => ({ ...r.item, name: r.name })),
         (fields.password ?? '') !== (prop.password ?? '') && fields.password
           ? 'Propale mise à jour ✓ — même lien, nouveau mot de passe'
           : 'Propale mise à jour ✓ — même lien');
@@ -1469,18 +1675,19 @@ import Base from '../layouts/Base.astro';
     function shareText(prop, items) {
       const lines = [...items].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)).map((it, i) => {
         const role = it.role_label || it.profiles?.job || '';
+        const who = String(it.name || it.profiles?.name || '').trim() || `Consultant ${i + 1}`;
         const days = clampDays(it.days_week) ?? 10;
         const tjm = Number(it.tjm) > 0 ? Number(it.tjm) : 0;
-        return `• Consultant ${i + 1}${role ? ` — ${role}` : ''} : ${days} jour${days >= 2 ? 's' : ''}${tjm ? ` à ${tjm} € HT/jour` : ', sur devis'}${it.included === false ? ' (en option)' : ''}`;
+        return `• ${who}${role ? ` — ${role}` : ''} : ${days} jour${days >= 2 ? 's' : ''}${tjm ? ` à ${tjm} € HT/jour` : ', sur devis'}${it.included === false ? ' (en option)' : ''}`;
       });
       return [
-        'Bonjour,',
+        prop.contact_first_name ? `Bonjour ${prop.contact_first_name},` : 'Bonjour,',
         '',
         `Comme convenu, voici les profils que nous vous proposons pour « ${prop.title} » :`,
         '',
         ...lines,
         '',
-        'Sur cette page, vous retrouverez leurs références et leurs CV. Cochez les profils qui vous intéressent pour voir le budget estimé et nous demander des entretiens en un clic :',
+        'Sur cette page, vous retrouverez leur parcours, leurs références et leurs CV. Cochez les profils qui vous intéressent pour voir le budget estimé et nous demander des entretiens en un clic :',
         `${location.origin}/p/${prop.token}`,
         '',
         'Bien à vous,',
@@ -1500,6 +1707,7 @@ import Base from '../layouts/Base.astro';
           <button type="button" class="btn btn-outline btn-sm" id="sh-link">Copier le lien seul</button>
           <a class="btn btn-outline btn-sm" id="sh-preview" target="_blank" rel="noopener" href="${location.origin}/p/${esc(prop.token)}">Aperçu client</a>
         </div>
+        ${prop.contact_email ? `<p class="np-share-mail"><button type="button" class="btn btn-blue btn-sm" id="sh-mail">✉️ Ouvrir dans ma messagerie</button> <span>à ${esc([prop.contact_first_name, prop.contact_last_name].filter(Boolean).join(' '))} &lt;${esc(prop.contact_email)}&gt;</span></p>` : ''}
         ${pw ? `<div class="np-share-pw">
             <span>🔒 Mot de passe : <strong>${esc(pw)}</strong></span>
             <button type="button" class="btn btn-outline btn-sm" id="sh-pw">Copier le mot de passe</button>
@@ -1514,6 +1722,10 @@ import Base from '../layouts/Base.astro';
         if (e.target.closest('#sh-copy')) return copy($('sh-msg').value, 'Message copié ✓');
         if (e.target.closest('#sh-link')) return copy(`${location.origin}/p/${prop.token}`, 'Lien copié ✓');
         if (e.target.closest('#sh-pw')) return copy(pw, 'Mot de passe copié ✓');
+        if (e.target.closest('#sh-mail')) {
+          const subject = `Proposition de profils — ${prop.title}`;
+          location.href = `mailto:${encodeURIComponent(prop.contact_email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent($('sh-msg').value)}`;
+        }
       };
       f.oninput = null;
       f.onchange = null;
@@ -1521,7 +1733,7 @@ import Base from '../layouts/Base.astro';
 
     async function openShare(id) {
       const { data, error } = await sb.from('proposals')
-        .select('id, token, title, password, proposal_items(role_label, tjm, days_week, sort, included, profiles(job))')
+        .select('id, token, title, password, contact_first_name, contact_last_name, contact_email, proposal_items(role_label, tjm, days_week, sort, included, profiles(name, job))')
         .eq('id', id).single();
       if (error) return toastErr('Propale non chargée : ' + error.message);
       showShare(data, data.proposal_items ?? [], 'Message pour le client');

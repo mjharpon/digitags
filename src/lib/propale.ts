@@ -33,28 +33,6 @@ export async function hasAccess(
   return { ok, expected };
 }
 
-// Lien de téléchargement d'un document : les fichiers privés (chemin nu
-// « bucket/clé ») reçoivent un lien signé valable 7 jours ; une adresse
-// http(s) complète est rendue telle quelle.
-export async function docLink(url: string, key: string, value?: string | null) {
-  if (!value) return null;
-  if (/^https?:\/\//.test(value)) return value;
-  const [bucket, ...rest] = value.split('/');
-  if (!bucket || !rest.length) return null;
-  try {
-    const res = await fetch(`${url}/storage/v1/object/sign/${bucket}/${rest.map(encodeURIComponent).join('/')}`, {
-      method: 'POST',
-      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ expiresIn: 7 * 24 * 3600 }),
-    });
-    if (!res.ok) return null;
-    const { signedURL } = await res.json();
-    return signedURL ? `${url}/storage/v1${signedURL}` : null;
-  } catch {
-    return null;
-  }
-}
-
 // Jours : mêmes bornes que l'outil interne (0,5 à 365).
 export const clampDays = (v: unknown, fallback = 10) => {
   const n = Number(String(v ?? '').replace(',', '.'));

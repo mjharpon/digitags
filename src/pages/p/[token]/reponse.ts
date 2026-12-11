@@ -31,13 +31,15 @@ export const POST: APIRoute = async ({ params, request, locals, cookies }) => {
   // Piège anti-robots : champ caché qui doit rester vide.
   if (body?.website) return json(200, { ok: true });
 
-  const [proposal] = await rest(`proposals?select=id,title,password,client_name,client_can_edit_days,clients(name)&token=eq.${token}&archived=eq.false&limit=1`);
+  const [proposal] = await rest(`proposals?select=id,title,password,client_name,client_can_edit_days,contact_first_name,contact_last_name,contact_email,clients(name)&token=eq.${token}&archived=eq.false&limit=1`);
   if (!proposal) return json(404, { ok: false, error: 'Cette proposition n\'est plus disponible.' });
   const access = await hasAccess(proposal, token, cookies.get(pwCookieName(proposal.id))?.value);
   if (!access.ok) return json(403, { ok: false, error: 'Accès expiré — rechargez la page et saisissez à nouveau le mot de passe.' });
 
-  const name = String(body?.name ?? '').trim();
-  const email = String(body?.email ?? '').trim();
+  // Champs vides : contact saisi par l'équipe à la création de la propale.
+  const name = String(body?.name ?? '').trim()
+    || [proposal.contact_first_name, proposal.contact_last_name].filter(Boolean).join(' ').trim();
+  const email = String(body?.email ?? '').trim() || String(proposal.contact_email ?? '').trim();
   const message = String(body?.message ?? '').replace(/\r\n?/g, '\n').trim();
   const start = /^\d{4}-\d{2}-\d{2}$/.test(String(body?.start ?? '')) ? String(body.start) : null;
   if (!name || name.length > 120) return json(400, { ok: false, error: 'Indiquez votre nom.' });
