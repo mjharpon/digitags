@@ -284,8 +284,9 @@ import Base from '../layouts/Base.astro';
       }
     });
     // Lien « Modifier cette propale » de l'aperçu client : gardé le temps de la connexion.
-    const editFromHash = (location.hash.match(/^#edit=([0-9a-f-]{36})$/) ?? [])[1];
-    if (editFromHash) sessionStorage.setItem('talents-edit', editFromHash);
+    // Lien de l'email « demande d'entretiens » : #reponses=<id> ouvre directement les demandes reçues.
+    const hashLink = location.hash.match(/^#(edit|reponses)=([0-9a-f-]{36})$/);
+    if (hashLink) sessionStorage.setItem('talents-edit', `${hashLink[1]}:${hashLink[2]}`);
 
     async function init() {
       const { data: { session } } = await sb.auth.getSession();
@@ -414,11 +415,12 @@ import Base from '../layouts/Base.astro';
       const saved = lastFilters();
       if (hasFilters(saved)) applyFilters(saved); else search(true);
       refreshPropPicker();
-      const editId = sessionStorage.getItem('talents-edit');
-      if (editId) {
+      const link = sessionStorage.getItem('talents-edit');
+      if (link) {
         sessionStorage.removeItem('talents-edit');
+        const [kind, id] = link.includes(':') ? link.split(':') : ['edit', link];
         document.querySelector('[data-tab="propales"]').click();
-        openPropForm(editId);
+        if (kind === 'reponses') openResponses(id); else openPropForm(id);
       }
       loadClients().then(loadProposals);
     }
@@ -661,7 +663,7 @@ import Base from '../layouts/Base.astro';
     }
 
     // Colonnes explicites : select('*') ramenait aussi cv_text (jusqu'à 50 000 caractères).
-    const PROFILE_COLS = 'id, name, job, photo_url, tjm_free, tarif_jour, disponible, dispo_from, experience, stars, fluent_english, dgitags_experience, cdi, salesforce, email, reference_html, preferences_html, formation_html, notes_html, notes_tags_html, cv_url, cv_anonyme_url, portfolio_url, portfolio_pdf_url';
+    const PROFILE_COLS = 'id, name, job, photo_url, tjm_free, tarif_jour, disponible, dispo_from, experience, stars, fluent_english, dgitags_experience, cdi, salesforce, email, reference_html, preferences_html, formation_html, notes_html, notes_tags_html, cv_url, cv_anonyme_url, portfolio_url, portfolio_pdf_url, show_on_website';
     let profileSeq = 0;
     let drawerProfile = null;
 
@@ -672,14 +674,16 @@ import Base from '../layouts/Base.astro';
       if (error) return toastErr('Erreur : ' + error.message);
       [p.cv_url, p.cv_anonyme_url, p.portfolio_pdf_url] = await Promise.all([docUrl(p.cv_url), docUrl(p.cv_anonyme_url), docUrl(p.portfolio_pdf_url)]);
       if (seq !== profileSeq) return;
-      drawerProfile = { id: p.id, name: p.name ?? '', job: p.job ?? '' };
+      drawerProfile = { id: p.id, name: p.name ?? '', job: p.job ?? '', raw: p };
       const d = $('drawer');
       d.innerHTML = `
         <button class="close" id="drawer-close" title="Fermer (Échap)">×</button>
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:14px;">
           ${p.photo_url ? `<img src="${esc(p.photo_url)}" style="width:64px;height:64px;border-radius:12px;object-fit:cover;" alt="" />` : ''}
-          <div><h2>${esc(p.name)}</h2><p class="job">${esc(p.job ?? '')}</p></div>
+          <div style="flex:1;"><h2>${esc(p.name)}</h2><p class="job">${esc(p.job ?? '')}</p></div>
         </div>
+        <p class="drawer-edit-row"><button type="button" class="btn btn-outline btn-sm" id="drawer-edit">✏️ Corriger le descriptif</button>
+          <span>métier, compétences, références, formation — repris dans les nouvelles propales</span></p>
         ${$('prop-form').hidden ? `<div class="drawer-actions"><button class="btn btn-blue btn-sm" id="drawer-sel"></button>${state.propsLite.length ? `<select id="drawer-prop" title="Ajouter ce profil directement à une propale déjà créée"><option value="">+ Ajouter à une propale…</option>${propOptions()}</select>` : ''}</div>` : ''}
         <section><div class="kv">
           <div><span>TJM freelance</span>${p.tjm_free ? p.tjm_free + ' €/j' : '—'}</div>
@@ -694,7 +698,7 @@ import Base from '../layouts/Base.astro';
           <div><span>Email</span>${esc(p.email ?? '—')}</div>
         </div></section>
         ${p.reference_html ? `<section><h4>Références</h4><div class="rich">${p.reference_html}</div></section>` : ''}
-        ${p.preferences_html ? `<section><h4>Préférences</h4><div class="rich">${p.preferences_html}</div></section>` : ''}
+        ${p.preferences_html ? `<section><h4>Compétences</h4><div class="rich">${p.preferences_html}</div></section>` : ''}
         ${p.formation_html ? `<section><h4>Formation</h4><div class="rich">${p.formation_html}</div></section>` : ''}
         ${p.notes_html ? `<section><h4>Notes internes</h4><div class="rich">${p.notes_html}</div></section>` : ''}
         ${p.notes_tags_html ? `<section><h4>Tags</h4><div class="rich">${p.notes_tags_html}</div></section>` : ''}
@@ -713,7 +717,60 @@ import Base from '../layouts/Base.astro';
       drawerProfile = null;
       $('drawer').hidden = true;
     }
+    // ---------- Correction du descriptif d'une fiche (vu par les clients dans les propales) ----------
+    // Texte riche → une ligne par paragraphe / élément de liste ; et retour en <p> échappés.
+    const htmlToLines = (h) => String(h ?? '')
+      .split(/<\/p>|<\/li>|<\/h\d>|<br\s*\/?>|\n/i)
+      .map((l) => plain(l)).filter(Boolean).join('\n');
+    const linesToHtml = (t) => {
+      const lines = String(t ?? '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      return lines.length ? lines.map((l) => `<p>${esc(l)}</p>`).join('') : null;
+    };
+    function editProfileForm() {
+      const p = drawerProfile?.raw;
+      if (!p) return;
+      const d = $('drawer');
+      const exps = [...new Set(['Junior', 'Confirmé', 'Senior', p.experience].filter(Boolean))];
+      d.innerHTML = `
+        <button class="close" id="drawer-close" title="Fermer (Échap)">×</button>
+        <h2 style="margin-bottom:4px;">Corriger le descriptif</h2>
+        <p class="np-hint" style="margin:0 0 14px;">${esc(p.name)} — fiche du freelance, reprise par défaut dans ses propales${p.show_on_website ? ' et sur le site (fiche publiée)' : ''}. Pour ajuster le texte d'une seule propale, passez par « Présentation au client » dans la propale. Le TJM et les notes internes ne sont jamais montrés.</p>
+        <div class="field"><label>Métier (titre affiché)</label><input id="pe-job" maxlength="120" value="${esc(p.job ?? '')}" /></div>
+        <div class="field"><label>Séniorité</label><select id="pe-exp"><option value="">—</option>${exps.map((x) => `<option${x === p.experience ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+        <div class="field"><label>Compétences <small class="np-sub">— une par ligne, ou séparées par des virgules</small></label><textarea id="pe-skills" rows="7">${esc(htmlToLines(p.preferences_html))}</textarea></div>
+        <div class="field"><label>Références clients <small class="np-sub">— un client par ligne (affichés en étiquettes)</small></label><textarea id="pe-refs" rows="6">${esc(htmlToLines(p.reference_html))}</textarea></div>
+        <div class="field"><label>Formation <small class="np-sub">— un diplôme par ligne</small></label><textarea id="pe-form" rows="4">${esc(htmlToLines(p.formation_html))}</textarea></div>
+        <p class="np-hint">Le CV (fichier) n'est pas modifié : seuls ces textes le sont.</p>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="btn btn-dark btn-sm" id="pe-save">Enregistrer</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pe-cancel">Annuler</button>
+        </div>
+        <p id="pe-msg" class="np-hint"></p>`;
+      d.scrollTop = 0;
+      $('pe-job').focus();
+    }
+    async function saveProfileEdit() {
+      const p = drawerProfile?.raw;
+      if (!p) return;
+      const fields = {
+        job: $('pe-job').value.trim() || null,
+        experience: $('pe-exp').value || null,
+        preferences_html: linesToHtml($('pe-skills').value),
+        reference_html: linesToHtml($('pe-refs').value),
+        formation_html: linesToHtml($('pe-form').value),
+      };
+      const { data, error } = await sb.from('profiles').update(fields).eq('id', p.id).select('id');
+      if (error) { $('pe-msg').textContent = 'Erreur : ' + error.message; return; }
+      if (!data?.length) { $('pe-msg').textContent = 'Modification refusée (droits).'; return; }
+      finderIndex = null; // la recherche du formulaire de propale relira les fiches
+      toast('Fiche corrigée ✓ — les propales qui n\'ont pas de texte ajusté pour ce profil la reprennent');
+      openProfile(p.id);
+    }
+
     $('drawer').addEventListener('click', (e) => {
+      if (e.target.closest('#drawer-edit')) return editProfileForm();
+      if (e.target.closest('#pe-cancel')) return drawerProfile && openProfile(drawerProfile.id);
+      if (e.target.closest('#pe-save')) return busy(e.target.closest('#pe-save'), saveProfileEdit);
       if (e.target.closest('#drawer-close')) closeProfile();
       else if (e.target.closest('#drawer-sel') && drawerProfile) toggleSelection(drawerProfile);
     });
@@ -937,6 +994,18 @@ import Base from '../layouts/Base.astro';
       ['Certifications', ['CERTIFICATIONS?', 'Certifications?'], 160],
       ['Langues', ['LANGUES', 'LANGUAGES', 'Langues', 'Languages'], 80],
     ];
+    // Un titre de rubrique est isolé : en capitales sans autre mot en capitales collé
+    // (« INSTITUT DE LANGUES ET DE… » n'en est pas un), ou en début de phrase / suivi de « : ».
+    function isHeader(t, start, end, word) {
+      const before = t.slice(Math.max(0, start - 30), start).trim();
+      const after = t.slice(end, end + 30).trim();
+      const prevWord = (before.match(/(\p{L}+)\W*$/u) ?? [])[1] ?? '';
+      const nextWord = (after.match(/^\W*(\p{L}+)/u) ?? [])[1] ?? '';
+      const caps = (w) => w.length >= 2 && w === w.toUpperCase() && w !== w.toLowerCase();
+      if (caps(word)) return !caps(prevWord) && !caps(nextWord);
+      if (/^:/.test(after)) return true;
+      return !prevWord || /[.:!?•|]\s*$/.test(before);
+    }
     function cvDraft(raw, name, email) {
       let t = String(raw ?? '').replace(/\s+/g, ' ').trim();
       if (t.length < 40) return '';
@@ -965,8 +1034,13 @@ import Base from '../layouts/Base.astro';
       // En-têtes : d'abord en capitales (titres de rubrique), puis en minuscules.
       const found = CV_SECTIONS.map(([label, pats, n], order) => {
         for (const pat of pats) {
-          const m = new RegExp(`(?:^|[^\\p{L}])(${pat})(?=[^\\p{L}]|$)`, 'u').exec(t);
-          if (m) { const start = m.index + m[0].length - m[1].length; return { label, n, order, start, end: start + m[1].length }; }
+          const re = new RegExp(`(?:^|[^\\p{L}])(${pat})(?=[^\\p{L}]|$)`, 'gu');
+          let m;
+          while ((m = re.exec(t))) {
+            const start = m.index + m[0].length - m[1].length;
+            const end = start + m[1].length;
+            if (isHeader(t, start, end, m[1])) return { label, n, order, start, end };
+          }
         }
         return null;
       }).filter(Boolean);
@@ -977,8 +1051,11 @@ import Base from '../layouts/Base.astro';
         let body = t.slice(s.end, next?.start ?? t.length).trim();
         if (s.label === 'Compétences') {
           const seen = new Set();
+          // « Outils SEO : Ahrefs » → Ahrefs ; mots isolés en minuscules (« ainsi », « ramené ») écartés.
           const parts = body.split(/\s*(?:[•·●▪|;,/]|\s[-–]\s)\s*/)
-            .map((x) => x.trim()).filter((x) => x.length >= 2 && x.length <= 40 && /\p{L}/u.test(x))
+            .map((x) => (x.includes(':') ? x.slice(x.lastIndexOf(':') + 1) : x).replace(/\betc\.?$/i, '').trim())
+            .filter((x) => x.length >= 2 && x.length <= 40 && /\p{L}/u.test(x) && x.split(' ').length <= 4)
+            .filter((x) => /\s/.test(x) || x !== x.toLowerCase() || x.length >= 8)
             .filter((x) => !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
           if (parts.length >= 3) body = parts.slice(0, 14).join(', ');
         }
@@ -990,15 +1067,18 @@ import Base from '../layouts/Base.astro';
 
     async function profileFacts(ids) {
       if (!ids.length) return new Map();
-      const { data, error } = await sb.from('profiles').select('id, tjm_free, tarif_jour, cv_url, cv_anonyme_url').in('id', ids);
+      const { data, error } = await sb.from('profiles').select('id, tjm_free, tarif_jour, cv_url, cv_anonyme_url, preferences_html, reference_html, formation_html').in('id', ids);
       if (error) toastErr('Informations des profils non chargées : ' + error.message);
       return new Map((data ?? []).map((p) => [p.id, p]));
     }
     const newLine = (p, facts, extra = {}) => ({
       key: 'l' + (++lineSeq), itemId: null, profileId: p.id, isNew: true,
       name: p.name ?? 'Profil', job: p.job ?? '', role: '', tjm: '', days: 10, note: '', hl: '', rating: null,
-      included: true, showCv: false,
+      included: true,
       base: tjmOf(facts ?? {}) ?? null, cvAnon: facts?.cv_anonyme_url ?? null, cvOrig: facts?.cv_url ?? null,
+      // Textes de la fiche (par défaut côté client) et ajustements propres à cette propale.
+      ficheSkills: htmlToLines(facts?.preferences_html), ficheRefs: htmlToLines(facts?.reference_html), ficheForm: htmlToLines(facts?.formation_html),
+      skills: null, refs: null, form: null,
       ...extra,
     });
 
@@ -1010,7 +1090,7 @@ import Base from '../layouts/Base.astro';
       let already = [];
       if (editId) {
         const { data, error } = await sb.from('proposals')
-          .select('id, token, title, client_id, intro, start_date, password, client_can_edit_days, search_filters, contact_first_name, contact_last_name, contact_email, reviewer_name, proposal_items(id, profile_id, role_label, tjm, days_week, sort, note, highlights, rating, included, show_original_cv, profiles(name, job))')
+          .select('id, token, title, client_id, intro, start_date, password, client_can_edit_days, search_filters, contact_first_name, contact_last_name, contact_email, reviewer_name, proposal_items(id, profile_id, role_label, tjm, days_week, sort, note, highlights, rating, skills_text, refs_text, formation_text, included, profiles(name, job))')
           .eq('id', editId).single();
         if (error) return toastErr('Propale non chargée : ' + error.message);
         prop = data;
@@ -1019,7 +1099,8 @@ import Base from '../layouts/Base.astro';
         lines = items.map((it) => newLine({ id: it.profile_id, name: it.profiles?.name, job: it.profiles?.job }, facts.get(it.profile_id), {
           itemId: it.id, isNew: false,
           role: it.role_label ?? '', tjm: Number(it.tjm) > 0 ? Number(it.tjm) : '', days: clampDays(it.days_week) ?? 10,
-          note: it.note ?? '', hl: it.highlights ?? '', rating: it.rating ?? null, included: it.included !== false, showCv: !!it.show_original_cv,
+          note: it.note ?? '', hl: it.highlights ?? '', rating: it.rating ?? null, included: it.included !== false,
+          skills: it.skills_text ?? null, refs: it.refs_text ?? null, form: it.formation_text ?? null,
         }));
         // Ouverte depuis « Ajouter à une propale » : les profils arrivent déjà dans la liste.
         const toAdd = (opts.add ?? []).filter((s) => !lines.some((l) => l.profileId === s.id));
@@ -1166,6 +1247,14 @@ import Base from '../layouts/Base.astro';
               <button type="button" class="np-link" data-np-hl title="Brouillon tiré du texte du CV : email, téléphone, liens et nom retirés">Pré-remplir depuis le CV</button>
             </div>
             <textarea class="np-hl" rows="4" maxlength="1200" placeholder="Une ligne par point : compétences, missions marquantes, formation, certifications…">${esc(l.hl)}</textarea>
+            <p class="np-adj-hint">Textes vus par le client <em>— modifiables pour cette propale uniquement, la fiche du freelance ne change pas</em></p>
+            ${[['skills', 'ficheSkills', 'Compétences', 'une par ligne ou séparées par des virgules', 5],
+               ['refs', 'ficheRefs', 'Références clients', 'un client par ligne', 4],
+               ['form', 'ficheForm', 'Formation', 'un diplôme par ligne', 3]].map(([k, fk, label, help, rows]) => `
+              <div class="np-adj">
+                <div class="np-hl-head"><span>${label} <em>— ${help}</em>${l[k] !== null ? ' <b class="np-adj-tag">ajusté</b>' : ''}</span>${l[k] !== null ? `<button type="button" class="np-link" data-np-reset="${k}">Revenir au texte de la fiche</button>` : ''}</div>
+                <textarea class="np-adj-${k}" rows="${rows}" maxlength="4000" placeholder="Rien sur la fiche">${esc(l[k] ?? l[fk])}</textarea>
+              </div>`).join('')}
             <div class="np-line-opts">
               <span class="np-cv">${cvHtml(l)}</span>
             </div>
@@ -1298,9 +1387,25 @@ import Base from '../layouts/Base.astro';
         if (add) {
           const p = searchHits.get(add.dataset.npAdd);
           if (!p || formCtx.lines.some((l) => l.profileId === p.id)) return;
-          addLines([newLine(p, p)]);
+          const facts = (await profileFacts([p.id])).get(p.id) ?? p;
+          if (formCtx.lines.some((l) => l.profileId === p.id)) return;
+          addLines([newLine(p, facts)]);
           renderFinder(formCtx.finderWords);
           toast(`${p.name ?? 'Profil'} ajouté en bas de la propale ✓`);
+          return;
+        }
+        const reset = e.target.closest('[data-np-reset]');
+        if (reset) {
+          const l = lineOf(reset);
+          const k = reset.dataset.npReset;
+          const fk = { skills: 'ficheSkills', refs: 'ficheRefs', form: 'ficheForm' }[k];
+          if (!l || !fk) return;
+          l[k] = null;
+          formCtx.dirty = true;
+          const box = reset.closest('.np-adj');
+          box.querySelector('textarea').value = l[fk];
+          box.querySelector('.np-adj-tag')?.remove();
+          reset.remove();
           return;
         }
         const star = e.target.closest('[data-np-star]');
@@ -1587,6 +1692,12 @@ import Base from '../layouts/Base.astro';
             note: el.querySelector('.np-note').value.trim() || null,
             rating: lineOf(el)?.rating ?? null,
             highlights: el.querySelector('.np-hl').value.replace(/\r\n?/g, '\n').trim() || null,
+            // Texte identique à la fiche : rien d'ajusté (la propale suivra les corrections de la fiche).
+            ...Object.fromEntries([['skills_text', 'skills', 'ficheSkills'], ['refs_text', 'refs', 'ficheRefs'], ['formation_text', 'form', 'ficheForm']].map(([col, k, fk]) => {
+              const v = el.querySelector(`.np-adj-${k}`).value.replace(/\r\n?/g, '\n').trim();
+              const l = lineOf(el);
+              return [col, !v && !l?.[fk] ? null : v === (l?.[fk] ?? '').trim() ? null : v];
+            })),
             included: el.querySelector('.np-inc').checked,
           },
         };

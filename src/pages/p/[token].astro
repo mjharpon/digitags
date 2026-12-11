@@ -42,8 +42,10 @@ const contactName = [proposal?.contact_first_name, proposal?.contact_last_name].
 const contactEmail = String(proposal?.contact_email ?? '').trim();
 const knownContact = !!(contactName && contactEmail);
 // Avis de l'expert digitags : signé du prénom saisi dans l'outil.
+// Prénom de signature : « HUGO » ou « hugo » → « Hugo ».
+const niceName = (t: string) => t.replace(/\p{L}+/gu, (w) => (w === w.toUpperCase() || w === w.toLowerCase() ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w));
 const reviewer = String(proposal?.reviewer_name ?? '').trim();
-const avisTitle = reviewer ? `L'avis de ${reviewer}, digitags` : "L'avis de digitags";
+const avisTitle = reviewer ? `L'avis de ${niceName(reviewer)}, digitags` : "L'avis de digitags";
 const starsOf = (n?: number | null) => (n && n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
 // Réglage de l'équipe : le client peut-il ajuster les jours ?
 const editDays = proposal?.client_can_edit_days !== false;
@@ -80,11 +82,35 @@ if (proposal) {
 const strip = (h: string) => h
   .replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
   .replace(/&amp;/g, '&')
   .replace(/&#39;|&apos;/g, "'")
   .replace(/&quot;/g, '"')
   .replace(/\s+/g, ' ')
   .trim();
+// Texte saisi dans l'outil (une ligne par élément) → HTML échappé, lu comme une fiche.
+const escHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const linesHtml = (t: string) => String(t).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => `<p>${escHtml(l)}</p>`).join('');
+const clip = (t: string, n: number) => (t.length > n ? t.slice(0, n).replace(/[\s,;·•-]+\S*$/, '') + '…' : t);
+// Compétences (texte libre de la fiche) → étiquettes courtes et dédoublonnées.
+// « Outils SEO : Ahrefs, Xenu » → Ahrefs, Xenu ; « etc. » et fragments trop longs écartés.
+const skillChips = (html?: string | null) => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const line of textLines(html)) {
+    for (let part of line.split(/[•·●▪;|\/]|,(?![^()]*\))/)) {
+      if (part.includes(':')) part = part.slice(part.lastIndexOf(':') + 1);
+      part = part.replace(/\(?\s*etc\.?\s*\)?$/i, '').replace(/^[\s.\-–—]+|[\s.\-–—]+$/g, '').trim();
+      if (part.length < 2 || part.length > 34 || part.split(' ').length > 4) continue;
+      const k = part.toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(part);
+    }
+  }
+  return out;
+};
 // Texte riche (Webflow) → lignes de texte brut, sans HTML.
 const textLines = (html?: string | null) => String(html ?? '')
   .split(/<\/p>|<\/li>|<br\s*\/?>|\n/i)
@@ -103,7 +129,7 @@ const refLines = (html?: string) => {
 
 // Le contenu (profils, tarifs) n'est chargé qu'une fois l'accès autorisé.
 if (proposal && authorized) {
-  items = await rest(`proposal_items?select=id,role_label,tjm,note,highlights,rating,sort,days_week,included,profiles(name,photo_url,job,experience,fluent_english,disponible,dispo_from,reference_html,preferences_html,formation_html,portfolio_url,portfolio_pdf_url,cv_anonyme_url,cv_url)&proposal_id=eq.${proposal.id}&order=sort`);
+  items = await rest(`proposal_items?select=id,role_label,tjm,note,highlights,rating,skills_text,refs_text,formation_text,sort,days_week,included,profiles(name,photo_url,job,experience,fluent_english,disponible,dispo_from,reference_html,preferences_html,formation_html,portfolio_url,portfolio_pdf_url,cv_anonyme_url,cv_url)&proposal_id=eq.${proposal.id}&order=sort`);
   // Liens de CV signés pour 7 jours (fichiers privés).
   await Promise.all(items.map(async (it) => {
     const p = it.profiles ?? {};
@@ -113,15 +139,22 @@ if (proposal && authorized) {
     it.cvDoc = viewable(p.cv_url) || viewable(p.cv_anonyme_url) ? `/p/${token}/doc/${it.id}/cv` : null;
     it.pfDoc = viewable(p.portfolio_pdf_url) ? `/p/${token}/doc/${it.id}/portfolio` : null;
     it.portfolioUrl = /^https?:\/\//i.test(String(p.portfolio_url ?? '')) ? p.portfolio_url : null;
-    it.skills = textLines(p.preferences_html).join(' · ');
-    it.formation = textLines(p.formation_html);
+    // Textes ajustés par l'équipe pour cette propale, sinon ceux de la fiche.
+    if (it.refs_text) p.reference_html = linesHtml(it.refs_text);
+    it.skills = skillChips(it.skills_text ? linesHtml(it.skills_text) : p.preferences_html);
+    it.formation = textLines(it.formation_text ? linesHtml(it.formation_text) : p.formation_html);
     const today = new Date().toISOString().slice(0, 10);
     it.dispo = p.disponible || (p.dispo_from && p.dispo_from <= today)
       ? 'Disponible'
       : p.dispo_from ? `Disponible dès le ${new Date(p.dispo_from).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
     // Points clés du CV (relus par l'équipe) : une ligne par point, puces retirées.
+    // « Libellé : texte » → libellé en gras ; lignes trop longues raccourcies.
     it.hl = String(it.highlights ?? '').split('\n')
-      .map((x: string) => x.replace(/^\s*[•·●▪*-]\s*/, '').trim()).filter(Boolean).slice(0, 10);
+      .map((x: string) => x.replace(/^\s*[•·●▪*-]\s*/, '').trim()).filter(Boolean).slice(0, 10)
+      .map((x: string) => {
+        const m = x.match(/^([^:]{2,28}?)\s*:\s*(.+)$/);
+        return m ? { label: m[1], text: clip(m[2], 220) } : { label: '', text: clip(x, 220) };
+      });
     delete p.cv_url;
     delete p.cv_anonyme_url;
     delete p.portfolio_pdf_url;
@@ -299,7 +332,7 @@ const options = cfgItems.length - base.length;
                           </p>
                         )}
                         {it.hl.length > 0 && (
-                          <ul class="p3-hl">{it.hl.map((l: string) => <li>{l}</li>)}</ul>
+                          <ul class="p3-hl">{it.hl.slice(0, 3).map((l: any) => <li>{l.label && <strong>{l.label} : </strong>}{clip(l.text, 120)}</li>)}</ul>
                         )}
                         {it.cvDoc && (
                           <button type="button" class="p3-cv" data-doc={it.cvDoc} data-doc-title={`CV — ${c.name}`}>📄 Voir le CV</button>
@@ -373,20 +406,26 @@ const options = cfgItems.length - base.length;
                       {it.hl.length > 0 && (
                         <>
                           <p class="prop2-section-label">Points clés du parcours</p>
-                          <ul class="prop2-hl">{it.hl.map((l: string) => <li>{l}</li>)}</ul>
+                          <ul class="prop2-hl prop2-keys">{it.hl.map((l: any) => <li>{l.label && <strong>{l.label}</strong>}<span>{l.text}</span></li>)}</ul>
                         </>
                       )}
-                      {it.skills && (
+                      {it.skills.length > 0 && (
                         <>
                           <p class="prop2-section-label">Compétences</p>
-                          <p class="prop2-text">{it.skills}</p>
+                          <ul class="prop2-skills">
+                            {it.skills.slice(0, 18).map((k: string) => <li>{k}</li>)}
+                            {it.skills.length > 18 && <li class="more">+{it.skills.length - 18}</li>}
+                          </ul>
                         </>
                       )}
                       {refs && (
                         <>
                           <p class="prop2-section-label">Ils ont travaillé avec</p>
                           {'chips' in refs
-                            ? <ul class="chips">{refs.chips.map((r: string) => <li><span class="chip">{r}</span></li>)}</ul>
+                            ? <ul class="chips">
+                                {refs.chips.slice(0, 12).map((r: string) => <li><span class="chip">{r}</span></li>)}
+                                {refs.chips.length > 12 && <li><span class="chip chip-more">+{refs.chips.length - 12} autres</span></li>}
+                              </ul>
                             : <div class="prop2-refs-text" set:html={refs.html} />}
                         </>
                       )}

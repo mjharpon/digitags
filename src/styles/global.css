@@ -1764,6 +1764,11 @@ a.stat:hover span:last-child { text-decoration: underline; text-underline-offset
   padding: 28px 36px;
 }
 #prop-form #np-save { position: sticky; bottom: 4px; z-index: 2; box-shadow: 0 10px 28px rgba(17,28,63,.28); }
+#prop-form .np-adj-hint { margin: 14px 0 4px; font-size: 12.5px; font-weight: 700; }
+#prop-form .np-adj-hint em { font-weight: 400; font-style: normal; color: var(--ink-faint); }
+#prop-form .np-adj { margin-top: 8px; }
+#prop-form .np-adj textarea { width: 100%; font-size: 13px; }
+#prop-form .np-adj-tag { font-size: 11px; font-weight: 700; color: #8a5a00; background: #fff1c2; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
 #prop-form .np-avis { margin: 10px 0 4px; padding: 10px 12px; background: #fbf8f4; border-left: 3px solid var(--yellow); border-radius: 0 10px 10px 0; }
 #prop-form .np-avis-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 #prop-form .np-avis-head em { font-weight: 400; font-style: normal; color: var(--ink-faint); }
@@ -1821,6 +1826,7 @@ a.stat:hover span:last-child { text-decoration: underline; text-underline-offset
 .drawer .np-pw-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .drawer .np-pw-row input[type="text"] { width: 170px; padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; font: inherit; font-size: 13.5px; }
 .drawer .np-pw-row input[hidden] { display: none; }
+.drawer-edit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 14px; font-size: 12.5px; color: var(--ink-faint); }
 .drawer .np-finder { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; background: #f7f8fc; }
 .drawer .np-finder > input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--blue); border-radius: 10px; font: inherit; font-size: 15px; background: var(--white); }
 .drawer .np-fchips { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0 0; font-size: 13px; }
@@ -2481,6 +2487,15 @@ a.chip-more:hover { color: var(--yellow); }
 .prop2-avis-stars { color: #f5b301; font-size: 17px; letter-spacing: 1px; white-space: nowrap; }
 .prop2-avis-stars small { color: #4a4435; font-size: 12.5px; letter-spacing: 0; margin-left: 4px; }
 .prop2-avis-text { margin: 8px 0 0; font-size: 14px; line-height: 1.6; white-space: pre-line; }
+.prop2-keys { list-style: none; padding: 0; gap: 8px; }
+.prop2-keys li { display: grid; grid-template-columns: 120px 1fr; gap: 12px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.prop2-keys li strong { color: var(--ink); font-weight: 700; font-size: 12.5px; padding-top: 1px; }
+.prop2-keys li:not(:has(strong)) { grid-template-columns: 1fr; }
+@media (max-width: 640px) { .prop2-keys li { grid-template-columns: 1fr; gap: 2px; } }
+.p3-hl strong { color: var(--ink); font-weight: 600; font-size: inherit; display: inline; }
+.prop2-skills { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.prop2-skills li { font-size: 12.5px; line-height: 1; padding: 6px 10px; border-radius: 6px; background: #eef1fd; color: #2b3a8c; }
+.prop2-skills li.more, .chip-more { background: transparent; color: var(--ink-faint); border: 1px dashed var(--line); }
 .rq-who { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
 .rq-notme { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; opacity: .8; }
 .rq-id[hidden], .rq-who[hidden] { display: none; }

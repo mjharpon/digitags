@@ -115,7 +115,8 @@ export const POST: APIRoute = async ({ params, request, locals, cookies }) => {
             <p style="margin:0 0 6px;">Démarrage souhaité : ${esc(startFr)}</p>
             <p style="margin:0 0 14px;">Budget estimé : ${total ? `${euro(total)} € HT` : 'sur devis'}</p>
             ${message ? `<p style="white-space:pre-wrap;border-left:3px solid #2b46f0;padding-left:12px;margin:0 0 14px;">${esc(message)}</p>` : ''}
-            <p style="margin:0;"><a href="https://www.digitags.work/talents">Ouvrir l'outil Talents</a> — répondez directement à cet email pour écrire au client.</p>
+            <p style="margin:0 0 8px;"><a href="https://www.digitags.work/talents#reponses=${proposal.id}" style="display:inline-block;background:#111c3f;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;">Voir la demande dans la propale →</a></p>
+            <p style="margin:0;"><a href="https://www.digitags.work/talents#edit=${proposal.id}">Modifier la propale</a> · <a href="https://www.digitags.work/p/${token}">Page client</a> — répondez directement à cet email pour écrire au client.</p>
           </div>`,
         }),
       });
