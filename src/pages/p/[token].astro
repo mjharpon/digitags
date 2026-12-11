@@ -103,6 +103,7 @@ const skillChips = (html?: string | null) => {
       if (part.includes(':')) part = part.slice(part.lastIndexOf(':') + 1);
       part = part.replace(/\(?\s*etc\.?\s*\)?$/i, '').replace(/^[\s.\-–—]+|[\s.\-–—]+$/g, '').trim();
       if (part.length < 2 || part.length > 34 || part.split(' ').length > 4) continue;
+      if (/credential|\bid\s*:?\s*\d|^\d+$|https?:/i.test(part)) continue; // identifiants de certificats, nombres seuls
       const k = part.toLowerCase();
       if (seen.has(k)) continue;
       seen.add(k);
@@ -258,7 +259,7 @@ const options = cfgItems.length - base.length;
         </div>
       </header>
 
-      <div class="container">
+      <div class="container container-wide">
         <div class="prop3-layout">
           <div class="prop3-main">
 
@@ -288,112 +289,63 @@ const options = cfgItems.length - base.length;
                 <div>
                   <h2>2. Les profils proposés</h2>
                   <p>
-                    Cochez les profils à retenir{editDays && ' et ajustez leur nombre de jours'}.
+                    Cochez les profils à retenir{editDays && ' et ajustez leur nombre de jours'} : le budget se met à jour à droite.
                     {options > 0 && ' Les profils « En option » ne comptent dans le budget que si vous les cochez.'}
                     {quoted > 0 && ' Les profils « sur devis » sont chiffrés à part.'}
                   </p>
                 </div>
               </div>
-              <div class="prop3-rows">
+              <div class="p4-list">
                 {items.map((it, i) => {
                   const p = it.profiles ?? {};
                   const c = cfgItems[i];
                   const refs = refLines(p.reference_html);
-                  const refChips = refs && 'chips' in refs ? refs.chips : [];
+                  const hasLeft = it.hl.length > 0 || it.formation.length > 0;
+                  const hasRight = it.skills.length > 0 || !!refs;
                   return (
-                    <div class={`prop3-row${c.option ? ' off' : ''}`} data-row={i}>
-                      <label class="p3-pick" title="Retenir ce profil dans votre estimation et votre demande d'entretiens">
-                        <input type="checkbox" data-pick={i} checked={!c.option} />
-                        <span>Retenir</span>
-                      </label>
-                      <div class="p3-id">
-                        <span class="p3-who">
-                          {p.photo_url && <img class="p3-photo" src={p.photo_url} alt="" loading="lazy" />}
-                          <strong>{c.name}</strong>
-                        </span>
-                        <span class="p3-role">{c.role}</span>
-                        <span class="p3-badges">
-                          {c.option && <span class="badge opt">En option</span>}
-                          {p.experience && <span class="badge">{p.experience}</span>}
-                          {p.fluent_english && <span class="badge en">Anglais courant</span>}
-                          {it.dispo && <span class="badge dispo">{it.dispo}</span>}
-                        </span>
-                        {refChips.length > 0 && (
-                          <span class="p3-refs">
-                            <em>A travaillé avec</em>
-                            {refChips.slice(0, 4).map((r: string) => <span class="p3-ref">{r}</span>)}
-                            {refChips.length > 4 && <span class="p3-ref p3-ref-more">+{refChips.length - 4}</span>}
-                          </span>
-                        )}
-                        {(it.rating || it.note) && (
-                          <p class="p3-avis">
-                            {it.rating >= 1 && it.rating <= 5 && <span class="p3-avis-stars" title={`Note de l'expert digitags : ${it.rating}/5`} aria-label={`${it.rating} sur 5`}>{starsOf(it.rating)}</span>}
-                            {it.note && <span>« {it.note.length > 170 ? it.note.slice(0, 170).trimEnd() + '…' : it.note} »</span>}
-                          </p>
-                        )}
-                        {it.hl.length > 0 && (
-                          <ul class="p3-hl">{it.hl.slice(0, 3).map((l: any) => <li>{l.label && <strong>{l.label} : </strong>}{clip(l.text, 120)}</li>)}</ul>
-                        )}
-                        {it.cvDoc && (
-                          <button type="button" class="p3-cv" data-doc={it.cvDoc} data-doc-title={`CV — ${c.name}`}>📄 Voir le CV</button>
-                        )}
-                      </div>
-                      <div class="p3-cell">
-                        <label>TJM</label>
-                        {c.tjm > 0
-                          ? <span class="p3-tjm">{euro(c.tjm)} €</span>
-                          : <span class="p3-tjm p3-quote">sur devis</span>}
-                      </div>
-                      <div class="p3-cell">
-                        <label for={`days-${i}`}>Jours</label>
-                        {editDays
-                          ? <input type="number" id={`days-${i}`} class="p3-days" value={c.days} min="0.5" max="365" step="0.5" />
-                          : <span class="p3-tjm" id={`days-${i}`}>{euro(c.days)}</span>}
-                      </div>
-                      <strong class={`p3-line${c.tjm > 0 ? '' : ' p3-quote'}`} data-line={i}>{c.tjm > 0 ? `${euro(c.tjm * c.days)} €` : 'sur devis'}</strong>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <section class="prop3-card">
-              <div class="prop3-card-head">
-                <span class="p3-ico">🔎</span>
-                <div>
-                  <h2>3. Les profils en détail</h2>
-                  <p>Parcours, compétences, références, CV et portfolio de chaque talent.</p>
-                </div>
-              </div>
-              <div class="prop2-list">
-                {items.map((it, i) => {
-                  const p = it.profiles ?? {};
-                  const refs = refLines(p.reference_html);
-                  return (
-                    <article class="prop2-card">
-                      <div class="prop2-head">
-                        <span class="num-badge">{String(i + 1).padStart(2, '0')}</span>
+                    <article class={`prop2-card p4-card${c.option ? ' off' : ''}`} data-item={it.id} data-row={i}>
+                      <div class="p4-head">
                         <span class="prop2-ava" aria-hidden="true">
-                          {p.photo_url ? <img src={p.photo_url} alt="" width="72" height="72" loading="lazy" /> : <svg viewBox="0 0 86 86" width="72" height="72">
+                          {p.photo_url ? <img src={p.photo_url} alt="" width="64" height="64" loading="lazy" /> : <svg viewBox="0 0 86 86" width="64" height="64">
                             <polygon points="43,4 78,23.5 78,62.5 43,82 8,62.5 8,23.5" fill={AVA_COLORS[i % AVA_COLORS.length]} />
                             <circle cx="43" cy="36" r="11" fill="#fff" opacity="0.92" />
                             <path d="M24 66c2.5-12 9.5-18 19-18s16.5 6 19 18v2H24z" fill="#fff" opacity="0.92" />
                           </svg>}
                         </span>
-                        <div>
-                          <h2>{cfgItems[i].name}</h2>
-                          <p class="role">{cfgItems[i].role}</p>
+                        <div class="p4-id">
+                          <h3>{c.name}</h3>
+                          <p class="role">{c.role}</p>
                           <div class="badges">
-                            {cfgItems[i].option && <span class="badge opt">En option</span>}
+                            {c.option && <span class="badge opt">En option</span>}
                             {p.experience && <span class="badge">{p.experience}</span>}
                             {p.fluent_english && <span class="badge">Anglais courant</span>}
                             {it.dispo && <span class="badge dispo">{it.dispo}</span>}
                           </div>
                         </div>
-                        {cfgItems[i].tjm > 0
-                          ? <div class="prop2-tjm"><strong>{euro(cfgItems[i].tjm)} €</strong><span>par jour</span></div>
-                          : anyTjm && <div class="prop2-tjm"><strong class="p3-quote">Sur devis</strong></div>}
+                        <label class="p4-pick" title="Retenir ce profil dans votre estimation et votre demande d'entretiens">
+                          <input type="checkbox" data-pick={i} checked={!c.option} />
+                          <span>Retenir</span>
+                        </label>
                       </div>
+
+                      <div class="p4-price">
+                        <div class="p4-cell">
+                          <label>TJM</label>
+                          {c.tjm > 0 ? <strong>{euro(c.tjm)} € <small>HT</small></strong> : <strong class="p3-quote">sur devis</strong>}
+                        </div>
+                        <span class="p4-op" aria-hidden="true">×</span>
+                        <div class="p4-cell">
+                          <label for={`days-${i}`}>Jours</label>
+                          {editDays
+                            ? <input type="number" id={`days-${i}`} class="p3-days" value={c.days} min="0.5" max="365" step="0.5" />
+                            : <strong id={`days-${i}`}>{euro(c.days)}</strong>}
+                        </div>
+                        <div class="p4-cell p4-cost">
+                          <label>Coût</label>
+                          <strong class={`p3-line${c.tjm > 0 ? '' : ' p3-quote'}`} data-line={i}>{c.tjm > 0 ? `${euro(c.tjm * c.days)} €` : 'sur devis'}</strong>
+                        </div>
+                      </div>
+
                       {(it.rating || it.note) && (
                         <div class="prop2-avis">
                           <p class="prop2-avis-head">
@@ -403,42 +355,56 @@ const options = cfgItems.length - base.length;
                           {it.note && <p class="prop2-avis-text">{it.note}</p>}
                         </div>
                       )}
-                      {it.hl.length > 0 && (
-                        <>
-                          <p class="prop2-section-label">Points clés du parcours</p>
-                          <ul class="prop2-hl prop2-keys">{it.hl.map((l: any) => <li>{l.label && <strong>{l.label}</strong>}<span>{l.text}</span></li>)}</ul>
-                        </>
+
+                      {(hasLeft || hasRight) && (
+                        <div class={`p4-body${hasLeft && hasRight ? '' : ' one'}`}>
+                          {hasLeft && (
+                            <div>
+                              {it.hl.length > 0 && (
+                                <>
+                                  <p class="prop2-section-label">Points clés du parcours</p>
+                                  <ul class="prop2-hl prop2-keys">{it.hl.map((l: any) => <li>{l.label && <strong>{l.label}</strong>}<span>{l.text}</span></li>)}</ul>
+                                </>
+                              )}
+                              {it.formation.length > 0 && (
+                                <>
+                                  <p class="prop2-section-label">Formation</p>
+                                  <ul class="prop2-hl">{it.formation.map((l: string) => <li>{l}</li>)}</ul>
+                                </>
+                              )}
+                            </div>
+                          )}
+                          {hasRight && (
+                            <div>
+                              {it.skills.length > 0 && (
+                                <>
+                                  <p class="prop2-section-label">Compétences</p>
+                                  <ul class="prop2-skills">
+                                    {it.skills.slice(0, 16).map((k: string) => <li>{k}</li>)}
+                                    {it.skills.length > 16 && <li class="more">+{it.skills.length - 16}</li>}
+                                  </ul>
+                                </>
+                              )}
+                              {refs && (
+                                <>
+                                  <p class="prop2-section-label">Ils ont travaillé avec</p>
+                                  {'chips' in refs
+                                    ? <ul class="chips">
+                                        {refs.chips.slice(0, 10).map((r: string) => <li><span class="chip">{r}</span></li>)}
+                                        {refs.chips.length > 10 && <li><span class="chip chip-more">+{refs.chips.length - 10} autres</span></li>}
+                                      </ul>
+                                    : <div class="prop2-refs-text" set:html={refs.html} />}
+                                </>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       )}
-                      {it.skills.length > 0 && (
-                        <>
-                          <p class="prop2-section-label">Compétences</p>
-                          <ul class="prop2-skills">
-                            {it.skills.slice(0, 18).map((k: string) => <li>{k}</li>)}
-                            {it.skills.length > 18 && <li class="more">+{it.skills.length - 18}</li>}
-                          </ul>
-                        </>
-                      )}
-                      {refs && (
-                        <>
-                          <p class="prop2-section-label">Ils ont travaillé avec</p>
-                          {'chips' in refs
-                            ? <ul class="chips">
-                                {refs.chips.slice(0, 12).map((r: string) => <li><span class="chip">{r}</span></li>)}
-                                {refs.chips.length > 12 && <li><span class="chip chip-more">+{refs.chips.length - 12} autres</span></li>}
-                              </ul>
-                            : <div class="prop2-refs-text" set:html={refs.html} />}
-                        </>
-                      )}
-                      {it.formation.length > 0 && (
-                        <>
-                          <p class="prop2-section-label">Formation</p>
-                          <ul class="prop2-hl">{it.formation.map((l: string) => <li>{l}</li>)}</ul>
-                        </>
-                      )}
+
                       {(it.cvDoc || it.portfolioUrl || it.pfDoc) && (
                         <div class="doc-links">
-                          {it.cvDoc && <button type="button" data-doc={it.cvDoc} data-doc-title={`CV — ${cfgItems[i].name}`}>Consulter le CV</button>}
-                          {it.pfDoc && <button type="button" data-doc={it.pfDoc} data-doc-title={`Portfolio — ${cfgItems[i].name}`}>Portfolio (PDF)</button>}
+                          {it.cvDoc && <button type="button" data-doc={it.cvDoc} data-doc-title={`CV — ${c.name}`}>📄 Consulter le CV</button>}
+                          {it.pfDoc && <button type="button" data-doc={it.pfDoc} data-doc-title={`Portfolio — ${c.name}`}>Portfolio (PDF)</button>}
                           {it.portfolioUrl && <a href={it.portfolioUrl} target="_blank" rel="noopener nofollow">Portfolio en ligne</a>}
                         </div>
                       )}
@@ -526,6 +492,14 @@ const options = cfgItems.length - base.length;
           a.textContent = 'Modifier cette propale (profils, TJM, jours) →';
           bar.appendChild(a);
           document.body.prepend(bar);
+          // Un bouton par profil : ouvre l'éditeur sur ce profil (textes, avis, TJM…).
+          document.querySelectorAll('.prop2-card[data-item]').forEach((card) => {
+            const e = document.createElement('a');
+            e.className = 'team-edit';
+            e.href = '/talents#edit=' + encodeURIComponent(pid) + '&item=' + encodeURIComponent(card.dataset.item);
+            e.textContent = '✏️ Modifier ce profil';
+            card.prepend(e);
+          });
         }
         const start = document.getElementById('cfg-start');
         const cfgData = document.getElementById('cfg-data');

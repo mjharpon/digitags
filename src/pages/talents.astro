@@ -285,8 +285,9 @@ import Base from '../layouts/Base.astro';
     });
     // Lien « Modifier cette propale » de l'aperçu client : gardé le temps de la connexion.
     // Lien de l'email « demande d'entretiens » : #reponses=<id> ouvre directement les demandes reçues.
-    const hashLink = location.hash.match(/^#(edit|reponses)=([0-9a-f-]{36})$/);
-    if (hashLink) sessionStorage.setItem('talents-edit', `${hashLink[1]}:${hashLink[2]}`);
+    // #edit=<propale>&item=<profil de la propale> : ouvre l'éditeur directement sur ce profil.
+    const hashLink = location.hash.match(/^#(edit|reponses)=([0-9a-f-]{36})(?:&item=([0-9a-f-]{36}))?$/);
+    if (hashLink) sessionStorage.setItem('talents-edit', [hashLink[1], hashLink[2], hashLink[3] ?? ''].join(':'));
 
     async function init() {
       const { data: { session } } = await sb.auth.getSession();
@@ -418,9 +419,9 @@ import Base from '../layouts/Base.astro';
       const link = sessionStorage.getItem('talents-edit');
       if (link) {
         sessionStorage.removeItem('talents-edit');
-        const [kind, id] = link.includes(':') ? link.split(':') : ['edit', link];
+        const [kind, id, item] = link.includes(':') ? link.split(':') : ['edit', link, ''];
         document.querySelector('[data-tab="propales"]').click();
-        if (kind === 'reponses') openResponses(id); else openPropForm(id);
+        if (kind === 'reponses') openResponses(id); else openPropForm(id, { focus: item || null });
       }
       loadClients().then(loadProposals);
     }
@@ -1201,6 +1202,15 @@ import Base from '../layouts/Base.astro';
       loadFinderIndex().catch(() => {}); // index prêt avant la première frappe
       applyMarge(true);
       if (added) f.querySelector('.np-line:last-child')?.scrollIntoView({ block: 'center' });
+      // Venu de « Modifier ce profil » dans l'aperçu : on se place sur ses textes.
+      const focusLine = opts.focus && formCtx.lines.find((l) => l.itemId === opts.focus);
+      if (focusLine) {
+        const el = f.querySelector(`.np-line[data-key="${focusLine.key}"]`);
+        el.querySelector('details').open = true;
+        el.classList.add('np-focus');
+        el.scrollIntoView({ block: 'start' });
+        el.querySelector('.np-adj-skills')?.focus({ preventScroll: true });
+      }
     }
 
     // Le client voit le CV de la fiche ; s'il n'y en a pas, on peut en déposer un ici.
@@ -1241,7 +1251,7 @@ import Base from '../layouts/Base.astro';
             <textarea class="np-note" rows="3" maxlength="800" placeholder="Pourquoi ce profil ? En quoi il répond au besoin du client : missions similaires, expertise, savoir-être…">${esc(l.note)}</textarea>
           </div>
           <details class="np-more">
-            <summary>Présentation au client <span class="np-more-state">${presState(l)}</span></summary>
+            <summary>✏️ Textes vus par le client <span class="np-more-state">points clés, compétences, références, formation · ${presState(l)}</span></summary>
             <div class="np-hl-head">
               <span>Points clés du CV <em>— visibles dans la liste des profils</em></span>
               <button type="button" class="np-link" data-np-hl title="Brouillon tiré du texte du CV : email, téléphone, liens et nom retirés">Pré-remplir depuis le CV</button>

@@ -1764,6 +1764,8 @@ a.stat:hover span:last-child { text-decoration: underline; text-underline-offset
   padding: 28px 36px;
 }
 #prop-form #np-save { position: sticky; bottom: 4px; z-index: 2; box-shadow: 0 10px 28px rgba(17,28,63,.28); }
+#prop-form .np-line.np-focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+#prop-form .np-more > summary { font-weight: 700; color: var(--blue); }
 #prop-form .np-adj-hint { margin: 14px 0 4px; font-size: 12.5px; font-weight: 700; }
 #prop-form .np-adj-hint em { font-weight: 400; font-style: normal; color: var(--ink-faint); }
 #prop-form .np-adj { margin-top: 8px; }
@@ -2496,6 +2498,44 @@ a.chip-more:hover { color: var(--yellow); }
 .prop2-skills { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .prop2-skills li { font-size: 12.5px; line-height: 1; padding: 6px 10px; border-radius: 6px; background: #eef1fd; color: #2b3a8c; }
 .prop2-skills li.more, .chip-more { background: transparent; color: var(--ink-faint); border: 1px dashed var(--line); }
+.prop2-card { position: relative; }
+.team-edit { position: absolute; top: -12px; right: 16px; z-index: 2; background: #111c3f; color: #fff; font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px; text-decoration: none; box-shadow: 0 6px 16px rgba(17,28,63,.25); }
+.team-edit:hover { background: var(--blue); }
+/* Propale client : une carte par profil (détail + chiffrage) */
+.container-wide { width: min(1240px, 100% - 48px); }
+.p4-list { display: grid; gap: 18px; }
+.p4-card { padding: 24px 26px; transition: opacity .15s; }
+.p4-card.off { opacity: .55; }
+.p4-card.off .p3-line { text-decoration: line-through; }
+.p4-head { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+.p4-head .prop2-ava img { width: 64px; height: 64px; border-radius: 14px; }
+.p4-id h3 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+.p4-id .role { color: var(--blue); font-weight: 700; font-size: 14px; margin: 2px 0 6px; }
+.p4-id .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.p4-pick { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px 14px; border: 1.5px solid var(--blue); border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--blue); background: #f3f5ff; white-space: nowrap; }
+.p4-pick input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; cursor: pointer; }
+.p4-card.off .p4-pick { border-color: var(--line); background: var(--white); color: var(--ink-soft); }
+.p4-card.off .p4-pick, .p4-card.off .p4-price { opacity: 1; }
+.p4-price { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0; padding: 12px 16px; background: #f7f8fc; border: 1px solid var(--line); border-radius: 12px; }
+.p4-cell { display: grid; gap: 2px; }
+.p4-cell label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); }
+.p4-cell strong { font-size: 16px; font-weight: 800; color: var(--navy); }
+.p4-cell strong small { font-size: 11px; font-weight: 600; color: var(--ink-faint); }
+.p4-op { color: var(--ink-faint); font-weight: 700; font-size: 16px; padding-top: 14px; }
+.p4-cost { margin-left: auto; text-align: right; }
+.p4-cost .p3-line { font-size: 19px; }
+.p4-card .prop2-avis { margin-bottom: 16px; }
+.p4-body { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.p4-body.one { grid-template-columns: 1fr; }
+.p4-body .prop2-keys li { grid-template-columns: 96px 1fr; }
+.p4-card .doc-links { margin-top: 14px; }
+@media (max-width: 900px) { .p4-body { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .p4-head { grid-template-columns: auto 1fr; }
+  .p4-pick { grid-column: 1 / -1; justify-self: start; }
+  .p4-op { display: none; }
+  .p4-card { padding: 18px; }
+}
 .rq-who { font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
 .rq-notme { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; opacity: .8; }
 .rq-id[hidden], .rq-who[hidden] { display: none; }
